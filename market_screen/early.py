@@ -222,6 +222,8 @@ def evaluate(row, dates, now, config=None, quote=None):
             "conditional_prices": {"mid_turns_up_if_close_above": p["mid_turn_up_close_threshold"],
                 "mid_reclaim_close_threshold": statistics.mean(state["closes"][-19:]) if intraday else None,
                 "structural_reference_low": p["support_low_5d"],
+                "prior20_high": p.get("prior20_high"),
+                "previous_upper": points[-2]["upper"], "signal_day_low": p["low"],
                 "meaning": "algebraic_close_scenarios_not_a_price_forecast"},
             "baseline_v1_eligible": bool(row.get("ranking", {}).get("eligible")),
             "baseline_v1_score": row.get("ranking", {}).get("score")}
@@ -293,6 +295,9 @@ def write_early(root, directory, records, dates, config, quotes, published_at):
     data = build(records, dates, datetime.fromisoformat(published_at), {**config, **settings}, quotes)
     rows = data.pop("evaluations")
     data["feature_hydration"] = hydration
+    if (dates["phase"] in {"early", "close"} and published_at[:10] == dates["market_date"]):
+        from .entry_plans import build as prepare_entry_plans
+        data["entry_plans"] = prepare_entry_plans(rows, dates["expected_sessions"], dates["market_date"], published_at)
     refs = []
     for offset in range(0, len(rows), 100):
         part = rows[offset:offset + 100]
@@ -303,6 +308,10 @@ def write_early(root, directory, records, dates, config, quotes, published_at):
     data["record_shards"] = refs
     path = directory / "early_queue.json"
     write_json(path, data)
-    return {"reader_file": path.relative_to(root).as_posix(), "reader_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    receipt = {"reader_file": path.relative_to(root).as_posix(), "reader_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             "method_version": VERSION, "mode": data["mode"], "feature_available_count": data["feature_available_count"],
             "evaluated_count": len(rows), "pool_counts": data["pool_counts"], "model_status": "not_trained"}
+    if data.get("entry_plans", {}).get("target_trade_date"):
+        receipt["entry_plan_coverage"] = {key: data["entry_plans"][key] for key in
+                                         ("target_trade_date", "evaluated_count", "conditional_count", "confirmed_count")}
+    return receipt

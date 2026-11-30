@@ -158,6 +158,9 @@ def resolve_conflicts(root, paths):
         elif path == "output/boll/latest/noon_update.json":
             versions = [json.loads(stage(i, path)) for i in (2, 3)]
             merged = max(versions, key=lambda p: (p.get("report_date", ""), bool(p.get("accepted")), p.get("checked_at", "")))
+        elif path == "output/boll/latest/a_share_catalog.json":
+            versions = [json.loads(stage(i, path)) for i in (2, 3)]
+            merged = max(versions, key=lambda p: (p["market_date"], p["published_at"]))
         elif path.startswith("output/latest/") and path.endswith(".json") and "report_data" in path:
             versions = [json.loads(stage(i, path)) for i in (2, 3)]
             if versions[0].get("snapshot_type") == versions[1].get("snapshot_type"):

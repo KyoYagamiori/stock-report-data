@@ -99,6 +99,11 @@ jobs:
           else
             python -m market_screen.runner --phase "$phase" --max-seconds 2400
           fi
+      - name: Reconcile the three-exchange listed share directory
+        if: steps.cycle.outputs.phase == 'close' && steps.collect.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python -m market_screen.catalog
       - name: Preserve resumable history even after partial collection
         if: always() && steps.collect.outcome != 'skipped'
         uses: actions/cache/save@v4

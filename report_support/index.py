@@ -144,6 +144,15 @@ def sync_index(root: Path, *, moment=None):
     handoff = {"schema_version": "1.0", "timezone": "Asia/Shanghai",
                "index_updated_at": manifest.get("updated_at"), "history_count": len(manifest["reports"]),
                "archive_does_not_prove_chat_delivery": True, "latest_by_cycle": {}}
+    from .action_handoff import collect as action_handoff
+    handoff["trade_plan_handoff"] = action_handoff(root, datetime.fromisoformat(now))
+    for key, source in (("official_a_share_catalog", "a_share_catalog.json"), ("entry_plan_supplement", "entry_plans.json")):
+        try:
+            ref = json.loads((root / "output/boll/latest" / source).read_bytes())
+            if datetime.fromisoformat(ref["published_at"]) <= datetime.fromisoformat(now):
+                handoff[key] = ref
+        except (OSError, KeyError, TypeError, ValueError):
+            continue
     for cycle, entry in manifest["latest_by_cycle"].items():
         try:
             raw = _resolve_body(root, entry["selected_file"]).read_bytes()

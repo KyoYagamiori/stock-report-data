@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from report_support.index import sections, validate_body
+from report_support.action_handoff import collect as read_trade_plans
 
 from .history import TZ, canonical_bytes, write_json
 from .noon_repair import sina_minute_rows, sina_minute_url
@@ -29,6 +30,11 @@ ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError)
 def opening_plan(root, day):
     archive = root / "reports/archive"
     targets = dict.fromkeys(WIDE)
+    original = read_trade_plans(root, datetime.combine(day, CUTOFF, TZ), day.isoformat())
+    for plan in original["plans"]:
+        if plan["status"] not in {"withdrawn", "expired"} and CODE.fullmatch(plan["code"]):
+            code = plan["code"]
+            targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
     for offset in range(1, 11):
         prior = day - timedelta(days=offset)
         path = archive / prior.strftime("%Y/%m/%d") / "evening.md"
@@ -108,10 +114,12 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
         "fields1": "f1,f2,f3,f4,f5,f6", "fields2": "f51,f52,f53,f54,f55,f56,f57",
     })
     urls = (
-        ("eastmoney", "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + query),
         ("sina", sina_minute_url(symbol, scale=15, count=64)),
+        ("eastmoney", "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + query),
     )
     error = {}
+    best = None
+    best_coverage = -1
     for provider, url in urls:
         try:
             raw = fetcher(url)
@@ -130,17 +138,22 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
                     comparisons[key] = None
             prev = comparisons["previous_opening_bar"]
             close = comparisons["previous_close_bar"]
-            return {
+            result = {
                 "symbol": symbol, **bar, **comparisons,
                 "volume_unit": "shares", "price_adjustment": "unadjusted",
                 "close_vs_previous_close_pct": round(100 * (bar["close"] / close["close"] - 1), 4) if close else None,
                 "volume_vs_previous_opening": round(bar["volume"] / prev["volume"], 4) if prev else None,
                 "provider": provider, "source_url": url, "retrieved_at": observed.isoformat(),
                 "response_sha256": hashlib.sha256(raw).hexdigest(),
-            }, None
+            }
+            coverage = int(prev is not None) + int(close is not None)
+            if coverage == 2:
+                return result, None
+            if coverage > best_coverage:
+                best, best_coverage = result, coverage
         except ERRORS as exc:
             error[provider] = type(exc).__name__ if isinstance(exc, OSError) else str(exc)[:100]
-    return None, error
+    return (best, None) if best is not None else (None, error)
 
 
 def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
@@ -170,7 +183,7 @@ def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
     quotes = dict(archived.get("quotes", {}))
     gaps = {}
     missing = [symbol for symbol in targets if symbol not in quotes]
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=16) as pool:
         requests = {symbol: pool.submit(collect, symbol, cutoff, previous_day, fetcher=fetcher, clock=clock)
                     for symbol in missing}
         for symbol, request in requests.items():
