@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "issued_at": "2026-11-30T12:47:16+08:00",
+  "calls": [
+    {
+      "check_day": "2026-11-30",
+      "quote_asof": "2026-11-30T11:30:00+08:00",
+      "etf_context": "unknown",
+      "code": "600988",
+      "roles": [
+        "comprehensive"
+      ],
+      "reference_price": 37.17,
+      "relation": "between",
+      "price": 36.4,
+      "high": 37.6,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-11-30T15:00:00+08:00",
+        "entry_rule": "13:15后核完整15分钟守住36.40元且金股ETF、同业改善，买区空。",
+        "stop": 35.6,
+        "exit_rule": "沿用原案可卖仓条件，既有触价在原窗内复盘。"
+      }
+    },
+    {
+      "check_day": "2026-11-30",
+      "quote_asof": "2026-11-30T11:30:00+08:00",
+      "etf_context": "unknown",
+      "code": "688757",
+      "roles": [
+        "technical"
+      ],
+      "reference_price": 36.19,
+      "relation": "above",
+      "price": 34.7,
+      "plan": {
+        "action": "avoid",
+        "valid_until": "2026-11-30T15:00:00+08:00",
+        "entry_rule": "原买窗11:15结束且上午价未进原买区，下午无新买区。",
+        "exit_rule": "本记录只作下午收盘预测，原减仓、保护及其时点以11月28日原件核实。"
+      }
+    },
+    {
+      "check_day": "2026-11-30",
+      "quote_asof": "2026-11-30T11:30:00+08:00",
+      "etf_context": "unknown",
+      "code": "600801",
+      "roles": [
+        "vcp"
+      ],
+      "reference_price": 27.44,
+      "relation": "below",
+      "price": 27.85,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-11-30T15:00:00+08:00",
+        "entry_rule": "15:00核日线收盘严格高于27.85元且全天成交量至少16443800股，延伸上限待核，下午无可执行买区。",
+        "stop": 26.3,
+        "exit_rule": "收破26.30元结构失效。参考初始防守26.02元，30.62元为1.5R保护启动参考。",
+        "vcp_checks": {
+          "daily_breakout": {
+            "pivot": 27.85,
+            "min_volume_shares": 16443800
+          }
+        }
+      }
+    }
+  ]
+}
