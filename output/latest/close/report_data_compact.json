@@ -16,8 +16,8 @@
     },
     "market_breadth": {
       "expected": 5,
-      "ratio": 0.0,
-      "valid": 0
+      "ratio": 1.0,
+      "valid": 5
     },
     "report_active": {
       "expected": 8,
@@ -26,13 +26,13 @@
     },
     "sectors_bottom": {
       "expected": 5,
-      "ratio": 0.0,
-      "valid": 0
+      "ratio": 1.0,
+      "valid": 5
     },
     "sectors_top": {
       "expected": 5,
-      "ratio": 0.0,
-      "valid": 0
+      "ratio": 1.0,
+      "valid": 5
     },
     "watch": {
       "expected": 14,
@@ -40,14 +40,17 @@
       "valid": 14
     }
   },
-  "degradation_actions": [
-    "cap capital_consistency_score at 60",
-    "market turnover unavailable; no market volume inference"
-  ],
+  "degradation_actions": [],
   "market": {
-    "breadth": {},
+    "breadth": {
+      "down": 524,
+      "flat": 98,
+      "limit_down": 4,
+      "limit_up": 252,
+      "up": 4958
+    },
     "breadth_limit_counts_method": "涨跌幅阈值估算，不含新股特殊规则核验",
-    "breadth_valid": false,
+    "breadth_valid": true,
     "calendar_source": "AKShare tool_trade_date_hist_sina",
     "indices": [
       {
@@ -86,10 +89,26 @@
       },
       {
         "amount_unit": "CNY",
+        "close_quote_verified": true,
+        "close_verification": {
+          "daily_bar": {
+            "close": 11153.736,
+            "date": "2026-11-30",
+            "high": 11178.298,
+            "low": 10708.005,
+            "open": 10853.286,
+            "volume": 76875879064.0
+          },
+          "market_date": "2026-11-30",
+          "quote_time": "2026-11-30T15:00:03+08:00",
+          "source": "新浪240分钟未复权日线",
+          "status": "verified"
+        },
         "code": "399001",
         "latest": 11153.736,
         "latest_price": 11153.736,
         "latest_trade_date": "2026-11-30",
+        "market_asof": "2026-11-30T15:00:00+08:00",
         "name": "深证成指",
         "pct_change": 3.1414500011512914,
         "previous_close": 10814.019,
@@ -104,10 +123,26 @@
       },
       {
         "amount_unit": "CNY",
+        "close_quote_verified": true,
+        "close_verification": {
+          "daily_bar": {
+            "close": 2542.182,
+            "date": "2026-11-30",
+            "high": 2556.158,
+            "low": 2392.074,
+            "open": 2442.587,
+            "volume": 25128565340.0
+          },
+          "market_date": "2026-11-30",
+          "quote_time": "2026-11-30T15:00:03+08:00",
+          "source": "新浪240分钟未复权日线",
+          "status": "verified"
+        },
         "code": "399006",
         "latest": 2542.182,
         "latest_price": 2542.182,
         "latest_trade_date": "2026-11-30",
+        "market_asof": "2026-11-30T15:00:00+08:00",
         "name": "创业板指",
         "pct_change": 4.018798967578885,
         "previous_close": 2443.964,
@@ -123,29 +158,86 @@
     ],
     "latest_completed_trading_day": "2026-11-30",
     "market_scope": "沪深A股（不含北交所）",
-    "sector_source": "unavailable",
-    "sectors_bottom": [],
-    "sectors_top": [],
-    "total_turnover": null,
-    "turnover_valid": false
+    "sector_source": "AKShare stock_board_industry_summary_ths",
+    "sectors_bottom": [
+      {
+        "category": "industry",
+        "name": "公路铁路运输",
+        "pct_change": -0.72,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "银行",
+        "pct_change": -0.65,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "煤炭开采加工",
+        "pct_change": -0.03,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "证券",
+        "pct_change": 0.07,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "港口航运",
+        "pct_change": 0.4,
+        "source": "AKShare stock_board_industry_summary_ths"
+      }
+    ],
+    "sectors_top": [
+      {
+        "category": "industry",
+        "name": "半导体",
+        "pct_change": 7.56,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "自动化设备",
+        "pct_change": 7.4,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "电子化学品",
+        "pct_change": 7.33,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "影视院线",
+        "pct_change": 6.52,
+        "source": "AKShare stock_board_industry_summary_ths"
+      },
+      {
+        "category": "industry",
+        "name": "通用设备",
+        "pct_change": 6.26,
+        "source": "AKShare stock_board_industry_summary_ths"
+      }
+    ],
+    "total_turnover": 2346531415698.0,
+    "turnover_valid": true
   },
   "market_asof": null,
   "market_date": "2026-11-30",
   "market_session": "market_close",
   "missing_core_fields": [],
-  "missing_optional_fields": [
-    "total_turnover",
-    "market_breadth",
-    "sectors_top",
-    "sectors_bottom"
-  ],
-  "planned_at": "2026-11-30T16:10:00+08:00",
+  "missing_optional_fields": [],
+  "planned_at": "2026-11-30T17:01:00+08:00",
   "point_in_time_recovered": false,
-  "published_at": "2026-11-30T16:11:31+08:00",
-  "quality_grade": "B",
+  "published_at": "2026-11-30T17:02:19+08:00",
+  "quality_grade": "A",
   "quality_profile": "trading_close",
   "quality_reasons": [
-    "quality profile thresholds met for grade B",
+    "quality profile thresholds met for grade A",
     "indices coverage 3/3",
     "core coverage 11/11"
   ],
@@ -156,44 +248,40 @@
   "report_cycle": "2026-11-30-close",
   "report_date": "2026-11-30",
   "risk_notice": "本快照只提供公开行情数据核验，不构成投资建议。",
-  "schedule_delay_minutes": 0.22,
+  "schedule_delay_minutes": 0.75,
   "schema_version": "1.6.1",
-  "snapshot_id": "20261130-1610-close-full-46379056511",
+  "snapshot_id": "20261130-1701-close-full-46386336302",
   "snapshot_mode": "full",
   "snapshot_type": "close",
   "source_status": {
     "market_overview": {
       "errors": [
-        "全市场采集未完整通过：RuntimeError: ReadTimeout: HTTPSConnectionPool(host='vip.stock.finance.sina.com.cn', port=443): Read timed out. (read timeout=15)",
         "AKShare stock_board_industry_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-        "AKShare stock_board_industry_summary_ths failed: 'NoneType' object has no attribute 'text'",
         "AKShare stock_board_concept_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
         "市场汇总仅在沪深A股全页数量核对通过时提供。"
       ],
-      "finished_at": "2026-11-30T16:11:31+08:00",
+      "finished_at": "2026-11-30T17:02:19+08:00",
       "records_expected": 5,
-      "records_valid": 1,
+      "records_valid": 3,
       "retry_count": 0,
       "source": "新浪证券批量行情（源日期时间）",
-      "started_at": "2026-11-30T16:10:13+08:00",
+      "started_at": "2026-11-30T17:01:45+08:00",
       "status": "partial"
     },
     "stock_quotes": {
       "errors": [
-        "sz399001 收盘日线核验缺失：ReadTimeout",
-        "sz399006 收盘日线核验缺失：ReadTimeout",
         "批量接口仅覆盖配置池；全市场成交额、宽度及板块排名缺失，禁止以池内汇总替代。"
       ],
-      "finished_at": "2026-11-30T16:10:51+08:00",
+      "finished_at": "2026-11-30T17:01:51+08:00",
       "records_expected": 30,
       "records_valid": 30,
       "retry_count": 0,
       "source": "新浪证券批量行情（源日期时间）",
-      "started_at": "2026-11-30T16:10:13+08:00",
+      "started_at": "2026-11-30T17:01:45+08:00",
       "status": "success"
     }
   },
-  "started_at": "2026-11-30T16:10:13+08:00",
+  "started_at": "2026-11-30T17:01:45+08:00",
   "stocks": [
     {
       "amount": 7456269632.0,
@@ -976,16 +1064,93 @@
     {
       "amount": 28919941600.23,
       "amount_unit": "CNY",
+      "boll_lower": 142.85906507799075,
+      "boll_mid": 185.57700000000003,
+      "boll_upper": 228.2949349220093,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 240.4,
+          "date": "2026-11-30",
+          "high": 247.37,
+          "low": 216.0,
+          "open": 225.0,
+          "volume": 126486602.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:35:00+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "300502",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 240.4,
+        "date": "2026-11-30",
+        "high": 247.37,
+        "low": 216.0,
+        "open": 225.0,
+        "volume": 126486602.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 55.56374285250939,
+      "kdj_j": 113.34063204796405,
+      "kdj_k": 74.82270591766094,
+      "kdj_previous_d": 45.93426131993362,
+      "kdj_previous_j": 105.79622083452678,
+      "kdj_previous_k": 65.888247824798,
       "latest_price": 240.4,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 184.921,
+      "ma20": 185.57700000000006,
+      "ma5": 203.51600000000002,
+      "ma60": 300.0005,
+      "ma_alignment": "mixed_or_converging",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": -30.07046971454436,
+      "macd_dif": -16.80610783163695,
+      "macd_hist": 26.528723765814817,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "新易盛",
       "pct_change": 5.97778169634986,
       "pool": "core",
       "previous_close": 226.84,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:35:00+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 28919941600.23,
@@ -999,9 +1164,7 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     },
     {
       "amount": 9970972554.97,
@@ -1531,16 +1694,93 @@
     {
       "amount": 2231671890.77,
       "amount_unit": "CNY",
+      "boll_lower": 29.180802413009296,
+      "boll_mid": 35.954499999999996,
+      "boll_upper": 42.728197586990696,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 37.0,
+          "date": "2026-11-30",
+          "high": 37.0,
+          "low": 35.05,
+          "open": 35.5,
+          "volume": 61405985.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:35:45+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "002837",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 37.0,
+        "date": "2026-11-30",
+        "high": 37.0,
+        "low": 35.05,
+        "open": 35.5,
+        "volume": 61405985.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 27.438826033642073,
+      "kdj_j": 94.83609488833483,
+      "kdj_k": 49.90458231853966,
+      "kdj_previous_d": 16.20594789119328,
+      "kdj_previous_j": 42.1587246510419,
+      "kdj_previous_k": 24.856873477809486,
       "latest_price": 37.0,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 33.339999999999996,
+      "ma20": 35.9545,
+      "ma5": 32.891999999999996,
+      "ma60": 48.01583333333333,
+      "ma_alignment": "bearish_alignment",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": -3.6228540193505663,
+      "macd_dif": -3.1554691567277544,
+      "macd_hist": 0.9347697252456237,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "英维克",
       "pct_change": 9.98810939357908,
       "pool": "watch",
       "previous_close": 33.64,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:35:45+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 2231671890.77,
@@ -1554,9 +1794,7 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     },
     {
       "amount": 6078939529.27,
@@ -1771,16 +2009,93 @@
     {
       "amount": 11238458878.87,
       "amount_unit": "CNY",
+      "boll_lower": 101.39519450974404,
+      "boll_mid": 125.50700000000002,
+      "boll_upper": 149.618805490256,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 145.86,
+          "date": "2026-11-30",
+          "high": 148.5,
+          "low": 135.95,
+          "open": 141.88,
+          "volume": 79101348.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:35:45+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "300476",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 145.86,
+        "date": "2026-11-30",
+        "high": 148.5,
+        "low": 135.95,
+        "open": 141.88,
+        "volume": 79101348.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 50.810989243275266,
+      "kdj_j": 114.4230001766383,
+      "kdj_k": 72.0149928877296,
+      "kdj_previous_d": 40.20898742104811,
+      "kdj_previous_j": 102.75294142854904,
+      "kdj_previous_k": 61.05697209021508,
       "latest_price": 145.86,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 121.263,
+      "ma20": 125.50699999999999,
+      "ma5": 131.14600000000002,
+      "ma60": 180.05133333333336,
+      "ma_alignment": "mixed_or_converging",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": -16.340217806509116,
+      "macd_dif": -10.532081154179906,
+      "macd_hist": 11.61627330465842,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "胜宏科技",
       "pct_change": 2.45855577409384,
       "pool": "watch",
       "previous_close": 142.36,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:35:45+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 11238458878.87,
@@ -1794,9 +2109,7 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     },
     {
       "amount": 4201426948.0,
@@ -2746,16 +3059,93 @@
     {
       "amount": 979070948.15,
       "amount_unit": "CNY",
+      "boll_lower": 4.558021968546465,
+      "boll_mid": 4.6775,
+      "boll_upper": 4.796978031453535,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 4.65,
+          "date": "2026-11-30",
+          "high": 4.72,
+          "low": 4.55,
+          "open": 4.6,
+          "volume": 210009252.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:35:15+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "003816",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 4.65,
+        "date": "2026-11-30",
+        "high": 4.72,
+        "low": 4.55,
+        "open": 4.6,
+        "volume": 210009252.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 36.301622598356566,
+      "kdj_j": 27.400696415703365,
+      "kdj_k": 33.33464720413883,
+      "kdj_previous_d": 37.78511029546544,
+      "kdj_previous_j": 15.507120399122329,
+      "kdj_previous_k": 30.359113663351067,
       "latest_price": 4.65,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 4.657,
+      "ma20": 4.6775,
+      "ma5": 4.622,
+      "ma60": 4.502333333333334,
+      "ma_alignment": "mixed_or_converging",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": 0.03938906287171752,
+      "macd_dif": 0.018489655571332086,
+      "macd_hist": -0.04179881460077087,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "中国广核",
       "pct_change": 1.0869565217391353,
       "pool": "supplemental",
       "previous_close": 4.6,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:35:15+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 979070948.15,
@@ -2769,23 +3159,98 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     },
     {
       "amount": 147385244.59,
       "amount_unit": "CNY",
+      "boll_lower": 5.204360068236377,
+      "boll_mid": 6.154,
+      "boll_upper": 7.103639931763623,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 5.37,
+          "date": "2026-11-30",
+          "high": 5.39,
+          "low": 5.29,
+          "open": 5.32,
+          "volume": 27545272.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:35:15+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "002746",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 5.37,
+        "date": "2026-11-30",
+        "high": 5.39,
+        "low": 5.29,
+        "open": 5.32,
+        "volume": 27545272.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 17.014955352577342,
+      "kdj_j": 7.298347488319685,
+      "kdj_k": 13.776086064491457,
+      "kdj_previous_d": 18.634389996620282,
+      "kdj_previous_j": -1.872137383880066,
+      "kdj_previous_k": 11.798880869786833,
       "latest_price": 5.37,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 5.8229999999999995,
+      "ma20": 6.154000000000001,
+      "ma5": 5.382,
+      "ma60": 6.294666666666667,
+      "ma_alignment": "bearish_alignment",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": -0.11846334361389427,
+      "macd_dif": -0.24597416979667752,
+      "macd_hist": -0.2550216523655665,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "仙坛股份",
       "pct_change": 0.7504690431519689,
       "pool": "supplemental",
       "previous_close": 5.33,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:35:15+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 147385244.59,
@@ -2799,23 +3264,98 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     },
     {
       "amount": 438613146.0,
       "amount_unit": "CNY",
+      "boll_lower": 10.522240735197247,
+      "boll_mid": 11.976,
+      "boll_upper": 13.429759264802755,
+      "close_quote_verified": true,
+      "close_verification": {
+        "daily_bar": {
+          "close": 12.04,
+          "date": "2026-11-30",
+          "high": 12.07,
+          "low": 11.66,
+          "open": 11.92,
+          "volume": 36915436.0
+        },
+        "market_date": "2026-11-30",
+        "quote_time": "2026-11-30T15:34:58+08:00",
+        "source": "新浪240分钟未复权日线",
+        "status": "verified"
+      },
       "code": "600967",
-      "indicator_status": "missing",
+      "completed_daily_bar": {
+        "close": 12.04,
+        "date": "2026-11-30",
+        "high": 12.07,
+        "low": 11.66,
+        "open": 11.92,
+        "volume": 36915436.0
+      },
+      "indicator_adjustment": "unadjusted",
+      "indicator_asof": "2026-11-30",
+      "indicator_history_rows": 160,
+      "indicator_is_completed_daily": true,
+      "indicator_parameters": {
+        "boll": [
+          20,
+          2
+        ],
+        "histogram_multiplier": 2,
+        "history_bars": 160,
+        "kd_seed": 50,
+        "kdj": [
+          9,
+          3,
+          3
+        ],
+        "macd": [
+          12,
+          26,
+          9
+        ],
+        "std_ddof": 0
+      },
+      "indicator_required_rows": 160,
+      "indicator_source": "新浪240分钟日线（未复权，已完成日线）",
+      "indicator_status": "ready",
+      "kdj_d": 36.35437158874519,
+      "kdj_j": 104.22823723652711,
+      "kdj_k": 58.97899347133916,
+      "kdj_previous_d": 25.0420606474482,
+      "kdj_previous_j": 68.44634932612996,
+      "kdj_previous_k": 39.51015687367545,
       "latest_price": 12.04,
       "latest_trade_date": "2026-11-30",
       "locked": false,
+      "ma10": 11.349,
+      "ma20": 11.975999999999999,
+      "ma5": 11.426,
+      "ma60": 12.850833333333334,
+      "ma_alignment": "mixed_or_converging",
+      "ma_data_source": "新浪已完成日线",
+      "ma_trend_signal": "unknown",
+      "macd_dea": -0.41876866306982186,
+      "macd_dif": -0.3995600474230727,
+      "macd_hist": 0.03841723129349828,
+      "market_asof": "2026-11-30T15:00:00+08:00",
       "name": "内蒙一机",
       "pct_change": 2.555366269165238,
       "pool": "supplemental",
       "previous_close": 11.74,
       "price_data_source": "新浪证券批量行情（源日期时间）",
+      "price_vs_ma10_pct": null,
+      "price_vs_ma10_position": "unknown",
+      "price_vs_ma20_pct": null,
+      "price_vs_ma20_position": "unknown",
+      "price_vs_ma5_pct": null,
+      "price_vs_ma5_position": "unknown",
+      "price_vs_ma60_pct": null,
+      "price_vs_ma60_position": "unknown",
       "quote_time": "2026-11-30T15:34:58+08:00",
       "same_phase_amount_ratio": null,
       "today_amount": 438613146.0,
@@ -2829,9 +3369,7 @@
       "valid_quote": true,
       "volume_comparison_valid": false,
       "volume_unit": "shares",
-      "warnings": [
-        "日线指标缺失：ReadTimeout: HTTPSConnectionPool(host='quotes.sina.cn', port=443): Read timed out. (read timeout=15)"
-      ]
+      "warnings": []
     }
   ],
   "suitable_reports": [
@@ -2844,15 +3382,11 @@
     "time_valid": true
   },
   "warnings": [
-    "sz399001 收盘日线核验缺失：ReadTimeout",
-    "sz399006 收盘日线核验缺失：ReadTimeout",
     "批量接口仅覆盖配置池；全市场成交额、宽度及板块排名缺失，禁止以池内汇总替代。",
-    "全市场采集未完整通过：RuntimeError: ReadTimeout: HTTPSConnectionPool(host='vip.stock.finance.sina.com.cn', port=443): Read timed out. (read timeout=15)",
     "AKShare stock_board_industry_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "AKShare stock_board_industry_summary_ths failed: 'NoneType' object has no attribute 'text'",
     "AKShare stock_board_concept_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "市场汇总仅在沪深A股全页数量核对通过时提供。"
   ],
   "workflow_attempt": 1,
-  "workflow_run_id": "46379056511"
+  "workflow_run_id": "46386336302"
 }
