@@ -14,6 +14,7 @@ from .daily_model_report_feedback import read_published
 from .early_model import block_interval, daily_results, fit, predictions
 from .ledger import stamp
 from .model import eligible_train
+from .selective_evidence import COSTS_BPS, describe_returns
 
 DATA = Path("output/research/daily_model")
 AUDITS = DATA / "feedback/audited"
@@ -101,6 +102,7 @@ def audited_labels(root, episodes, calendar, now, config):
                          "incumbent_score": episode["scores"][config["primary_model"]],
                          "label_end_date": exit_day, "first_on_day": first_on_day,
                          "target_t3_net_excess_pct": returns[0] - returns[1] - config["round_trip_cost_bps"] / 100,
+                         "gross_adjusted_stock_return_pct": returns[0],
                          "benchmark_code": audit["benchmark_code"],
                          "audit": {"file": path.relative_to(root).as_posix(),
                                    "sha256": hashlib.sha256(raw).hexdigest()}})
@@ -149,8 +151,9 @@ def fit_candidate(rows, active, policy, now):
 
 
 def forward_comparison(episodes, labels, candidate_ref, primary):
-    net_returns = {row["signal_id"]: row["target_t3_net_excess_pct"] for row in labels}
+    audited = {row["signal_id"]: row for row in labels}
     cohorts, by_day = defaultdict(list), defaultdict(list)
+    gross_by_arm = {kind: [] for kind in ("candidate", "incumbent", "early_rule")}
     for episode in episodes:
         if episode.get("research_candidate", {}).get("sha256") == candidate_ref["sha256"]:
             cohorts[episode["cohort_id"], episode["setup"]].append(episode)
@@ -160,9 +163,12 @@ def forward_comparison(episodes, labels, candidate_ref, primary):
         incumbent = min(group, key=lambda ep: (-ep["scores"][primary], ep["code"]))
         rule = min(group, key=lambda ep: (ep["features"]["signal_age_sessions"],
                                         abs(ep["features"]["distance_to_mid_atr"]), ep["code"]))
-        if any(winner["signal_id"] not in net_returns for winner in (shadow, incumbent, rule)):
+        if any(winner["signal_id"] not in audited for winner in (shadow, incumbent, rule)):
             continue
-        new, old, baseline = [net_returns[winner["signal_id"]] for winner in (shadow, incumbent, rule)]
+        matched = [audited[winner["signal_id"]] for winner in (shadow, incumbent, rule)]
+        new, old, baseline = [row["target_t3_net_excess_pct"] for row in matched]
+        for name, row in zip(gross_by_arm, matched, strict=True):
+            gross_by_arm[name].append(row["gross_adjusted_stock_return_pct"])
         by_day[shadow["prediction_registered_at"][:10]].append((new - old, new - baseline))
         paired += 1
     relative = [[statistics.mean(pair[i] for pair in pairs) for _, pairs in sorted(by_day.items())] for i in (0, 1)]
@@ -170,7 +176,13 @@ def forward_comparison(episodes, labels, candidate_ref, primary):
             "candidate_minus_incumbent_pct": statistics.mean(relative[0]) if by_day else None,
             "candidate_minus_rule_pct": statistics.mean(relative[1]) if by_day else None,
             "candidate_minus_incumbent_95_interval": block_interval(relative[0]),
-            "candidate_minus_rule_95_interval": block_interval(relative[1])}
+            "candidate_minus_rule_95_interval": block_interval(relative[1]),
+            "audited_absolute_net_returns": {
+                "denominator_per_arm": paired,
+                "costs_bps": {str(cost): {
+                    arm: describe_returns([value - cost / 100 for value in gross])
+                    for arm, gross in gross_by_arm.items()}
+                    for cost in COSTS_BPS}}}
 
 
 def run(root, config, episodes, calendar, now, *, proxy_rows, shadow_error=None):
@@ -208,8 +220,13 @@ def run(root, config, episodes, calendar, now, *, proxy_rows, shadow_error=None)
                           new_qualified_rows=len(new), new_qualified_signal_dates=len({row["date"] for row in new}),
                           rejected_labels=rejected)
             if in_trial:
+                # Keep the original winners fixed even if a selected prediction
+                # lacks on-time publication or a usable audit. Its cohort remains pending.
+                registered = (ep for ep in episodes.values()
+                              if ep["model_sha256"] == active_ref["sha256"]
+                              and stamp(ep["prediction_registered_at"]) <= now)
                 status.update(status="candidate_in_forward_trial",
-                              forward_comparison=forward_comparison(prospective, labels, ref, config["primary_model"]))
+                              forward_comparison=forward_comparison(registered, labels, ref, config["primary_model"]))
             if (status["forward_sessions"] >= thresholds["forward_sessions"]
                     and len(new) >= thresholds["qualified_rows"]
                     and status["new_qualified_signal_dates"] >= thresholds["qualified_signal_dates"]):
