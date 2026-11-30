@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-11-30T23:48:18+08:00
+- 更新时间：2026-12-01T03:40:24+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-11-30
 
@@ -9,15 +9,15 @@
 
 | 报告 | 状态 | 等级 | Snapshot ID | 权威文件 |
 |---|---|---|---|---|
-| early | ready_a | A | 20261130-0452-early-full-46308738308 | output/archive/2026/11/30/early/20261130-0452-early-full-46308738308.json |
-| noon | ready_b | B | 20261130-1131-noon-full-46347485830 | output/archive/2026/11/30/noon/20261130-1131-noon-full-46347485830.json |
-| evening | ready_a | A | 20261130-2348-evening-full-46454066194 | output/archive/2026/11/30/evening/20261130-2348-evening-full-46454066194.json |
+| early | ready_a | A | 20261201-0340-early-full-46497404446 | output/archive/2026/12/01/early/20261201-0340-early-full-46497404446.json |
+| noon | not_ready | 暂无 | 暂无 | 暂无 |
+| evening | not_ready | 暂无 | 暂无 | 暂无 |
 
 ## 权威快照指针
 
 | 类型 | 等级 | 报告周期 | 行情日期 | 最新行情时间 | 不可变文件 | SHA-256 |
 |---|---|---|---|---|---|---|
-| early | A | 2026-11-30-early | 2026-11-27 | 2026-11-27T15:35:57+08:00 | output/archive/2026/11/30/early/20261130-0452-early-full-46308738308.json | `3f3b707e3d3bd881e408e944ac4a003c53e7f82e0b7a943090ad8cb0f40f6689` |
+| early | A | 2026-12-01-early | 2026-11-30 | 2026-11-30T15:35:57+08:00 | output/archive/2026/12/01/early/20261201-0340-early-full-46497404446.json | `742f2c2c10dee2bd9f2a27498fe378a9ba4887f75dd46a794fed4cfd9e5c2f95` |
 | noon | B | 2026-11-30-noon | 2026-11-30 | 2026-11-30T11:30:00+08:00 | output/archive/2026/11/30/noon/20261130-1131-noon-full-46347485830.json | `72a3918aedfe04a4a11ff3e95a8728529952caeb382bbc6f2b75d11c565394ff` |
 | close | A | 2026-11-30-close | 2026-11-30 | 2026-11-30T15:35:57+08:00 | output/archive/2026/11/30/close/20261130-1726-close-full-46390100376.json | `b5f466ab2b3e63bc6afcb9123a071ba2ada0e399c433c43c5dcba3e85a6c84e6` |
 | evening | A | 2026-11-30-evening | 2026-11-30 | 2026-11-30T15:35:57+08:00 | output/archive/2026/11/30/evening/20261130-2348-evening-full-46454066194.json | `000874c7bea45c6e06417562de5b7347e4ec44b361805be5390c1ca95a7606e9` |
