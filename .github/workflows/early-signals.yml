@@ -5,12 +5,19 @@ on:
     branches: [main]
     paths:
       - "market_screen/early*.py"
+      - "market_screen/opening.py"
       - "market_screen/vcp.py"
       - "market_screen/exits.py"
       - "config/early_signals.json"
       - "tests/test_boll_early*.py"
       - ".github/workflows/early-signals.yml"
   workflow_dispatch:
+    inputs:
+      stage:
+        description: Run discovery or recover today's opening tape
+        type: choice
+        options: [discovery, opening]
+        default: discovery
   workflow_run:
     workflows: ["Shanghai Shenzhen BOLL screen", "Independent noon market ingestion"]
     types: [completed]
@@ -18,17 +25,21 @@ on:
   schedule:
     # Best effort polling. Actual quote age is checked independently.
     - cron: "*/5 1-7 * * 1-5"
+    - cron: "46,49 1 * * 1-5"
 
 permissions:
   contents: write
 
-concurrency:
-  group: early-boll-main
-  cancel-in-progress: false
-
 jobs:
   discover:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      && github.event.schedule != '46,49 1 * * 1-5'
+      && inputs.stage != 'opening'
+      && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
+    concurrency:
+      group: early-boll-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -77,6 +88,54 @@ jobs:
           git add --sparse output/early
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "research: publish early BOLL discovery and measured latency"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          exit 1
+
+  opening:
+    if: >-
+      github.event.schedule == '46,49 1 * * 1-5'
+      || inputs.stage == 'opening'
+      || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
+    concurrency:
+      group: opening-quotes-main
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /market_screen/
+            /report_support/
+            /reports/archive/
+            /output/cache/trade_calendar.json
+            /output/opening/
+      - name: Collect exact 09:45 bars with matched previous-session bars
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            python3 -m market_screen.opening
+          else
+            python3 -m market_screen.opening --replay
+          fi
+      - name: Publish the opening snapshot and its digest
+        shell: bash
+        run: |
+          if [[ ! -d output/opening ]]; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse output/opening
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: publish verified-timestamp opening bars"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
             git pull --rebase origin main

@@ -37,9 +37,9 @@ def _number(value):
     return number
 
 
-def sina_minute_url(symbol):
+def sina_minute_url(symbol, *, scale=1, count=1970):
     return "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?" + urlencode({
-        "symbol": symbol, "scale": 1, "ma": "no", "datalen": 1970})
+        "symbol": symbol, "scale": scale, "ma": "no", "datalen": count})
 
 
 def sina_minute_rows(raw):
