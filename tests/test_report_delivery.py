@@ -1,7 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 import unittest
 
-from report_support.delivery import assess_delivery, assess_verifier_run
+from report_support.delivery import assess_delivery, assess_verifier_run, wait_for_verifier_run
 from tests.test_report_index import report
 
 
@@ -34,8 +34,12 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual("recover_same_cycle", self.check(result=result)["action"])
 
     def test_tool_truncation_is_not_treated_as_delivery_failure(self):
-        result = {**self.old_result, "scheduled_for": self.last["scheduled_for"], "content_text": report()[:120], "content_truncated": True}
-        self.assertEqual("recorded_result_present", self.check(result=result)["action"])
+        last = {**self.last, "recorded_status": "completed"}
+        result = {**self.old_result, "run_id": last["id"], "scheduled_for": last["scheduled_for"],
+                  "content_text": report()[:120], "content_truncated": True}
+        self.assertEqual("recorded_result_present", self.check(last=last, result=result)["action"])
+        self.assertEqual("recover_same_cycle", self.check(last=last, result={**result, "run_id": "other-run"})["action"])
+        self.assertEqual("recover_same_cycle", self.check(result=result)["action"])
 
     def test_truncated_wrong_cycle_title_cannot_count_as_noon_delivery(self):
         result = {**self.old_result, "scheduled_for": self.last["scheduled_for"], "content_truncated": True}
@@ -59,6 +63,20 @@ class VerifierScheduleTests(unittest.TestCase):
         ready = self.check(due, "2026-11-03T11:30:00+08:00")
         self.assertEqual("execute_scheduled_branch", ready["action"])
         self.assertEqual(early["scheduled_for"], ready["scheduled_for"])
+
+    def test_december1_verifier_survives_early_wakeup(self):
+        observed = datetime.fromisoformat("2026-12-01T05:07:54.103403+00:00")
+        sleeps = []
+
+        def pause(seconds):
+            nonlocal observed
+            sleeps.append(seconds)
+            observed += timedelta(seconds=seconds)
+
+        result = wait_for_verifier_run("2026-12-01T05:10:00Z", clock=lambda: observed, pause=pause)
+        self.assertEqual([60, 60, 6], sleeps)
+        self.assertEqual(("execute_scheduled_branch", "verify_delivery", "noon"),
+                         (result["action"], result["role"], result["cycle"]))
 
     def test_delayed_scan_does_not_become_a_delivery_check(self):
         due = "2026-11-03T03:30:00Z"

@@ -316,10 +316,13 @@ class DailyModelTests(unittest.TestCase):
         alternate["code"] = "688700"
         unfinished = deepcopy(source)
         unfinished.update(code="600001", band_status="provisional")
-        rows, gaps, count = candidates({"market_date": "2026-11-16", "pools": {source["setup"]: [source, alternate, unfinished]}}, self.config)
+        hong_kong = {**source, "code": "00700"}
+        beijing = {**source, "code": "920001"}
+        pool = [source, alternate, unfinished, hong_kong, beijing]
+        rows, gaps, count = candidates({"market_date": "2026-11-16", "pools": {source["setup"]: pool}}, self.config)
         self.assertEqual(["600000"], [r["code"] for r in rows])
-        self.assertEqual(3, count)
-        self.assertEqual(2, sum(gaps.values()))
+        self.assertEqual(5, count)
+        self.assertEqual(4, sum(gaps.values()))
 
     def test_incompatible_relative_market_and_scale_sensitive_alpha_excluded(self):
         self.assertNotIn("relative_market_5d_pct", FEATURES)

@@ -1,4 +1,4 @@
-"""Freeze the official SH, SZ and BJ ordinary-share directory independently of screening."""
+"""Freeze the official ordinary-share directory independently of screening."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,8 @@ BSE_URL = "https://www.bse.cn/nqxxController/nqxxCnzq.do"
 BSE_PAGE = "https://www.bse.cn/nq/listedcompany.html"
 BASE = Path("output/boll")
 LATEST = BASE / "latest/a_share_catalog.json"
+SHSZ_SCOPE = "official_ordinary_A_share_directory_SH_SZ"
+THREE_EXCHANGE_SCOPE = SHSZ_SCOPE + "_BJ"
 
 
 def digest(raw):
@@ -88,7 +90,7 @@ def fetch_pages(fetcher=fetch_page):
         return [first, *pool.map(fetcher, range(1, count))]
 
 
-def publish(root, membership, day, now, pages=None):
+def publish(root, membership, day, now, pages=None, *, shsz_only=False):
     if not membership.get("accepted") or membership.get("report_date") != day or day != now.date().isoformat():
         raise ValueError("same_day_official_shsz_membership_required")
     rel = membership["universe_file"]
@@ -100,41 +102,45 @@ def publish(root, membership, day, now, pages=None):
         raise ValueError("shsz_catalog_source_hash_mismatch")
     shsz = json.loads(raw)["records"]
     counts = validate_universe(shsz, membership["universe_count"])["exchange_counts"]
+    scope = SHSZ_SCOPE if shsz_only else THREE_EXCHANGE_SCOPE
     pointer = root / LATEST
     if pointer.is_file():
         prior = json.loads(pointer.read_bytes())
-        if prior["market_date"] == day and prior["shsz_universe_sha256"] == digest(raw) and pages is None:
+        prior_scope = prior.get("scope", THREE_EXCHANGE_SCOPE if "BJ" in prior["exchange_counts"] else SHSZ_SCOPE)
+        if (prior["market_date"] == day and prior["shsz_universe_sha256"] == digest(raw)
+                and prior_scope == scope and pages is None):
             archived = (root / prior["selected_file"]).read_bytes()
             if digest(archived) == prior["sha256"]:
                 return prior
-    if pages is None:
+    if not shsz_only and pages is None:
         pages = fetch_pages()
         now = datetime.now(TZ)
-    beijing = parse_bse(pages, day)
+    beijing = [] if shsz_only else parse_bse(pages, day)
     if {x["code"] for x in shsz} & {x["code"] for x in beijing}:
         raise ValueError("duplicate_code_between_exchanges")
     if now.tzinfo is None or datetime.fromisoformat(membership["published_at"]) > now:
         raise ValueError("shsz_catalog_publication_time_invalid")
-    source = gzip.compress(canonical_bytes([page.decode("utf-8") for page in pages]), mtime=0)
     version = BASE / "archive" / day / ("catalog-" + now.strftime("%H%M%S%f"))
     directory = root / version
     directory.mkdir(parents=True, exist_ok=False)
-    (directory / "bse-pages.json.gz").write_bytes(source)
-    write_json(directory / "beijing.json", {"market_date": day, "records": beijing})
-    counts["BJ"] = len(beijing)
-    total = sum(counts.values())
     catalog = {"schema_version": 1, "market_date": day, "published_at": now.isoformat(), "status": "complete",
-               "scope": "official_ordinary_A_share_directory_SH_SZ_BJ",
-               "exchange_counts": counts, "total": total, "duplicates": 0,
-               "technical_screen_scope": "SH_SZ_only", "official_shsz": {"file": rel, "sha256": digest(raw)},
-               "official_bse": {"file": (version / "beijing.json").as_posix(),
+               "scope": scope, "exchange_counts": counts, "duplicates": 0,
+               "technical_screen_scope": "SH_SZ_only", "official_shsz": {"file": rel, "sha256": digest(raw)}}
+    if not shsz_only:
+        source = gzip.compress(canonical_bytes([page.decode("utf-8") for page in pages]), mtime=0)
+        (directory / "bse-pages.json.gz").write_bytes(source)
+        write_json(directory / "beijing.json", {"market_date": day, "records": beijing})
+        counts["BJ"] = len(beijing)
+        catalog["official_bse"] = {"file": (version / "beijing.json").as_posix(),
                                 "sha256": digest((directory / "beijing.json").read_bytes()),
                                 "source": BSE_URL, "source_page": BSE_PAGE, "pages": len(pages),
                                 "raw_file": (version / "bse-pages.json.gz").as_posix(), "raw_sha256": digest(source),
-                                "raw_page_sha256": [digest(page) for page in pages]}}
+                                "raw_page_sha256": [digest(page) for page in pages]}
+    total = sum(counts.values())
+    catalog["total"] = total
     write_json(directory / "catalog.json", catalog)
     result = {"market_date": day, "published_at": now.isoformat(), "total": total, "exchange_counts": counts,
-              "status": "complete", "selected_file": (version / "catalog.json").as_posix(),
+              "status": "complete", "scope": scope, "selected_file": (version / "catalog.json").as_posix(),
               "shsz_universe_sha256": digest(raw), "sha256": digest((directory / "catalog.json").read_bytes())}
     write_json(pointer, result)
     return result
@@ -142,10 +148,13 @@ def publish(root, membership, day, now, pages=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bse-pages", type=Path, help="Use immutable same-day official JSONP originals.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bse-pages", type=Path, help="Use immutable same-day official JSONP originals.")
+    mode.add_argument("--shsz-only", action="store_true", help="Publish the official Shanghai and Shenzhen directory only.")
     args = parser.parse_args()
     root = Path.cwd()
     today = datetime.now(TZ).date().isoformat()
     index = json.loads((root / BASE / "latest/manifest.json").read_bytes())
     pages = [p.read_bytes() for p in sorted(args.bse_pages.glob("*.jsonp"))] if args.bse_pages else None
-    print(json.dumps(publish(root, index["latest_universe"], today, datetime.now(TZ), pages), ensure_ascii=False))
+    print(json.dumps(publish(root, index["latest_universe"], today, datetime.now(TZ), pages,
+                             shsz_only=args.shsz_only), ensure_ascii=False))

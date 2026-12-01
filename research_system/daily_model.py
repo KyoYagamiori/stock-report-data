@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 
 from market_screen.early import POOLS
 from market_screen.history import TZ, canonical_bytes, write_json
@@ -189,6 +190,7 @@ def validate_completed_screen(screen, now):
     cutoff = datetime.fromisoformat(screen["market_date"] + "T15:00:00+08:00")
     published = datetime.fromisoformat(screen["published_at"])
     if (screen.get("phase") not in {"early", "close"}
+            or set(screen.get("exchange_counts", {})) - {"SH", "SZ"}
             or not screen.get("technical_screen_complete") or screen.get("unresolved_count") != 0
             or not screen.get("all_codes_accounted_for")
             or screen.get("market_cutoff") != cutoff.isoformat()
@@ -203,7 +205,7 @@ def candidates(queue, config):
             if row["code"] in seen:
                 continue
             seen.add(row["code"])
-            if not row["code"].startswith(("00", "60")):
+            if not re.fullmatch(r"(?:00|60)[0-9]{4}", row["code"]):
                 rejections["outside_historical_mainboard_scope"] += 1
                 continue
             if row.get("band_status") != "completed" or not row.get("structure_eligible"):

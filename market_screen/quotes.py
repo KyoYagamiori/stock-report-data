@@ -28,6 +28,8 @@ BASE_URL = "https://hq.sinajs.cn/list="
 BATCH_SIZE = 100
 MAX_WORKERS = 6
 MAX_ATTEMPTS = 2
+NOON_CLOSE = time(11, 30)
+NOON_COLLECTION_END = time(12, 20)
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Referer": "https://finance.sina.com.cn/",
@@ -72,6 +74,22 @@ def _clock(value: object) -> datetime | None:
         return stamp.astimezone(TIMEZONE)
     except (ValueError, TypeError, OverflowError):
         return None
+
+
+def _lunch_zero_activity(row: dict, observation: datetime, reference: datetime | None) -> bool:
+    """A dated cumulative zero during lunch establishes morning inactivity."""
+    if (row.get("minute_source") or not str(row.get("source_url", "")).startswith(BASE_URL)
+            or not row.get("raw_file") or not re.fullmatch(r"[0-9a-f]{64}", str(row.get("raw_sha256", "")))):
+        return False
+    try:
+        retrieved = datetime.fromisoformat(row["retrieved_at"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if retrieved.tzinfo is None or reference is None or retrieved > reference:
+        return False
+    cutoff = datetime.combine(observation.date(), NOON_CLOSE, tzinfo=TIMEZONE)
+    deadline = datetime.combine(observation.date(), NOON_COLLECTION_END, tzinfo=TIMEZONE)
+    return cutoff <= observation <= retrieved < deadline
 
 
 def _base_quote(code: str, *, name: str = "", symbol: str | None = None) -> dict:
@@ -173,8 +191,10 @@ def validate_quote(
 ) -> list[str]:
     """Return rejection reasons for an exact-date phase observation.
 
-``close`` requires a timestamp at or after 15:00.  ``noon`` accepts only
-11:29:00--11:30:59.  ``intraday`` requires a continuous trading session and a
+``close`` requires a timestamp at or after 15:00. ``noon`` retains its price
+window; a source-backed cumulative zero observed during the noon collection
+window can establish no trades while retaining its actual timestamp.
+``intraday`` requires a continuous trading session and a
 non-future timestamp.  Its reference clock is explicit ``now`` or the actual
 ``retrieved_at`` on the row; absent both it fails with ``clock_unavailable``.
 This helper never reads the system clock or rewrites provider dates/times.
@@ -198,26 +218,32 @@ This helper never reads the system clock or rewrites provider dates/times.
     elif status != "valid":
         reasons.append("invalid")
     reasons.extend(_structural_errors(row))
+    zero_activity = _number(row.get("volume")) == _number(row.get("amount")) == 0
+    if status in {"valid", "no_trades"} and (status == "no_trades") != zero_activity:
+        reasons.append("quote_activity_status_mismatch")
     observation_date = _quote_date(row.get("date"))
     observation_time = _quote_time(row.get("time"))
+    reference_value = now if now is not None else row.get("retrieved_at")
+    reference = _clock(reference_value) if reference_value is not None else None
     if observation_date is not None and observation_date != target:
         reasons.append("date_mismatch")
     if observation_time is not None:
         if phase == "close" and observation_time < time(15):
             reasons.append("not_close")
         elif phase == "noon" and not time(11, 29) <= observation_time <= time(11, 30, 59):
-            reasons.append("not_noon")
+            if reasons != ["no_trades"] or not _lunch_zero_activity(
+                row, datetime.combine(observation_date, observation_time, tzinfo=TIMEZONE), reference
+            ):
+                reasons.append("not_noon")
         elif phase == "intraday" and not (
             time(9, 30) <= observation_time <= time(11, 30, 59)
             or time(13) <= observation_time <= time(15, 0, 59)
         ):
             reasons.append("outside_trading_session")
-    reference_value = now if now is not None else row.get("retrieved_at")
     if reference_value is None:
         if phase == "intraday":
             reasons.append("clock_unavailable")
     else:
-        reference = _clock(reference_value)
         if reference is None:
             reasons.append("invalid_clock")
         elif observation_date is not None and observation_time is not None:

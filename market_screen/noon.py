@@ -108,7 +108,7 @@ def accepted_noon(root: Path, moment: datetime) -> dict:
         codes = [row["code"] for row in rows]
         if len(codes) != len(expected) or set(codes) != expected:
             raise ValueError("noon_quotes_missing_duplicate_or_substituted_codes")
-        valid, no_trades, gaps, times, raw_cache = 0, 0, [], [], {}
+        valid, gaps, times, no_trade_times, raw_cache = 0, [], [], [], {}
         for row in rows:
             quote = row.get("quote") or {}
             errors = validate_quote(quote, today, "noon", now=moment)
@@ -123,14 +123,16 @@ def accepted_noon(root: Path, moment: datetime) -> dict:
                 valid += 1
                 times.append(quote["time"])
             elif errors == ["no_trades"]:
-                no_trades += 1
-                times.append(quote["time"])
+                no_trade_times.append(quote["time"])
             else:
                 gaps.append({"code": row["code"], "reasons": errors})
+        no_trades = len(no_trade_times)
         result.update(universe_count=len(expected), valid_quotes=valid, no_trade_quotes=no_trades,
                       missing_quotes=len(gaps), quote_gaps=gaps, overlay_file=pointer["selected_file"],
                       overlay_sha256=pointer["sha256"], quote_time_min=min(times) if times else None,
-                      quote_time_max=max(times) if times else None, sha256_verified=True,
+                      quote_time_max=max(times) if times else None,
+                      no_trade_quote_time_min=min(no_trade_times, default=None),
+                      no_trade_quote_time_max=max(no_trade_times, default=None), sha256_verified=True,
                       scan_run_id=screen["run_id"], scan_published_at=screen["published_at"])
         quote_accepted = not (gaps or not overlay.get("full_market_overlay_complete")
                 or overlay.get("valid_quotes") != valid or overlay.get("no_trade_quotes") != no_trades)

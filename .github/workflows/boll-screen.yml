@@ -84,7 +84,7 @@ jobs:
             fi
           fi
           echo "phase=$phase" >> "$GITHUB_OUTPUT"
-      - name: Update daily history and screen every official A share
+      - name: Update daily history and screen Shanghai and Shenzhen A shares
         id: collect
         if: steps.cycle.outputs.phase != 'validate_only'
         continue-on-error: true
@@ -99,11 +99,11 @@ jobs:
           else
             python -m market_screen.runner --phase "$phase" --max-seconds 2400
           fi
-      - name: Reconcile the three-exchange listed share directory
+      - name: Reconcile the Shanghai and Shenzhen share directory
         if: steps.cycle.outputs.phase == 'close' && steps.collect.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 1
-        run: python -m market_screen.catalog
+        run: python -m market_screen.catalog --shsz-only
       - name: Preserve resumable history even after partial collection
         if: always() && steps.collect.outcome != 'skipped'
         uses: actions/cache/save@v4

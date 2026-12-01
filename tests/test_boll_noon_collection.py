@@ -13,7 +13,7 @@ from market_screen.history import write_json
 from market_screen.membership import freeze_membership, read_frozen_universe
 from market_screen.noon import accepted_noon, ensure_noon
 from market_screen.noon_collection import collect_noon, compare_noon
-from market_screen.quotes import parse_sina_quotes
+from market_screen.quotes import parse_sina_quotes, validate_quote
 from tests.test_boll_runner import CONFIG, history, sessions_ending, stock
 
 TODAY, TARGET = "2026-10-15", "2026-10-14"
@@ -79,9 +79,9 @@ class IndependentNoonTests(unittest.TestCase):
         self.baseline = runner.publish(self.root, directory, records, self.universe, self.metadata(TARGET), dates, quotes, {},
             TARGET + "T15:30:00+08:00", 1, self.config, moment=NOW.replace(day=14, hour=16))
 
-    def collector(self, stamps=None):
+    def collector(self, stamps=None, no_trade=None):
         def collect(universe, directory, **kwargs):
-            return self.quotes(universe, directory, stamps=stamps), {"fixture": True}
+            return self.quotes(universe, directory, stamps=stamps, no_trade=no_trade), {"fixture": True}
         return Mock(side_effect=collect)
 
     def execute(self, **kwargs):
@@ -263,6 +263,26 @@ class IndependentNoonTests(unittest.TestCase):
         gate = accepted_noon(self.root, NOW)
         self.assertFalse(gate["accepted"])
         self.assertIn("raw_quote_evidence_invalid", gate["quote_gaps"][0]["reasons"][0])
+
+    def test_lunch_zero_activity_counts_as_verified_no_trades_only(self):
+        repairer = Mock(side_effect=AssertionError("verified zero needs no minute recovery"))
+        summary = self.execute(quote_collector=self.collector({"000001": "11:34:55"}, {"000001"}), repairer=repairer)
+        gate = accepted_noon(self.root, NOW)
+        repairer.assert_not_called()
+        self.assertTrue(gate["accepted"], gate)
+        self.assertEqual((1, 1, 0), (gate["valid_quotes"], gate["no_trade_quotes"], gate["missing_quotes"]))
+        self.assertEqual("11:30:00", gate["quote_time_max"])
+        self.assertEqual("11:34:55", gate["no_trade_quote_time_max"])
+        comparison = summary["collection_details"]["noon_comparison"]
+        candidates = json.loads((self.root / comparison["candidate_file"]).read_text())
+        self.assertEqual(["600000"], [row["code"] for row in candidates["candidates"]])
+
+        overlay = json.loads((self.root / summary["overlay_file"]).read_text())
+        shard = json.loads((self.root / overlay["quote_shards"][0]["file"]).read_text())
+        quote = next(row["quote"] for row in shard["records"] if row["code"] == "000001")
+        for change in ({"date": TARGET}, {"raw_sha256": None}, {"retrieved_at": TODAY + "T13:00:00+08:00"},
+                       {"retrieved_at": TODAY + "T11:34:00+08:00"}, {"volume": 10.0}, {"amount": 100.0}):
+            self.assertNotEqual(["no_trades"], validate_quote({**quote, **change}, TODAY, "noon", now=NOW))
 
     def test_late_run_does_not_replace_an_existing_noon_audit(self):
         latest = self.root / "output/boll/latest/noon_update.json"

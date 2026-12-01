@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from datetime import datetime, time
 from math import ceil
+from time import sleep
 from zoneinfo import ZoneInfo
 
 from .index import CYCLES, validate_body
@@ -52,6 +53,20 @@ def assess_verifier_run(scheduled_for, *, moment):
     return {**base, "action": "execute_scheduled_branch"}
 
 
+def wait_for_verifier_run(scheduled_for, *, clock=lambda: datetime.now(TZ), pause=sleep):
+    """Wait on the same scheduled run with a bounded, renewable clock check."""
+    remaining = 300
+    while True:
+        decision = assess_verifier_run(scheduled_for, moment=clock())
+        if decision["action"] != "wait_until_scheduled":
+            return decision
+        if not remaining:
+            return {**decision, "action": "early_wait_budget_exhausted"}
+        seconds = min(decision["wait_seconds"], 60, remaining)
+        pause(seconds)
+        remaining -= seconds
+
+
 def assess_delivery(task, report_date, cycle, *, moment):
     slots = LEGACY_TIMES if report_date < OPENING_SCHEDULE_START else TIMES
     due = datetime.fromisoformat(report_date + "T" + slots[cycle] + "+08:00")
@@ -73,9 +88,12 @@ def assess_delivery(task, report_date, cycle, *, moment):
     if same_cycle(last) and last.get("recorded_status") == "in_progress":
         return {"action": "wait_for_active_run", "reason": "prevent_concurrent_duplicate",
                 "run_id": last.get("id")}
-    if same_cycle(result) and not result.get("is_failure_message") and result.get("chat_ref"):
+    if same_cycle(result) and result.get("run_id") and not result.get("is_failure_message") and result.get("chat_ref"):
         text = result.get("content_text", "")
-        if result.get("content_truncated") and text.startswith(f"# {report_date} {CYCLES[cycle]}"):
+        if (result.get("content_truncated") and isinstance(text, str)
+                and text.split("\n", 1)[0].strip() == f"# {report_date} {CYCLES[cycle]}"
+                and same_cycle(last) and last.get("recorded_status") == "completed"
+                and last.get("id") == result["run_id"]):
             return {"action": "recorded_result_present", "reason": "tool_excerpt_truncated",
                     "run_id": result.get("run_id"), "device_delivery": "unknown"}
         try:
@@ -86,3 +104,13 @@ def assess_delivery(task, report_date, cycle, *, moment):
             pass
     return {"action": "recover_same_cycle", "reason": last.get("recorded_status", "missing_matching_result")
             if same_cycle(last) else "missing_matching_run", "run_id": last.get("id")}
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Wait for a scheduled verification slot and print the due branch.")
+    parser.add_argument("scheduled_for", help="Current run's timezone-aware scheduled_for value.")
+    args = parser.parse_args()
+    print(json.dumps(wait_for_verifier_run(args.scheduled_for), ensure_ascii=False), flush=True)
