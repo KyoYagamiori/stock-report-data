@@ -1,43 +1,48 @@
 {
   "schema_version": "1.0",
-  "report_date": "2026-11-30",
-  "expected_market_date": "2026-11-27",
+  "report_date": "2026-12-01",
+  "expected_market_date": "2026-11-30",
   "is_trading_day": true,
-  "market_cutoff": "2026-11-30T11:30:00+08:00",
+  "market_cutoff": "2026-12-01T11:30:00+08:00",
   "attempts": [
     {
       "component": "full_market",
       "attempt": 1,
-      "run_id": "20261130T113050308344-noon"
+      "run_id": "20261201T113335684378-noon"
     },
     {
       "component": "report_snapshot",
       "attempt": 1,
       "grade": "B",
       "published": true,
-      "snapshot_id": "20261130-1131-noon-full-46347485830"
+      "snapshot_id": "20261201-1133-noon-full-46569344672"
+    },
+    {
+      "component": "full_market",
+      "attempt": 2,
+      "run_id": "20261201T113503488904-noon"
     }
   ],
-  "accepted": true,
+  "accepted": false,
   "full_market": {
-    "accepted": true,
-    "report_date": "2026-11-30",
-    "expected_market_date": "2026-11-27",
-    "valid_quotes": 5220,
+    "accepted": false,
+    "report_date": "2026-12-01",
+    "expected_market_date": "2026-11-30",
+    "valid_quotes": 5215,
     "no_trade_quotes": 3,
-    "missing_quotes": 0,
+    "missing_quotes": 5,
     "daily_baseline": {
       "accepted": true,
       "reasons": [],
-      "market_date": "2026-11-27",
-      "screen_file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/screen.json",
-      "candidate_file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/candidates.json",
-      "run_id": "20261130T113050308344-noon",
-      "published_at": "2026-11-30T11:31:01.349728+08:00",
+      "market_date": "2026-11-30",
+      "screen_file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/screen.json",
+      "candidate_file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/candidates.json",
+      "run_id": "20261201T113503488904-noon",
+      "published_at": "2026-12-01T11:35:12.930426+08:00",
       "universe_count": 5223,
       "status_counts": {
-        "screened": 4978,
-        "excluded": 245
+        "screened": 4979,
+        "excluded": 244
       },
       "universe_current": true,
       "technical_screen_complete": true,
@@ -46,296 +51,332 @@
     "current_screen": {
       "accepted": true,
       "reasons": [],
-      "run_id": "20261130T113050308344-noon",
-      "screen_file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/screen.json",
+      "run_id": "20261201T113503488904-noon",
+      "screen_file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/screen.json",
       "status_counts": {
-        "screened": 4978,
-        "excluded": 245
+        "screened": 4979,
+        "excluded": 244
       },
       "unresolved_codes": []
     },
     "official_membership_bytes_verified": true,
     "universe_count": 5223,
-    "quote_gaps": [],
-    "overlay_file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/overlay.json",
-    "overlay_sha256": "106dfac6c1b9d0d41904a8a6103245124e68d7eb4ec829a398573d6214876786",
+    "quote_gaps": [
+      {
+        "code": "600180",
+        "reasons": [
+          "no_trades",
+          "not_noon"
+        ]
+      },
+      {
+        "code": "603030",
+        "reasons": [
+          "no_trades",
+          "not_noon"
+        ]
+      },
+      {
+        "code": "688059",
+        "reasons": [
+          "no_trades",
+          "not_noon"
+        ]
+      },
+      {
+        "code": "688121",
+        "reasons": [
+          "no_trades",
+          "not_noon"
+        ]
+      },
+      {
+        "code": "688496",
+        "reasons": [
+          "no_trades",
+          "not_noon"
+        ]
+      }
+    ],
+    "overlay_file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/overlay.json",
+    "overlay_sha256": "7d2afca1ea002e8497708bd0bd75d06b37818f07d6a718fee165487e9e047d0e",
     "quote_time_min": "11:30:00",
-    "quote_time_max": "11:30:45",
+    "quote_time_max": "11:30:00",
     "sha256_verified": true,
-    "scan_run_id": "20261130T113050308344-noon",
-    "scan_published_at": "2026-11-30T11:31:01.349728+08:00",
-    "quote_coverage_accepted": true,
+    "scan_run_id": "20261201T113503488904-noon",
+    "scan_published_at": "2026-12-01T11:35:12.930426+08:00",
+    "quote_coverage_accepted": false,
     "full_universe_comparison": {
       "accepted": true,
-      "candidate_file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_candidates.json",
-      "candidate_sha256": "dadcdb20ab19aebc2a94e4ee0554617101550a084205d715bff1f4447f900123",
+      "candidate_file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_candidates.json",
+      "candidate_sha256": "f0e5e41c58f1d26231b35fc46af286bd98a04f783b33c92f3baf7aaee76fb0ec",
       "evaluated_count": 5223,
-      "eligible_count": 176,
+      "eligible_count": 286,
       "record_shards": [
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/000001-000518.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/000001-000518.json",
           "count": 100,
-          "sha256": "19cd6d23e41cfdc0b0210b4f52582eac2f4a17dbb4c4e0cb0aac727be4ada73f"
+          "sha256": "0a50e1bdfeb023c38e7bc837bc0684cea5dde6f6d79157ba5db71d5699dcd66a"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/000519-000672.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/000519-000672.json",
           "count": 100,
-          "sha256": "46679e86737d60d9f9d0c0c31d7481a45a2d3e8b323c4c2e2e93c7908cc60807"
+          "sha256": "4f4aa81c491f0e8faeee7819b1a27f6f3c8fc9a402287300f115c2bf1c4b51b5"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/000676-000822.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/000676-000822.json",
           "count": 100,
-          "sha256": "111d88c74fcaa9eab1111e868e88b8b2f50b8b1cdc74f8f4f664d55bb3760395"
+          "sha256": "1f9060e71ed3548463ca90f594939624df58dd51550d1b6e4cf6149d099c0f4b"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/000823-000981.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/000823-000981.json",
           "count": 100,
-          "sha256": "6db3e1b2a397ffd9ef674f4181d302edb9b441a97e4cbb814cdefbed132109b2"
+          "sha256": "52181e98c3d42036f39c8c483a44caaecce2b7e809ac169a4853c3c328414d7a"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/000983-001338.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/000983-001338.json",
           "count": 100,
-          "sha256": "2ca64f02c07123fdb02af65c152acff5898bedcbabf71b7dada1c30087d11650"
+          "sha256": "c78f23c430e15d8ff4734258b6dbda8df43cfe752b9145a0e15c3338d5f6cfa7"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/001339-002069.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/001339-002069.json",
           "count": 100,
-          "sha256": "503e9897f9f4955ff24b76dfb57238d16ba683e2a1d667fb7daeb09e55743fee"
+          "sha256": "76b8c426647ac7aedd185e6a468cc0457d2cbf04221a7096f769930b3ad4a208"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002072-002177.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002072-002177.json",
           "count": 100,
-          "sha256": "48efb01b1b95660e78d300563daac50475317b160b7144d51f96f5605b114fcc"
+          "sha256": "498723433be1053423b0eb3a163cacb0d0d10876d00fad048d1ba87005d34808"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002178-002282.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002178-002282.json",
           "count": 100,
-          "sha256": "ce38b5350b5ed041ff990900ebc27bd6ec764db90f55842f8d8e6367512c98df"
+          "sha256": "12f62957c12ff254ebde93c5cbc4d93b2a433f111f640c366ce2e6b319bb4e79"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002283-002388.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002283-002388.json",
           "count": 100,
-          "sha256": "c0f498c7b3faaab7e9d8cdb27ef4fc46c6b7cbbe2d63d8b67cf81447f69dcd70"
+          "sha256": "a62128363f3a7642169cd75b514921bbd38cbcb97ebf467f3c0e72969499baab"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002389-002497.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002389-002497.json",
           "count": 100,
-          "sha256": "964633e4ada73c56ed0784271235f34e603b7f18b87a662d90fa9f82e7264ce8"
+          "sha256": "d46b97cac54043352f57b65afc791ed98d8604506615b781ec1189b8bf4d4683"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002498-002605.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002498-002605.json",
           "count": 100,
-          "sha256": "64d4ee4776f87afd67e47487db2023f7f8311a61dad18b8e4de7ff713fea34de"
+          "sha256": "e386bf354b1af4c5c4d4f105c9be546da206b6e24e3c3bbd026e5f7ecc4c84bd"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002606-002716.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002606-002716.json",
           "count": 100,
-          "sha256": "d0192b17702c6e4d420e646981fcdc896963bd25e831a66a07f20490587cd0b9"
+          "sha256": "e3356d08e06c7edf6e6ffb6d09a56d6e8ba2fab479ec4fbb856b5149527dc94e"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002717-002832.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002717-002832.json",
           "count": 100,
-          "sha256": "02c0279e22a9dd3ef21677417755e100a850376a8bae1a8571ddb7e77df851e1"
+          "sha256": "60e6a875a18d941acc95e7da66a7193eb12b1f06b1d54c0b298ad2c6668eb80c"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002833-002942.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002833-002942.json",
           "count": 100,
-          "sha256": "f62dab1df2b4b17985ad989cb2968d50818c74b27268ee9f1b760f703e352270"
+          "sha256": "125f8b269e4cb1dd45443e41618aee7e7bac969fb8f99cfad3855e3629e76d3d"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/002943-300006.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/002943-300006.json",
           "count": 100,
-          "sha256": "b63f5927b0e245bbc19850e8bf9268e4aac3886af4b6ee54ec5fc638c86b40b6"
+          "sha256": "5988357f16aa99c3f86d25dbc19c5d39f28431b5cd4c255d8f194de668820a2b"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300007-300119.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300007-300119.json",
           "count": 100,
-          "sha256": "645689a35d05753c0960f6947392a6d98ff9fc10b33464917335177dde5aa8c1"
+          "sha256": "31caa6854aba81a76da7967596ad1690390b3d12422899191661b040326fd018"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300120-300225.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300120-300225.json",
           "count": 100,
-          "sha256": "7a2eb9d6c3323947a116c1ed350d732c6d6e8cc43a1b96df6c0f645e7487b602"
+          "sha256": "bb97b73cb92b87d48f302d2d87471a83739ea56934230f0f76af17a709c90a62"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300226-300334.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300226-300334.json",
           "count": 100,
-          "sha256": "edca5276b66f96f80b45eacbbb9e43098e87c79b9071a83d6d10153982f8c321"
+          "sha256": "73d97700016df1a05f22d6fc6190e92958584cbfed04f9f7e952dd59228da0ad"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300335-300445.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300335-300445.json",
           "count": 100,
-          "sha256": "f1e68b9ec032c6da9fd52901d55688473122ef30be9590efac22c9e40664b690"
+          "sha256": "76c278607a0d5891020027f53ec9ca19fcdfee72fc4cd3bf5d8ce25569d3a0ed"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300446-300549.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300446-300549.json",
           "count": 100,
-          "sha256": "7a88cfb566645339b38b022bc8b97644205f790591b6fa7b04d0982c8c248e7c"
+          "sha256": "0c9ba1b7ede99fb6400a7906dcc6ee6d962157065f984493a9785777323e4def"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300550-300652.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300550-300652.json",
           "count": 100,
-          "sha256": "80728e0581334e3e4aa8fa35f94babc5859aa731990d9009ab31f4dbb00c8fc5"
+          "sha256": "10eca8df4bb6f7c5f31c07f18ebdf467dd9fe38362accbfd1cb882ba3cc01282"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300653-300759.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300653-300759.json",
           "count": 100,
-          "sha256": "8feb893696cd82516086f5e796a3ad32ef37a471d6bf2b7bd1e64a2cf84b8cf8"
+          "sha256": "0ba74c9a5435dd7f3b09be6245c65b4ae566300349efb907a4eab075cc5b2f5e"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300760-300862.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300760-300862.json",
           "count": 100,
-          "sha256": "ae92faa54bd45c243063b8628a8643974fb2a1a8b4bd9b301983a7a31eb845f0"
+          "sha256": "57a4c1e86aed18143fb7f2d063909a5fe4600102c3320898b76f73483bd3dc19"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300863-300968.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300863-300968.json",
           "count": 100,
-          "sha256": "798fd37e05c29ed01ebb822dfa7cb7e72772b352cb22765d4f8c0a6cc8b9bd70"
+          "sha256": "e2143d71244b2ad25b2a75a11cbce02352666d570f659fdd76f226b5d3db42c2"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/300969-301075.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/300969-301075.json",
           "count": 100,
-          "sha256": "810faad1d94cf3ea9deac65b8fa6488469066fb297e4c3824f9a2b83d3fb8db8"
+          "sha256": "ce2ad61e01305fda4491b6777023c5a605e116c716a2237543f4f0f882a17d95"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/301076-301193.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/301076-301193.json",
           "count": 100,
-          "sha256": "892de368458968cacd686004a6262adb229ed3bf6efc298c19de2172003e4ed9"
+          "sha256": "510bdbe87f7ab2f0ee6c6908dd2e3226f144626230aefc6fc369c14350c38ebe"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/301195-301314.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/301195-301314.json",
           "count": 100,
-          "sha256": "d9d184a72541a25a945e26158033e2624b7a2e693394b9c74734da40f9339cc2"
+          "sha256": "00aef2b7e6b55e5ea9bb62e9364e93ac0cfe96d660cca0b8df324c95bf2d90ae"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/301315-301511.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/301315-301511.json",
           "count": 100,
-          "sha256": "b328ba05ab8a57b24becc5cb044a0016928dbb0806b7ae686a222f734e74718c"
+          "sha256": "c5f30c65aa64101754850324f6648f762f2da86e57686682585bc6f5b288b90a"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/301512-301699.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/301512-301699.json",
           "count": 100,
-          "sha256": "d54ecf3b7799456167aefda6fe2e029b6f955f34fbdee981d86fcd46ba5a2119"
+          "sha256": "9bf6114cb868323804ca9e509fe512ed709e1f0ac5c8292ca536e5e2178ecfac"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/301707-600128.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/301707-600128.json",
           "count": 100,
-          "sha256": "1f3e032de4bd8ecb7c408e388d96cf232b472a941532891b993fcaaad205c9c2"
+          "sha256": "e04a02fe5d7ef2aa67d8a61e34a5d2c745e7eac49bd3cf33b9ff9f8761523f92"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600129-600261.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600129-600261.json",
           "count": 100,
-          "sha256": "66e6bcf13f92f353b94d2eb1ba1b30e1c2ba3f11a367842cb1801d94c5b5706d"
+          "sha256": "48d6fe9c9e7c97765df26560693f6a24391f26f460e1f97b70118bb691e93e21"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600262-600395.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600262-600395.json",
           "count": 100,
-          "sha256": "5c94857d9af481c14ea48c04277fd4472206bc7b75a85ccff746bb3912bf0853"
+          "sha256": "52b1b900629c8310923795122a5c4aa33f1c692f4a40f1a90f21dc98da2bc281"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600396-600540.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600396-600540.json",
           "count": 100,
-          "sha256": "c80b57d2e2cd81f898b6f0d54d2b4e749949f684add8f7776c500479bff1c4af"
+          "sha256": "98451b5ebf764aa1d3d36f336713f46864d6f1e37f8647aa5f2d111f159aa9cd"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600543-600665.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600543-600665.json",
           "count": 100,
-          "sha256": "14429757baa87e3a153e229e627098a0ff6973193bc8967c80b8aff47ff1b232"
+          "sha256": "0381d9fec11a34d556dd03ba52887c7fb5c76edc0a80391a50da07311a86e066"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600666-600785.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600666-600785.json",
           "count": 100,
-          "sha256": "2b7f89e1eeb3d8a104cf1e078e9311577a2d15487051746ed7fef5a0f7e6d02a"
+          "sha256": "daee07e19da5ad40a981fdba11f2fd1a030b545cae883ae327cfd937d3fd0543"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600787-600917.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600787-600917.json",
           "count": 100,
-          "sha256": "7a19f48dc31b007d0ff6c0154494d8aedae7435e624629c24102894310f755dd"
+          "sha256": "d970b628046ec9f859727cacae16e49e760d5c260abf0293811140d01687513e"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/600918-601118.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/600918-601118.json",
           "count": 100,
-          "sha256": "379301497482ef91b774db6da579ec7d5a507ba2854fbf59c013b543bd0b62b8"
+          "sha256": "33f7df50fdb3422429b0d1cafb98dd4c1d52d71fa644a1ea952ff16516dd86e2"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/601121-601686.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/601121-601686.json",
           "count": 100,
-          "sha256": "d1bfef91f8a5cca15999e3770e4ab90fb095db7a2df9020d114dd4b4ee2fb442"
+          "sha256": "7e88ec2c6f649238ac2bf5c03a1972d984619b1ef2d2ca6095ad5ead342a6482"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/601688-603023.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/601688-603023.json",
           "count": 100,
-          "sha256": "652853bc5a0c9a40afff3dede2cf3a02e2ec323e27a739d6f34017b2c3075a8f"
+          "sha256": "ef14479b4b8484fdc4a683bc3c469e54744ebe94f26e5b2ed5dfb08d85c4b914"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603025-603138.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603025-603138.json",
           "count": 100,
-          "sha256": "390bdf02fd1d8605d2976941b07b5fb5d45726d2886904442029c10119ee2091"
+          "sha256": "4545b31f9f96285dc5deb250dee3267ade54069618ad22818177071f6eb8b78d"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603139-603275.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603139-603275.json",
           "count": 100,
-          "sha256": "fc27af0eec1c4a5c87885e1364c59d1f3f39793433cc50c2581944d4c65a7d3c"
+          "sha256": "b7d4caeeb7eae8fc840a04c9121a449ac06bf31c8a7a1c4fe76202c02dcfc682"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603276-603399.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603276-603399.json",
           "count": 100,
-          "sha256": "f8f364ba2cb9cc3caa44d269d2ff190a4fa91e42e335e2ee9bf853b7ed53d06c"
+          "sha256": "39107ecfc3730d090897e9006275f3dab38f66044c3fce884cd478f546d22110"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603400-603655.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603400-603655.json",
           "count": 100,
-          "sha256": "271c62617e64b3a728170613c646808c0c678582e95ee0ea9d5947117d3f980c"
+          "sha256": "8c2e8d8abcefe54e2c97ce39a277df7d824bbec82e6b613be739b554fce979ca"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603656-603836.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603656-603836.json",
           "count": 100,
-          "sha256": "c87cd318c0ed12f3f99e64295ff9d45f166634ac9f9c09588d684bbbd13ce663"
+          "sha256": "7b1aa467cbfeda7644eeefcad549add323b26bd7f888b5d60c2b1b35811994c5"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/603838-605009.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/603838-605009.json",
           "count": 100,
-          "sha256": "c05219d85daeaf4378dc9d91156aa8310ed568a34e22d07660fe9af44b7fe235"
+          "sha256": "89b345ca3b55ff96fd7ec908ec9dc14798ecbd871cccf7e4c4a16b77ade8f8c9"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/605011-605577.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/605011-605577.json",
           "count": 100,
-          "sha256": "3f18a510735954b83e69324f5b7b3a1f276a29093111ac3b8787940318b8cfa7"
+          "sha256": "554c9b413cb1ef82bf9201bcad81fc618a99e3c48c49890d3c1fb262206b2f35"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/605580-688108.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/605580-688108.json",
           "count": 100,
-          "sha256": "6b10d02ae88ff1b0f5b7de7367f05a6145d6b039a3f0e967969ed6625289b774"
+          "sha256": "fb179b4db9c4936a6850023d1789dc1dcf5b6ac65301b9a7f3ca586ff2b16b18"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688109-688221.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688109-688221.json",
           "count": 100,
-          "sha256": "589dfea7db5f27ed22899a7beb03b203ab013f719ac62c8051963ff8f44821e6"
+          "sha256": "cd8604f56df44803dfcd59e57341be36d20a275743e28313f0fe69fa7450f5e5"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688222-688337.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688222-688337.json",
           "count": 100,
-          "sha256": "01332fecb0aae3109576c868a4cbb73fa5221e7310e69e4c3a815ab366821d6b"
+          "sha256": "6ba22f6dc4eeff0fdd422a2d84a4f075d59d85d5ce86a20cab427e17c0ff2768"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688338-688506.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688338-688506.json",
           "count": 100,
-          "sha256": "754ad146fcb719390e46d3cac8ad91d033ab6d3f1772a381606eb59ff9c5d9db"
+          "sha256": "1cf03d818f2b4da46a53a0e3bb0ec22de6f05b4ace7fc774f28e71d6c20b21a1"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688507-688628.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688507-688628.json",
           "count": 100,
-          "sha256": "ee3687a1f552ea0f06485b0256e3fe22205fef88eae0d6e050899ffe5b05a7f3"
+          "sha256": "ee47917fe40dc368c2936755afed6e020142ec2163c33b7ce4f2ea9a690cfc5b"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688629-688798.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688629-688798.json",
           "count": 100,
-          "sha256": "f8eb43e4de7ba0f474c039acc75c62e14e97c0f9cc512b802c4d8c22b2b0610e"
+          "sha256": "1624224cc6b30e3fbc9e4a7a054ded0943b9e4b507e82b1ee4d87a647b02809b"
         },
         {
-          "file": "output/boll/archive/2026-11-27/20261130T113050308344-noon/noon_comparisons/688799-688981.json",
+          "file": "output/boll/archive/2026-11-30/20261201T113503488904-noon/noon_comparisons/688799-688981.json",
           "count": 23,
-          "sha256": "bbb403b34e6ff833b1c7bf48221d3fbac500af6eec4bc6c53a720efa83d0634b"
+          "sha256": "046b6f6ddfb99f3e1ead3d436dd60a8e273b8a378da4c71ef8d28e5a92ef9789"
         }
       ],
       "ranking_method": "completed_boll_score_with_noon_price_risk_gates_v1_fixed",
@@ -345,11 +386,11 @@
     "completed_daily_source": {
       "source": {
         "accepted": true,
-        "screen_file": "output/boll/archive/2026-11-27/20261127T165050-early/screen.json",
-        "sha256": "ba025b0d1c25a24aaaa4fb9800c74c04b384c66872590250429a5a24bfc7d234",
-        "run_id": "20261127T165050-early",
-        "market_date": "2026-11-27",
-        "published_at": "2026-11-27T16:52:38.065976+08:00",
+        "screen_file": "output/boll/archive/2026-11-30/20261201T113335684378-noon/screen.json",
+        "sha256": "a1d75e64243b212a0e7d589a831b3f7183c2126dde7136d5600ad1aa41a30a25",
+        "run_id": "20261201T113335684378-noon",
+        "market_date": "2026-11-30",
+        "published_at": "2026-12-01T11:33:49.999956+08:00",
         "record_shards_verified": 53,
         "reasons": []
       },
@@ -359,21 +400,25 @@
       "unresolved_codes": [],
       "history_policy": "Reuse immutable completed indicators; fetch at most 24 actual gaps, never an unfinished daily bar."
     },
-    "reasons": []
+    "reasons": [
+      "full_market_noon_quotes_incomplete"
+    ]
   },
   "report_snapshot": {
     "accepted": true,
     "status": "ready_b",
     "quality_grade": "B",
-    "selected_file": "output/archive/2026/11/30/noon/20261130-1131-noon-full-46347485830.json",
-    "snapshot_id": "20261130-1131-noon-full-46347485830",
+    "selected_file": "output/archive/2026/12/01/noon/20261201-1133-noon-full-46569344672.json",
+    "snapshot_id": "20261201-1133-noon-full-46569344672",
     "sha256_verified": true,
     "reasons": []
   },
-  "status": "updated",
-  "reasons": [],
-  "checked_at": "2026-11-30T11:32:09.685133+08:00",
+  "status": "incomplete",
+  "reasons": [
+    "full_market_noon_quotes_incomplete"
+  ],
+  "checked_at": "2026-12-01T11:35:20.088188+08:00",
   "policy": "Completed daily indicators and current 11:30 quotes are separate; no afternoon quotes or old dates relabeled as noon.",
-  "audit_file": "output/boll/noon_checks/2026-11-30/113209685133.json",
-  "audit_sha256": "09d51e6ec23cc5f7d6108c335519591c0781ccdc1be1b36facf67ce5dfd04649"
+  "audit_file": "output/boll/noon_checks/2026-12-01/113520088188.json",
+  "audit_sha256": "4be893aeee6ac80a751ec0163849cd25b0317cf253d5cf9c945cc8e3d68dc4e0"
 }
