@@ -1,0 +1,3305 @@
+{
+  "schema_version": "1.0",
+  "method_version": "boll_early_v3_20261105",
+  "mode": "active_research_discovery_unvalidated_ranking",
+  "model_status": "not_trained",
+  "probabilities_enabled": false,
+  "production_prediction_activation": false,
+  "report_date": "2026-12-01",
+  "market_date": "2026-11-30",
+  "phase": "intraday",
+  "published_at": "2026-12-01T10:30:00.366189+08:00",
+  "evaluated_count": 5223,
+  "feature_available_count": 3652,
+  "pool_counts": {
+    "fresh_mid_reclaim": 20,
+    "first_mid_retest": 9,
+    "squeeze_prepare": 20,
+    "first_expansion": 5
+  },
+  "shortlist": [
+    {
+      "code": "600121",
+      "name": "郑州煤电",
+      "industry": "采矿业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:55+08:00",
+      "band_status": "provisional",
+      "price": 4.39,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 5.06,
+        "invalidation_below": 3.97,
+        "contraction_depths_pct": [
+          24.90118577075099,
+          6.58823529411764
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.2645751633986925,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-10",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          },
+          {
+            "high": "2026-11-25",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 0.2605,
+        "reference_volume": 98111138.5,
+        "dry_volume_ratio": 0.9842284319226404,
+        "tight5_range_pct": 8.564231738035243,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": false,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 4.31,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 4.39,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 2.571976967370441,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 21.54150197628457
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 4.3895,
+        "upper": 4.935044681946401,
+        "lower": 3.843955318053599,
+        "width": 0.2485680291360753
+      },
+      "features": {
+        "atr20": 0.25800000000000006,
+        "distance_to_mid_atr": 0.0019379844961229565,
+        "distance_to_mid_pct": 0.011390818999879038,
+        "bandwidth_percentile_120": 0.425,
+        "mid_slope_5d_atr": 0.04263565891472914,
+        "return_5d_pct": 7.334963325183375,
+        "return_20d_pct": 4.773269689737458,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.6870229007633536,
+        "relative_market_5d_pct": 2.3954717914889567,
+        "relative_market_20d_pct": 7.223057071727778,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 4.19,
+        "mid_reclaim_close_threshold": 4.389473684210526,
+        "structural_reference_low": 3.97,
+        "prior20_high": null,
+        "previous_upper": 4.931930086074248,
+        "signal_day_low": 4.27,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 4.39,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 3.9,
+        "initial_risk_per_share": 0.48999999999999977,
+        "initial_risk_pct": 11.16173120728929,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 0.25800000000000006,
+        "profit_protection_arms_at": 5.125,
+        "partial_profit_at": 5.37,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "82af647b9a5dc02da8277f68",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "002845",
+      "name": "同兴达",
+      "industry": "C 制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:51+08:00",
+      "band_status": "provisional",
+      "price": 11.71,
+      "stage": "first_retest",
+      "setups": [
+        {
+          "pool": "first_mid_retest",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 12.4,
+        "invalidation_below": 10.23,
+        "contraction_depths_pct": [
+          17.500000000000004
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-19",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 0.5924999999999999,
+        "reference_volume": 6234392.0,
+        "dry_volume_ratio": 2.382303518931758,
+        "tight5_range_pct": 19.15933528836753,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": false,
+          "tight_last_five": false,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 11.91,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 11.71,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.1645569620253158,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 17.500000000000004
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 11.4195,
+        "upper": 12.115243487213498,
+        "lower": 10.723756512786501,
+        "width": 0.12185183015254591
+      },
+      "features": {
+        "atr20": 0.5879999999999999,
+        "distance_to_mid_atr": 0.4940476190476218,
+        "distance_to_mid_pct": 2.5438942160339817,
+        "bandwidth_percentile_120": 0.25,
+        "mid_slope_5d_atr": 0.0697278911564602,
+        "return_5d_pct": 0.3427592116538314,
+        "return_20d_pct": 7.529843893480259,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.05235602094241621,
+        "relative_market_5d_pct": -4.5967323220405865,
+        "relative_market_20d_pct": 9.97963127547058,
+        "signal_age_sessions": 2
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 10.89,
+        "mid_reclaim_close_threshold": 11.40421052631579,
+        "structural_reference_low": 10.23,
+        "prior20_high": null,
+        "previous_upper": 12.097200911367171,
+        "signal_day_low": 11.62,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 85.767,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 11.71,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 10.08,
+        "initial_risk_per_share": 1.6300000000000008,
+        "initial_risk_pct": 13.91972672929121,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 0.5879999999999999,
+        "profit_protection_arms_at": 14.155,
+        "partial_profit_at": 14.97,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "1686e1782c4f52fc279cb004",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "603183",
+      "name": "建研院",
+      "industry": "科学研究和技术服务业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:54+08:00",
+      "band_status": "provisional",
+      "price": 4.63,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        },
+        {
+          "pool": "squeeze_prepare",
+          "origin": "2026-11-26",
+          "signal_age_sessions": 3,
+          "signal_age_is_lower_bound": false
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 4.89,
+        "invalidation_below": 4.4,
+        "contraction_depths_pct": [
+          10.429447852760731,
+          4.555314533622557
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.4367742758708689,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-12",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          },
+          {
+            "high": "2026-11-24",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 0.15250000000000008,
+        "reference_volume": 20531832.0,
+        "dry_volume_ratio": 0.6322098291082842,
+        "tight5_range_pct": 5.909090909090908,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": true,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 4.6,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 4.63,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.704918032786883,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 10.020449897750494
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 4.6245,
+        "upper": 4.834688011075799,
+        "lower": 4.414311988924202,
+        "width": 0.0909019401344139
+      },
+      "features": {
+        "atr20": 0.1450000000000001,
+        "distance_to_mid_atr": 0.03793103448275595,
+        "distance_to_mid_pct": 0.1189317764082487,
+        "bandwidth_percentile_120": 0.058333333333333334,
+        "mid_slope_5d_atr": -0.003448275862067052,
+        "return_5d_pct": 2.8888888888888964,
+        "return_20d_pct": 6.436781609195408,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.49382716049382713,
+        "relative_market_5d_pct": -2.0506026448055215,
+        "relative_market_20d_pct": 8.886568991185728,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 4.35,
+        "mid_reclaim_close_threshold": 4.62421052631579,
+        "structural_reference_low": 4.4,
+        "prior20_high": null,
+        "previous_upper": 4.852282960524517,
+        "signal_day_low": 4.57,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 4.63,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 4.36,
+        "initial_risk_per_share": 0.2699999999999996,
+        "initial_risk_pct": 5.831533477321805,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.1450000000000001,
+        "profit_protection_arms_at": 5.035,
+        "partial_profit_at": 5.17,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "97f6d6bc9a8a7f7c204af6a2",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        },
+        {
+          "signal_id": "bde9c03397a9aa8914737c4e",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "600968",
+      "name": "海油发展",
+      "industry": "采矿业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:56+08:00",
+      "band_status": "provisional",
+      "price": 4.26,
+      "stage": "initial_expansion",
+      "setups": [
+        {
+          "pool": "first_expansion",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-25",
+        "pivot": 4.36,
+        "invalidation_below": 4.03,
+        "contraction_depths_pct": [
+          9.63302752293579,
+          5.399061032863839
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.5604739548401504,
+        "confirmed_swings": [
+          {
+            "high": "2026-10-29",
+            "low": "2026-11-05",
+            "known_on": "2026-11-09"
+          },
+          {
+            "high": "2026-11-18",
+            "low": "2026-11-25",
+            "known_on": "2026-11-27"
+          }
+        ],
+        "atr20": 0.10600000000000007,
+        "reference_volume": 36394334.0,
+        "dry_volume_ratio": 0.995248353768474,
+        "tight5_range_pct": 4.466501240694787,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": true,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 4.17,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 4.26,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.9433962264150988,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 7.568807339449545
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 4.16,
+        "upper": 4.258183501669069,
+        "lower": 4.0618164983309315,
+        "width": 0.047203606571667577
+      },
+      "features": {
+        "atr20": 0.10600000000000002,
+        "distance_to_mid_atr": 0.9433962264150908,
+        "distance_to_mid_pct": 2.4038461538461453,
+        "bandwidth_percentile_120": 0.016666666666666666,
+        "mid_slope_5d_atr": -0.18396226415094194,
+        "return_5d_pct": 3.9024390243902474,
+        "return_20d_pct": 1.6706443914080937,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.7801418439716289,
+        "relative_market_5d_pct": -1.0370525093041705,
+        "relative_market_20d_pct": 4.120431773398414,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 4.19,
+        "mid_reclaim_close_threshold": 4.1547368421052635,
+        "structural_reference_low": 4.03,
+        "prior20_high": null,
+        "previous_upper": 4.244653275605618,
+        "signal_day_low": 4.13,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 4.26,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 4.0,
+        "initial_risk_per_share": 0.2599999999999998,
+        "initial_risk_pct": 6.103286384976521,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.10600000000000002,
+        "profit_protection_arms_at": 4.65,
+        "partial_profit_at": 4.78,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "7c143d4a328c13cbbe45c354",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "603658",
+      "name": "安图生物",
+      "industry": "制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:57+08:00",
+      "band_status": "provisional",
+      "price": 38.65,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-23",
+        "pivot": 39.5,
+        "invalidation_below": 37.0,
+        "contraction_depths_pct": [
+          6.329113924050633
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-16",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          }
+        ],
+        "atr20": 1.056499999999999,
+        "reference_volume": 4994194.0,
+        "dry_volume_ratio": 0.7891503613996573,
+        "tight5_range_pct": 5.228579249931564,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 38.25,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 38.65,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.8045433033601535,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 6.329113924050633
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 38.6165,
+        "upper": 40.00935713553114,
+        "lower": 37.223642864468864,
+        "width": 0.07213792733837282
+      },
+      "features": {
+        "atr20": 1.058499999999999,
+        "distance_to_mid_atr": 0.03164855928199958,
+        "distance_to_mid_pct": 0.0867504823067744,
+        "bandwidth_percentile_120": 0.03333333333333333,
+        "mid_slope_5d_atr": -0.10344827586206626,
+        "return_5d_pct": 2.384105960264904,
+        "return_20d_pct": -1.2266802964477463,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.05602240896358091,
+        "relative_market_5d_pct": -2.555385573429514,
+        "relative_market_20d_pct": 1.223107085542574,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 39.13,
+        "mid_reclaim_close_threshold": 38.614736842105266,
+        "structural_reference_low": 36.53,
+        "prior20_high": null,
+        "previous_upper": 40.051265395095875,
+        "signal_day_low": 37.62,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 38.65,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 36.26,
+        "initial_risk_per_share": 2.3900000000000006,
+        "initial_risk_pct": 6.1836998706338955,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 1.058499999999999,
+        "profit_protection_arms_at": 42.235,
+        "partial_profit_at": 43.43,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "5488efcfa1be7f1dea524571",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "300782",
+      "name": "卓胜微",
+      "industry": "C 制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:54+08:00",
+      "band_status": "provisional",
+      "price": 53.7,
+      "stage": "first_retest",
+      "setups": [
+        {
+          "pool": "first_mid_retest",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 55.19,
+        "invalidation_below": 46.0,
+        "contraction_depths_pct": [
+          16.651567312919003
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-19",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 2.991999999999999,
+        "reference_volume": 8939016.5,
+        "dry_volume_ratio": 1.1323121508949,
+        "tight5_range_pct": 18.804347826086953,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": false,
+          "tight_last_five": false,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 54.32,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 53.7,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.49799465240641555,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 16.651567312919003
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 52.177,
+        "upper": 57.046928541570196,
+        "lower": 47.3070714584298,
+        "width": 0.18666954947851333
+      },
+      "features": {
+        "atr20": 2.958999999999999,
+        "distance_to_mid_atr": 0.5147009124704305,
+        "distance_to_mid_pct": 2.9189106311209967,
+        "bandwidth_percentile_120": 0.30833333333333335,
+        "mid_slope_5d_atr": -0.11777627576884132,
+        "return_5d_pct": 6.294536817102148,
+        "return_20d_pct": 7.615230460921851,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.2156721782890037,
+        "relative_market_5d_pct": 1.3550452834077298,
+        "relative_market_20d_pct": 10.065017842912171,
+        "signal_age_sessions": 2
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 49.9,
+        "mid_reclaim_close_threshold": 52.09684210526316,
+        "structural_reference_low": 46.0,
+        "prior20_high": null,
+        "previous_upper": 56.900740326879315,
+        "signal_day_low": 53.0,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 53.7,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 45.26,
+        "initial_risk_per_share": 8.440000000000005,
+        "initial_risk_pct": 15.716945996275614,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 2.958999999999999,
+        "profit_protection_arms_at": 66.36,
+        "partial_profit_at": 70.58,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "d221664485f8ce9eeb0c1376",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "002033",
+      "name": "丽江股份",
+      "industry": "N 公共环保",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:51+08:00",
+      "band_status": "provisional",
+      "price": 8.24,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        },
+        {
+          "pool": "squeeze_prepare",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2,
+          "signal_age_is_lower_bound": false
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-23",
+        "pivot": 8.39,
+        "invalidation_below": 7.92,
+        "contraction_depths_pct": [
+          5.601907032181175
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-18",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          }
+        ],
+        "atr20": 0.12850000000000045,
+        "reference_volume": 9259518.0,
+        "dry_volume_ratio": 1.0544209752602673,
+        "tight5_range_pct": 2.750000000000008,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 8.2,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 8.24,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.167315175097275,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 5.601907032181175
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 8.2345,
+        "upper": 8.469827431465182,
+        "lower": 7.999172568534818,
+        "width": 0.057156459157248755
+      },
+      "features": {
+        "atr20": 0.12900000000000036,
+        "distance_to_mid_atr": 0.04263565891472559,
+        "distance_to_mid_pct": 0.06679215495779545,
+        "bandwidth_percentile_120": 0.24166666666666667,
+        "mid_slope_5d_atr": -0.12790697674417675,
+        "return_5d_pct": 2.2332506203473823,
+        "return_20d_pct": -1.3173652694610682,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.4958677685950486,
+        "relative_market_5d_pct": -2.7062409133470355,
+        "relative_market_20d_pct": 1.1324221125292522,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 8.35,
+        "mid_reclaim_close_threshold": 8.23421052631579,
+        "structural_reference_low": 8.0,
+        "prior20_high": null,
+        "previous_upper": 8.480665743303861,
+        "signal_day_low": 8.14,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 8.24,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 7.96,
+        "initial_risk_per_share": 0.28000000000000025,
+        "initial_risk_pct": 3.398058252427187,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.12900000000000036,
+        "profit_protection_arms_at": 8.66,
+        "partial_profit_at": 8.8,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "a054a2a9d3cf95a0ddef7143",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        },
+        {
+          "signal_id": "cbbbf90cabb4a06aa3bbca2d",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "603766",
+      "name": "隆鑫通用",
+      "industry": "制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:55+08:00",
+      "band_status": "provisional",
+      "price": 16.6,
+      "stage": "initial_expansion",
+      "setups": [
+        {
+          "pool": "first_expansion",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-23",
+        "pivot": 16.58,
+        "invalidation_below": 15.77,
+        "contraction_depths_pct": [
+          4.366282595512427
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-20",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          }
+        ],
+        "atr20": 0.5465000000000005,
+        "reference_volume": 14936273.0,
+        "dry_volume_ratio": 1.1383128843453785,
+        "tight5_range_pct": 5.73979591836733,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 16.43,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 16.6,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": -0.03659652333028931,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 4.885404101326896
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 16.067,
+        "upper": 16.53851246006866,
+        "lower": 15.595487539931339,
+        "width": 0.058693279401090544
+      },
+      "features": {
+        "atr20": 0.5190000000000005,
+        "distance_to_mid_atr": 1.0269749518304447,
+        "distance_to_mid_pct": 3.3173585610257073,
+        "bandwidth_percentile_120": 0.008333333333333333,
+        "mid_slope_5d_atr": 0.4556840077071277,
+        "return_5d_pct": 2.850061957868655,
+        "return_20d_pct": 5.129829005699826,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.7202216066482049,
+        "relative_market_5d_pct": -2.089429575825763,
+        "relative_market_20d_pct": 7.579616387690146,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 15.79,
+        "mid_reclaim_close_threshold": 16.038947368421052,
+        "structural_reference_low": 15.68,
+        "prior20_high": null,
+        "previous_upper": 16.443981736127462,
+        "signal_day_low": 16.29,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 16.6,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 15.55,
+        "initial_risk_per_share": 1.0500000000000007,
+        "initial_risk_pct": 6.325301204819281,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.5190000000000005,
+        "profit_protection_arms_at": 18.175,
+        "partial_profit_at": 18.7,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "77a02db15fbcfef33b758fe8",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "601169",
+      "name": "北京银行",
+      "industry": "金融业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:54+08:00",
+      "band_status": "provisional",
+      "price": 6.13,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-20",
+        "pivot": 6.34,
+        "invalidation_below": 6.13,
+        "contraction_depths_pct": [
+          4.841402337228717,
+          3.312302839116721
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.6841618622865223,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-02",
+            "low": "2026-11-06",
+            "known_on": "2026-11-10"
+          },
+          {
+            "high": "2026-11-17",
+            "low": "2026-11-20",
+            "known_on": "2026-11-24"
+          }
+        ],
+        "atr20": 0.1455000000000001,
+        "reference_volume": 231853379.0,
+        "dry_volume_ratio": 1.033147905944472,
+        "tight5_range_pct": 4.635761589403975,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": true,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 6.1,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 6.13,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.4432989690721636,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 3.312302839116721
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 6.125,
+        "upper": 6.472361483184304,
+        "lower": 5.777638516815696,
+        "width": 0.11342415777446685
+      },
+      "features": {
+        "atr20": 0.1430000000000001,
+        "distance_to_mid_atr": 0.0349650349650342,
+        "distance_to_mid_pct": 0.08163265306122547,
+        "bandwidth_percentile_120": 0.7583333333333333,
+        "mid_slope_5d_atr": 0.8426573426573409,
+        "return_5d_pct": -3.0063291139240556,
+        "return_20d_pct": 4.607508532423199,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.41322314049586595,
+        "relative_market_5d_pct": -7.945820647618474,
+        "relative_market_20d_pct": 7.057295914413519,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 5.86,
+        "mid_reclaim_close_threshold": 6.124736842105263,
+        "structural_reference_low": 6.04,
+        "prior20_high": null,
+        "previous_upper": 6.477520491229658,
+        "signal_day_low": 6.04,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 6.13,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 6.0,
+        "initial_risk_per_share": 0.1299999999999999,
+        "initial_risk_pct": 2.1207177814029348,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.1430000000000001,
+        "profit_protection_arms_at": 6.325,
+        "partial_profit_at": 6.39,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "e815637a809e2e3de3d0087c",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "688228",
+      "name": "开普云",
+      "industry": "信息传输、软件和信息技术服务业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:56+08:00",
+      "band_status": "provisional",
+      "price": 78.5,
+      "stage": "first_retest",
+      "setups": [
+        {
+          "pool": "first_mid_retest",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 79.79,
+        "invalidation_below": 63.68,
+        "contraction_depths_pct": [
+          16.419477621735133
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-24",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 6.506000000000002,
+        "reference_volume": 2708905.5,
+        "dry_volume_ratio": 0.7283340079600414,
+        "tight5_range_pct": 25.29836683417086,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": false,
+          "tight_last_five": false,
+          "volume_dry": true,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 79.11,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 78.5,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.19827851214263847,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 20.190500062664498
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 74.83,
+        "upper": 87.37094254830951,
+        "lower": 62.28905745169048,
+        "width": 0.33518488703219335
+      },
+      "features": {
+        "atr20": 6.4955000000000025,
+        "distance_to_mid_atr": 0.5650065429913017,
+        "distance_to_mid_pct": 4.904450086863554,
+        "bandwidth_percentile_120": 0.6083333333333333,
+        "mid_slope_5d_atr": 0.22554075898699144,
+        "return_5d_pct": 12.142857142857144,
+        "return_20d_pct": 24.307205067300085,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.43465662126919696,
+        "relative_market_5d_pct": 7.203365609162726,
+        "relative_market_20d_pct": 26.756992449290404,
+        "signal_age_sessions": 2
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 63.15,
+        "mid_reclaim_close_threshold": 74.63684210526316,
+        "structural_reference_low": 63.68,
+        "prior20_high": null,
+        "previous_upper": 87.4606235626486,
+        "signal_day_low": 76.5,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 76.697,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 78.5,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 62.05,
+        "initial_risk_per_share": 16.450000000000003,
+        "initial_risk_pct": 20.955414012738856,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 6.4955000000000025,
+        "profit_protection_arms_at": 103.175,
+        "partial_profit_at": 111.4,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "0903dabc6be4e80b66cc55bc",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "601018",
+      "name": "宁波港",
+      "industry": "交通运输、仓储和邮政业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:56+08:00",
+      "band_status": "provisional",
+      "price": 3.6,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        },
+        {
+          "pool": "squeeze_prepare",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2,
+          "signal_age_is_lower_bound": false
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-20",
+        "pivot": 3.68,
+        "invalidation_below": 3.58,
+        "contraction_depths_pct": [
+          4.143646408839774,
+          2.717391304347827
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.6557971014492764,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-09",
+            "low": "2026-11-13",
+            "known_on": "2026-11-17"
+          },
+          {
+            "high": "2026-11-19",
+            "low": "2026-11-20",
+            "known_on": "2026-11-24"
+          }
+        ],
+        "atr20": 0.07850000000000006,
+        "reference_volume": 54634686.5,
+        "dry_volume_ratio": 1.13817254172402,
+        "tight5_range_pct": 3.661971830985933,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 3.59,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 3.6,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.0191082802547773,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 2.717391304347827
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 3.5965,
+        "upper": 3.6873350152749476,
+        "lower": 3.505664984725052,
+        "width": 0.05051300724312403
+      },
+      "features": {
+        "atr20": 0.07750000000000004,
+        "distance_to_mid_atr": 0.045161290322584244,
+        "distance_to_mid_pct": 0.09731683581259976,
+        "bandwidth_percentile_120": 0.18333333333333332,
+        "mid_slope_5d_atr": 0.16129032258064163,
+        "return_5d_pct": -0.8264462809917328,
+        "return_20d_pct": 0.278551532033422,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.14084507042253877,
+        "relative_market_5d_pct": -5.765937814686151,
+        "relative_market_20d_pct": 2.7283389140237424,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 3.59,
+        "mid_reclaim_close_threshold": 3.5963157894736844,
+        "structural_reference_low": 3.55,
+        "prior20_high": null,
+        "previous_upper": 3.6868625335328042,
+        "signal_day_low": 3.56,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 3.6,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 3.53,
+        "initial_risk_per_share": 0.07000000000000028,
+        "initial_risk_pct": 1.9444444444444524,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.07750000000000004,
+        "profit_protection_arms_at": 3.705,
+        "partial_profit_at": 3.74,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "7c8897e38e4f0973adbe56a0",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        },
+        {
+          "signal_id": "115addf4ccd8f0189026a366",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "603565",
+      "name": "中谷物流",
+      "industry": "交通运输、仓储和邮政业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:55+08:00",
+      "band_status": "provisional",
+      "price": 13.0,
+      "stage": "initial_expansion",
+      "setups": [
+        {
+          "pool": "first_expansion",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-16",
+        "pivot": 13.15,
+        "invalidation_below": 12.01,
+        "contraction_depths_pct": [
+          13.540856031128412,
+          8.669201520912551
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.6402255146191163,
+        "confirmed_swings": [
+          {
+            "high": "2026-10-14",
+            "low": "2026-10-23",
+            "known_on": "2026-10-27"
+          },
+          {
+            "high": "2026-11-04",
+            "low": "2026-11-16",
+            "known_on": "2026-11-18"
+          }
+        ],
+        "atr20": 0.40600000000000025,
+        "reference_volume": 20472366.5,
+        "dry_volume_ratio": 0.9124545030004225,
+        "tight5_range_pct": 9.63026655202064,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": true,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": false,
+          "tight_last_five": false,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 12.55,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 13.0,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.3694581280788184,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 8.669201520912551
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 12.437,
+        "upper": 12.947768049118189,
+        "lower": 11.92623195088181,
+        "width": 0.08213685762132167
+      },
+      "features": {
+        "atr20": 0.41750000000000026,
+        "distance_to_mid_atr": 1.3485029940119766,
+        "distance_to_mid_pct": 4.526815148347674,
+        "bandwidth_percentile_120": 0.075,
+        "mid_slope_5d_atr": -0.2035928143712594,
+        "return_5d_pct": 4.585679806918752,
+        "return_20d_pct": 1.3250194855806807,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.7364975450081807,
+        "relative_market_5d_pct": -0.35381172677566575,
+        "relative_market_20d_pct": 3.774806867571001,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 12.83,
+        "mid_reclaim_close_threshold": 12.407368421052631,
+        "structural_reference_low": 11.63,
+        "prior20_high": null,
+        "previous_upper": 12.906088735210536,
+        "signal_day_low": 12.44,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 13.0,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 11.52,
+        "initial_risk_per_share": 1.4800000000000004,
+        "initial_risk_pct": 11.384615384615387,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 0.41750000000000026,
+        "profit_protection_arms_at": 15.22,
+        "partial_profit_at": 15.96,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "ac1334cd842cc4d9beeef477",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "000791",
+      "name": "甘肃能源",
+      "industry": "D 水电煤气",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:51+08:00",
+      "band_status": "provisional",
+      "price": 6.42,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-25",
+        "pivot": 6.6,
+        "invalidation_below": 6.14,
+        "contraction_depths_pct": [
+          6.969696969696971
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-18",
+            "low": "2026-11-25",
+            "known_on": "2026-11-27"
+          }
+        ],
+        "atr20": 0.15399999999999986,
+        "reference_volume": 12756740.0,
+        "dry_volume_ratio": 0.9272024043760396,
+        "tight5_range_pct": 4.56026058631922,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": true,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 6.4,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 6.42,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.168831168831168,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 6.969696969696971
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 6.4145,
+        "upper": 6.671752793959561,
+        "lower": 6.15724720604044,
+        "width": 0.08020977284575898
+      },
+      "features": {
+        "atr20": 0.1554999999999999,
+        "distance_to_mid_atr": 0.035369774919611706,
+        "distance_to_mid_pct": 0.08574323797645445,
+        "bandwidth_percentile_120": 0.24166666666666667,
+        "mid_slope_5d_atr": -0.21864951768488639,
+        "return_5d_pct": 2.2292993630573132,
+        "return_20d_pct": -1.2307692307692353,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.3053435114503822,
+        "relative_market_5d_pct": -2.7101921706371046,
+        "relative_market_20d_pct": 1.2190181512210851,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 6.5,
+        "mid_reclaim_close_threshold": 6.41421052631579,
+        "structural_reference_low": 6.14,
+        "prior20_high": null,
+        "previous_upper": 6.67844422478678,
+        "signal_day_low": 6.36,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 6.42,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 6.1,
+        "initial_risk_per_share": 0.3200000000000003,
+        "initial_risk_pct": 4.984423676012466,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.1554999999999999,
+        "profit_protection_arms_at": 6.9,
+        "partial_profit_at": 7.06,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "e5c9f015bb1d5c47d1ca2abc",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "688585",
+      "name": "上纬新材",
+      "industry": "制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:58+08:00",
+      "band_status": "provisional",
+      "price": 205.32,
+      "stage": "first_retest",
+      "setups": [
+        {
+          "pool": "first_mid_retest",
+          "origin": "2026-11-27",
+          "signal_age_sessions": 2
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-26",
+        "pivot": 244.2,
+        "invalidation_below": 155.02,
+        "contraction_depths_pct": [
+          39.45126945126945,
+          23.173753593022095
+        ],
+        "contraction_count": 2,
+        "contraction_ratio": 0.5874019750276102,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-11",
+            "low": "2026-11-23",
+            "known_on": "2026-11-25"
+          },
+          {
+            "high": "2026-11-24",
+            "low": "2026-11-26",
+            "known_on": "2026-11-30"
+          }
+        ],
+        "atr20": 24.063499999999998,
+        "reference_volume": 13087528.5,
+        "dry_volume_ratio": 1.0776312731620794,
+        "tight5_range_pct": 45.142562250032235,
+        "trend_pass": true,
+        "checks": {
+          "multiple_contracting_pullbacks": true,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": false,
+          "last_depth_tight": false,
+          "tight_last_five": false,
+          "volume_dry": false,
+          "rising_ma50_context": true,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 213.8,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 205.32,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 1.6157250607766949,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 36.51924651924651
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 190.269,
+        "upper": 238.16662077598428,
+        "lower": 142.37137922401573,
+        "width": 0.5034726705452204
+      },
+      "features": {
+        "atr20": 24.0345,
+        "distance_to_mid_atr": 0.6262248018473439,
+        "distance_to_mid_pct": 7.910379515317789,
+        "bandwidth_percentile_120": 0.7083333333333334,
+        "mid_slope_5d_atr": 0.21889367367742185,
+        "return_5d_pct": 7.009954656798878,
+        "return_20d_pct": 31.691360400230906,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.5080545229244094,
+        "relative_market_5d_pct": 2.07046312310446,
+        "relative_market_20d_pct": 34.141147782221225,
+        "signal_age_sessions": 2
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 155.91,
+        "mid_reclaim_close_threshold": 189.47684210526316,
+        "structural_reference_low": 155.02,
+        "prior20_high": null,
+        "previous_upper": 237.4026354223617,
+        "signal_day_low": 196.66,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 87.0,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 205.32,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 149.01,
+        "initial_risk_per_share": 56.31,
+        "initial_risk_pct": 27.425482174167154,
+        "entry_risk_acceptable": false,
+        "entry_decision": "skip_entry_structure_too_wide",
+        "pivot": null,
+        "initial_atr": 24.0345,
+        "profit_protection_arms_at": 289.785,
+        "partial_profit_at": 317.94,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "b15d00bc8868a0cb7194ebbf",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    },
+    {
+      "code": "600388",
+      "name": "紫金龙净",
+      "industry": "制造业",
+      "daily_asof": "2026-11-30",
+      "price_asof": "2026-12-01T10:29:56+08:00",
+      "band_status": "provisional",
+      "price": 16.83,
+      "stage": "initial_reclaim",
+      "setups": [
+        {
+          "pool": "fresh_mid_reclaim",
+          "origin": "2026-12-01",
+          "signal_age_sessions": 0
+        },
+        {
+          "pool": "squeeze_prepare",
+          "origin": "2026-11-26",
+          "signal_age_sessions": 3,
+          "signal_age_is_lower_bound": false
+        }
+      ],
+      "structure_eligible": true,
+      "vcp_shadow": {
+        "version": "vcp_shadow_20261113_v1",
+        "available": true,
+        "matched": false,
+        "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+        "production_activation": false,
+        "base_asof": "2026-11-30",
+        "origin": "2026-11-25",
+        "pivot": 17.25,
+        "invalidation_below": 15.74,
+        "contraction_depths_pct": [
+          8.7536231884058
+        ],
+        "contraction_count": 1,
+        "contraction_ratio": 1.0,
+        "confirmed_swings": [
+          {
+            "high": "2026-11-17",
+            "low": "2026-11-25",
+            "known_on": "2026-11-27"
+          }
+        ],
+        "atr20": 0.5204999999999996,
+        "reference_volume": 8468193.0,
+        "dry_volume_ratio": 1.02275621257097,
+        "tight5_range_pct": 6.988564167725531,
+        "trend_pass": false,
+        "checks": {
+          "multiple_contracting_pullbacks": false,
+          "base_long_enough": false,
+          "final_low_recent": true,
+          "initial_depth_controlled": true,
+          "last_depth_tight": false,
+          "tight_last_five": true,
+          "volume_dry": false,
+          "rising_ma50_context": false,
+          "atr_and_volume_available": true
+        },
+        "previous_close": 16.76,
+        "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+        "observation_asof": "2026-12-01",
+        "price": 16.83,
+        "bar_status": "provisional",
+        "entry_qualified": false,
+        "stage": "no_vcp_setup",
+        "distance_to_pivot_atr": 0.8069164265129721,
+        "completed_volume_ratio": null,
+        "same_time_volume_confirmation": "not_supplied",
+        "risk_from_pivot_pct": 8.7536231884058
+      },
+      "rejection_reasons": [],
+      "entry_status": "confirmation_and_diligence_required",
+      "entry_qualified": false,
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "company_catalyst_review_required",
+        "dated_subsector_benchmark_unavailable",
+        "unfinished_daily_band_requires_close_confirmation",
+        "completed_5_15_minute_confirmation_unavailable",
+        "same_time_volume_reference_required"
+      ],
+      "boll": {
+        "mid": 16.7975,
+        "upper": 17.58801565449395,
+        "lower": 16.006984345506048,
+        "width": 0.09412301288810249
+      },
+      "features": {
+        "atr20": 0.5144999999999997,
+        "distance_to_mid_atr": 0.063168124392612,
+        "distance_to_mid_pct": 0.1934811727935637,
+        "bandwidth_percentile_120": 0.16666666666666666,
+        "mid_slope_5d_atr": 0.01749271137026306,
+        "return_5d_pct": 2.4345709068776644,
+        "return_20d_pct": 0.6578947368421018,
+        "volume_vs_previous20_median": null,
+        "alpha101_101": 0.4672897196261634,
+        "relative_market_5d_pct": -2.5049206268167534,
+        "relative_market_20d_pct": 3.107682118832422,
+        "signal_age_sessions": 0
+      },
+      "conditional_prices": {
+        "mid_turns_up_if_close_above": 16.72,
+        "mid_reclaim_close_threshold": 16.79578947368421,
+        "structural_reference_low": 15.74,
+        "prior20_high": null,
+        "previous_upper": 17.583065104779628,
+        "signal_day_low": 16.57,
+        "meaning": "algebraic_close_scenarios_not_a_price_forecast"
+      },
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 16.83,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 15.61,
+        "initial_risk_per_share": 1.2199999999999989,
+        "initial_risk_pct": 7.248960190136655,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": null,
+        "initial_atr": 0.5144999999999997,
+        "profit_protection_arms_at": 18.66,
+        "partial_profit_at": 19.27,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+        "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+      },
+      "original_contracts": [
+        {
+          "signal_id": "205232146cf706d9815b20d3",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        },
+        {
+          "signal_id": "42ed85e65fc9805ae99c250f",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "valid_until": "2026-12-04T15:00:00+08:00",
+          "state": "observing_unconfirmed"
+        }
+      ],
+      "actionable_window_open": true
+    }
+  ],
+  "pool_codes": {
+    "fresh_mid_reclaim": [
+      "600121",
+      "603658",
+      "601169",
+      "000791",
+      "603183",
+      "300313",
+      "002033",
+      "601018",
+      "600926",
+      "600388",
+      "601598",
+      "603855",
+      "600066",
+      "002582",
+      "601330",
+      "600405",
+      "600258",
+      "688772",
+      "002627",
+      "600309"
+    ],
+    "first_mid_retest": [
+      "002845",
+      "300782",
+      "688228",
+      "688585",
+      "688303",
+      "300077",
+      "002475",
+      "300866",
+      "000678"
+    ],
+    "squeeze_prepare": [
+      "603183",
+      "002033",
+      "601018",
+      "600388",
+      "600066",
+      "002582",
+      "601330",
+      "002627",
+      "688087",
+      "002293",
+      "000598",
+      "603556",
+      "000415",
+      "603345",
+      "603042",
+      "603699",
+      "603883",
+      "600998",
+      "603939",
+      "301109"
+    ],
+    "first_expansion": [
+      "600968",
+      "603766",
+      "603565",
+      "603338",
+      "300122"
+    ]
+  },
+  "entry_qualified_count": 0,
+  "vcp_shadow": {
+    "mode": "observation_only_no_ranking_weight",
+    "eligible_count": 3,
+    "feature_available_count": 3652,
+    "watchlist": [
+      {
+        "code": "600801",
+        "name": "华新建材",
+        "price_asof": "2026-12-01T10:29:55+08:00",
+        "vcp_shadow": {
+          "version": "vcp_shadow_20261113_v1",
+          "available": true,
+          "matched": true,
+          "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+          "production_activation": false,
+          "base_asof": "2026-11-30",
+          "origin": "2026-11-25",
+          "pivot": 27.85,
+          "invalidation_below": 26.3,
+          "contraction_depths_pct": [
+            11.055095426719486,
+            5.565529622980259
+          ],
+          "contraction_count": 2,
+          "contraction_ratio": 0.50343569260639,
+          "confirmed_swings": [
+            {
+              "high": "2026-11-06",
+              "low": "2026-11-12",
+              "known_on": "2026-11-16"
+            },
+            {
+              "high": "2026-11-19",
+              "low": "2026-11-25",
+              "known_on": "2026-11-27"
+            }
+          ],
+          "atr20": 1.0944999999999996,
+          "reference_volume": 10781020.0,
+          "dry_volume_ratio": 0.729116539993433,
+          "tight5_range_pct": 5.247148288973391,
+          "trend_pass": true,
+          "checks": {
+            "multiple_contracting_pullbacks": true,
+            "base_long_enough": true,
+            "final_low_recent": true,
+            "initial_depth_controlled": true,
+            "last_depth_tight": true,
+            "tight_last_five": true,
+            "volume_dry": true,
+            "rising_ma50_context": true,
+            "atr_and_volume_available": true
+          },
+          "previous_close": 27.51,
+          "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+          "observation_asof": "2026-12-01",
+          "price": 26.76,
+          "bar_status": "provisional",
+          "entry_qualified": false,
+          "stage": "preparing",
+          "distance_to_pivot_atr": 0.995888533576976,
+          "completed_volume_ratio": null,
+          "same_time_volume_confirmation": "not_supplied",
+          "risk_from_pivot_pct": 5.565529622980259
+        },
+        "exit_plan": {
+          "status": "conditional_reference_plan",
+          "version": "risk_exit_20261113_v1",
+          "entry_price": 27.86,
+          "entry_date": null,
+          "price_basis": "same_basis_required_for_entry_structure_and_observation",
+          "entry_basis": "reference_only_not_a_recorded_fill",
+          "initial_stop": 26.02,
+          "initial_risk_per_share": 1.8399999999999999,
+          "initial_risk_pct": 6.604450825556353,
+          "entry_risk_acceptable": true,
+          "entry_decision": "risk_budget_review_required",
+          "pivot": 27.85,
+          "initial_atr": 1.0844999999999998,
+          "profit_protection_arms_at": 30.62,
+          "partial_profit_at": 31.54,
+          "partial_fraction_of_original": 0.3333333333333333,
+          "time_review_sessions": 3,
+          "policy": {
+            "initial_stop_buffer_atr": 0.25,
+            "maximum_initial_risk_pct": 8.0,
+            "protect_after_r": 1.5,
+            "partial_at_r": 2.0,
+            "partial_fraction": 0.3333333333333333,
+            "trailing_atr": 2.0,
+            "time_review_sessions": 3,
+            "minimum_progress_r": 0.5,
+            "time_stop_action": "review",
+            "early_pivot_failure_sessions": 3,
+            "pivot_failure_buffer_atr": 0.25,
+            "round_trip_cost_bps_assumption": 20.0,
+            "legacy_midline_rule_enabled": false
+          },
+          "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+          "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+          "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+          "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+          "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+          "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+          "first_issued_at": "2026-11-30T10:34:35.742551+08:00"
+        },
+        "original_contract": {
+          "signal_id": "6e457bed7e06b8ebf9eed6f5",
+          "first_seen_at": "2026-11-30T10:34:35.742551+08:00",
+          "original_pivot": 27.85,
+          "original_reference_low": 26.3,
+          "valid_until": "2026-12-03T15:00:00+08:00"
+        }
+      },
+      {
+        "code": "600872",
+        "name": "中炬高新",
+        "price_asof": "2026-12-01T10:29:55+08:00",
+        "vcp_shadow": {
+          "version": "vcp_shadow_20261113_v1",
+          "available": true,
+          "matched": true,
+          "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+          "production_activation": false,
+          "base_asof": "2026-11-30",
+          "origin": "2026-11-23",
+          "pivot": 20.45,
+          "invalidation_below": 19.0,
+          "contraction_depths_pct": [
+            8.019559902200491,
+            5.378486055776888
+          ],
+          "contraction_count": 2,
+          "contraction_ratio": 0.6706709746380325,
+          "confirmed_swings": [
+            {
+              "high": "2026-11-04",
+              "low": "2026-11-13",
+              "known_on": "2026-11-17"
+            },
+            {
+              "high": "2026-11-19",
+              "low": "2026-11-23",
+              "known_on": "2026-11-25"
+            }
+          ],
+          "atr20": 0.5154999999999996,
+          "reference_volume": 13376911.5,
+          "dry_volume_ratio": 0.63037727355825,
+          "tight5_range_pct": 5.958829902491858,
+          "trend_pass": true,
+          "checks": {
+            "multiple_contracting_pullbacks": true,
+            "base_long_enough": true,
+            "final_low_recent": true,
+            "initial_depth_controlled": true,
+            "last_depth_tight": true,
+            "tight_last_five": true,
+            "volume_dry": true,
+            "rising_ma50_context": true,
+            "atr_and_volume_available": true
+          },
+          "previous_close": 19.1,
+          "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+          "observation_asof": "2026-12-01",
+          "price": 19.08,
+          "bar_status": "provisional",
+          "entry_qualified": false,
+          "stage": "preparing",
+          "distance_to_pivot_atr": 2.6576139670223125,
+          "completed_volume_ratio": null,
+          "same_time_volume_confirmation": "not_supplied",
+          "risk_from_pivot_pct": 7.090464547677255
+        },
+        "exit_plan": {
+          "status": "conditional_reference_plan",
+          "version": "risk_exit_20261113_v1",
+          "entry_price": 20.46,
+          "entry_date": null,
+          "price_basis": "same_basis_required_for_entry_structure_and_observation",
+          "entry_basis": "reference_only_not_a_recorded_fill",
+          "initial_stop": 18.87,
+          "initial_risk_per_share": 1.5899999999999999,
+          "initial_risk_pct": 7.771260997067447,
+          "entry_risk_acceptable": true,
+          "entry_decision": "risk_budget_review_required",
+          "pivot": 20.45,
+          "initial_atr": 0.5119999999999996,
+          "profit_protection_arms_at": 22.845,
+          "partial_profit_at": 23.64,
+          "partial_fraction_of_original": 0.3333333333333333,
+          "time_review_sessions": 3,
+          "policy": {
+            "initial_stop_buffer_atr": 0.25,
+            "maximum_initial_risk_pct": 8.0,
+            "protect_after_r": 1.5,
+            "partial_at_r": 2.0,
+            "partial_fraction": 0.3333333333333333,
+            "trailing_atr": 2.0,
+            "time_review_sessions": 3,
+            "minimum_progress_r": 0.5,
+            "time_stop_action": "review",
+            "early_pivot_failure_sessions": 3,
+            "pivot_failure_buffer_atr": 0.25,
+            "round_trip_cost_bps_assumption": 20.0,
+            "legacy_midline_rule_enabled": false
+          },
+          "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+          "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+          "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+          "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+          "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+          "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+          "first_issued_at": "2026-11-30T10:34:35.742551+08:00"
+        },
+        "original_contract": {
+          "signal_id": "587f525f044b211bde209e05",
+          "first_seen_at": "2026-11-30T10:34:35.742551+08:00",
+          "original_pivot": 20.45,
+          "original_reference_low": 19.0,
+          "valid_until": "2026-12-03T15:00:00+08:00"
+        }
+      },
+      {
+        "code": "002956",
+        "name": "西麦食品",
+        "price_asof": "2026-12-01T10:29:51+08:00",
+        "vcp_shadow": {
+          "version": "vcp_shadow_20261113_v1",
+          "available": true,
+          "matched": true,
+          "scope": "vcp_inspired_price_volume_proxy_not_jlaw_proprietary_rules",
+          "production_activation": false,
+          "base_asof": "2026-11-30",
+          "origin": "2026-11-26",
+          "pivot": 22.28,
+          "invalidation_below": 17.79,
+          "contraction_depths_pct": [
+            20.556552962298035,
+            5.573248407643316
+          ],
+          "contraction_count": 2,
+          "contraction_ratio": 0.27111784830194985,
+          "confirmed_swings": [
+            {
+              "high": "2026-11-03",
+              "low": "2026-11-23",
+              "known_on": "2026-11-25"
+            },
+            {
+              "high": "2026-11-25",
+              "low": "2026-11-26",
+              "known_on": "2026-11-30"
+            }
+          ],
+          "atr20": 0.788,
+          "reference_volume": 5892640.5,
+          "dry_volume_ratio": 0.4516698413894416,
+          "tight5_range_pct": 5.90219224283306,
+          "trend_pass": true,
+          "checks": {
+            "multiple_contracting_pullbacks": true,
+            "base_long_enough": true,
+            "final_low_recent": true,
+            "initial_depth_controlled": true,
+            "last_depth_tight": true,
+            "tight_last_five": true,
+            "volume_dry": true,
+            "rising_ma50_context": true,
+            "atr_and_volume_available": true
+          },
+          "previous_close": 18.72,
+          "risk_note": "reference_low_is_not_a_guaranteed_stop_fill",
+          "observation_asof": "2026-12-01",
+          "price": 18.83,
+          "bar_status": "provisional",
+          "entry_qualified": false,
+          "stage": "preparing",
+          "distance_to_pivot_atr": 4.3781725888324905,
+          "completed_volume_ratio": null,
+          "same_time_volume_confirmation": "not_supplied",
+          "risk_from_pivot_pct": 20.152603231597855
+        },
+        "exit_plan": {
+          "status": "conditional_reference_plan",
+          "version": "risk_exit_20261113_v1",
+          "entry_price": 22.29,
+          "entry_date": null,
+          "price_basis": "same_basis_required_for_entry_structure_and_observation",
+          "entry_basis": "reference_only_not_a_recorded_fill",
+          "initial_stop": 17.61,
+          "initial_risk_per_share": 4.68,
+          "initial_risk_pct": 20.995962314939433,
+          "entry_risk_acceptable": false,
+          "entry_decision": "skip_entry_structure_too_wide",
+          "pivot": 22.28,
+          "initial_atr": 0.6980000000000001,
+          "profit_protection_arms_at": 29.31,
+          "partial_profit_at": 31.65,
+          "partial_fraction_of_original": 0.3333333333333333,
+          "time_review_sessions": 3,
+          "policy": {
+            "initial_stop_buffer_atr": 0.25,
+            "maximum_initial_risk_pct": 8.0,
+            "protect_after_r": 1.5,
+            "partial_at_r": 2.0,
+            "partial_fraction": 0.3333333333333333,
+            "trailing_atr": 2.0,
+            "time_review_sessions": 3,
+            "minimum_progress_r": 0.5,
+            "time_stop_action": "review",
+            "early_pivot_failure_sessions": 3,
+            "pivot_failure_buffer_atr": 0.25,
+            "round_trip_cost_bps_assumption": 20.0,
+            "legacy_midline_rule_enabled": false
+          },
+          "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+          "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+          "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+          "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+          "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+          "legacy_midline_two_day_rule": "disabled_not_a_required_exit",
+          "first_issued_at": "2026-12-01T10:30:00.366189+08:00"
+        },
+        "original_contract": {
+          "signal_id": "841e663c274268a78813d3d4",
+          "first_seen_at": "2026-12-01T10:30:00.366189+08:00",
+          "original_pivot": 22.28,
+          "original_reference_low": 17.79,
+          "valid_until": "2026-12-04T15:00:00+08:00"
+        }
+      }
+    ],
+    "probabilities_enabled": false,
+    "entry_qualified": false,
+    "active_watchlist_count": 3,
+    "expired_suppressed_count": 0
+  },
+  "ranking_meaning": "age_then_entry_distance_within_setup_round_robin_not_expected_return",
+  "market_reference": "same_available_cohort_median_proxy_not_official_index",
+  "parameter_status": "preregistered_hypotheses_not_empirical_optimum",
+  "valid_sessions": 3,
+  "stage_counts": {
+    "no_early_setup": 2754,
+    "unavailable": 1571,
+    "mature_extension": 660,
+    "initial_reclaim": 160,
+    "preparing": 64,
+    "first_retest": 9,
+    "initial_expansion": 5
+  },
+  "rejection_counts": {
+    "no_early_setup": 3414,
+    "low_liquidity_proxy": 1505,
+    "completed_history_not_eligible": 244,
+    "daily_record_not_screened": 244,
+    "early_state_missing_or_wrong_date": 235,
+    "quote_previous_close_basis_conflict": 201,
+    "risk_warning_name": 193,
+    "no_volume_or_one_price_bar": 7,
+    "corporate_action_basis_conflict": 11,
+    "no_trades": 8
+  },
+  "coverage": {
+    "universe_count": 5223,
+    "expected_feature_count": 4979,
+    "reasonable_feature_exclusions": 1319,
+    "unresolved_feature_count": 8,
+    "valid_quotes": 5215,
+    "no_trade_quotes": 8,
+    "quote_gaps": 0,
+    "full_market_early_scan_complete": false,
+    "membership_asof": "2026-12-01",
+    "daily_source": {
+      "accepted": true,
+      "screen_file": "output/boll/archive/2026-11-30/20261130T164549-early/screen.json",
+      "sha256": "8ddf7d3d8dea49738773e7b9a3f303eede70a6b08097d494836db2795dd0d68c",
+      "run_id": "20261130T164549-early",
+      "market_date": "2026-11-30",
+      "published_at": "2026-11-30T16:47:15.993410+08:00",
+      "record_shards_verified": 53,
+      "reasons": []
+    },
+    "feature_hydration": {
+      "rehydrated": 0,
+      "unavailable": 0
+    },
+    "unresolved_feature_details": [
+      {
+        "code": "001309",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "002390",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "002517",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "300770",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "600380",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "600382",
+        "reasons": [
+          "low_liquidity_proxy",
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "603638",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      },
+      {
+        "code": "688629",
+        "reasons": [
+          "quote_previous_close_basis_conflict"
+        ]
+      }
+    ]
+  },
+  "latency": {
+    "collection_started_at": "2026-12-01T10:29:50.004939+08:00",
+    "published_at": "2026-12-01T10:30:00.366189+08:00",
+    "elapsed_seconds": 11.091,
+    "max_accepted_quote_age_seconds": 63.366189,
+    "median_accepted_quote_age_seconds": 8.366189,
+    "target_refresh_seconds": 300,
+    "service_level": "measured_best_effort_not_guaranteed_5min"
+  },
+  "active_shortlist_count": 15,
+  "expired_suppressed_count": 0,
+  "episode_audit": {
+    "episodes": 339,
+    "observation_only": true,
+    "vcp_episodes": 33,
+    "not_a_trade_success_or_win_rate": true
+  },
+  "record_shards": [
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/000001-000518.json",
+      "count": 100,
+      "sha256": "4bf74ef8daeac974c6cc53533cfd3df928cb939c3f4c7fd3efd5620ac0f14d04"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/000519-000672.json",
+      "count": 100,
+      "sha256": "c3a1845bbd72bc891d0d04d58eef7f795bbaf488b1f156ed10892c60bea1d4d1"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/000676-000822.json",
+      "count": 100,
+      "sha256": "41872965ed175ae829fd8f494ae6a8c0bb2a8485b4d0af07fa4f4794117035c7"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/000823-000981.json",
+      "count": 100,
+      "sha256": "cab9349ed1d8562fb78bb43b35b1f1524ddb09b68410a560b7d47629b84917b6"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/000983-001338.json",
+      "count": 100,
+      "sha256": "0f4d1c819847c730c0cc2ed7ff3bc91ec0985c91c322f1600fc01131b96559e4"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/001339-002069.json",
+      "count": 100,
+      "sha256": "8ec0c2a06b353eafddd65323fce0f7cfdaf3d105619953c20d73600faad333ac"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002072-002177.json",
+      "count": 100,
+      "sha256": "90e6ba0b60d7ea5d2d34af9e561949c257fad9251b4531ca4034b40c21563935"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002178-002282.json",
+      "count": 100,
+      "sha256": "810fdc1d6a4538cefac52513934e09381691d92b33cfd3618890c770fc2b69f6"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002283-002388.json",
+      "count": 100,
+      "sha256": "4cbd0736632838b6dec294897c301cd578fa19bea2729b9fceb87bb6c11e0b15"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002389-002497.json",
+      "count": 100,
+      "sha256": "44d551dad9612b9a83c95e9fc9c4594b019e18e5e27fcf5be7b484a0579951ae"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002498-002605.json",
+      "count": 100,
+      "sha256": "aa848182761b2defa56f93938f0985a4b46f47656e37e71356e016439100e734"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002606-002716.json",
+      "count": 100,
+      "sha256": "676636b030be76ecabe3bb0302cb854588303f69b5e4680e97ebc07c264b35f0"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002717-002832.json",
+      "count": 100,
+      "sha256": "cc92c473f1ce086f4be4f078a7c5b1e05c577ca12ab21480f717beefe7b9ae1f"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002833-002942.json",
+      "count": 100,
+      "sha256": "26da522d0b49608c429aafec9a5e132388301cf032c15d2e8a8a2c3df1d689af"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/002943-300006.json",
+      "count": 100,
+      "sha256": "8d6f33b0b93c3d0babca34d9ce0cb3b7b63bacfbd553db7ebe334d11c9c53ca0"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300007-300119.json",
+      "count": 100,
+      "sha256": "0b4a3ca0b234973d0e8c45edabd18596294bf1e2c90ed3c4f8979e2b9674497a"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300120-300225.json",
+      "count": 100,
+      "sha256": "0501995863f42951b4d8193babcc8cc1ddf8f3e8abf3c0eba97077bda84800e2"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300226-300334.json",
+      "count": 100,
+      "sha256": "1915fc4d64ccee0a65e5731140d043229f3feee8db514d628034458d6c4db620"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300335-300445.json",
+      "count": 100,
+      "sha256": "da0fe60aefc5eee1b055a47bc3ac85032ebf95965af1e2a9fde6016cf7e09b94"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300446-300549.json",
+      "count": 100,
+      "sha256": "5a7c740ba6494ec2870967d3097073f1939a3f575d06941024f5b4668a332513"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300550-300652.json",
+      "count": 100,
+      "sha256": "3cae29619fde1d15edf455c4d7dcaf0a41af899b3632371cd9a0ec3498a0fefa"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300653-300759.json",
+      "count": 100,
+      "sha256": "8decd62d94f17587b6df80bc89c35e287fa038a032c4ed841b792ddb1201f2c7"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300760-300862.json",
+      "count": 100,
+      "sha256": "370a0bfd63aafbb06d6c1c151879faefe27a76eb81a4ef3f6147078696c2c5bb"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300863-300968.json",
+      "count": 100,
+      "sha256": "e41ae0d6c8069c1d4da42d5652d7ff3e58fe2ac6e5bd21caf3df3a77cab0e64e"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/300969-301075.json",
+      "count": 100,
+      "sha256": "b87f510898948b61fca7b9c15fe6aeba93cd91ef219b8143e9857c1cea61fe65"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/301076-301193.json",
+      "count": 100,
+      "sha256": "9495e0c61c5bc51d154015bdfc95ee517f052f588cf2dab9b492a696e5a4e04d"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/301195-301314.json",
+      "count": 100,
+      "sha256": "d13edaaf12941fa51864c01fd968e14048d91989072b59e3d1e93dc71318f2be"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/301315-301511.json",
+      "count": 100,
+      "sha256": "ead67a7ac20e428871168dab7c432eee4da0d3a79d57c793f3461bc4df628ee0"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/301512-301699.json",
+      "count": 100,
+      "sha256": "3e16b8a51391d6b9ab6b78845042dcbb76902773aeadc716d4f867eab374ee87"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/301707-600128.json",
+      "count": 100,
+      "sha256": "ad0e9cf7f3c599d4ee8f5af116beabd621884b92de2982ce2ee9365a1c64ebd0"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600129-600261.json",
+      "count": 100,
+      "sha256": "6b6165e4eeb7cd9b5f3927a11c0a7b7d94a1c06f4de758cbad34cfb05e0551c2"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600262-600395.json",
+      "count": 100,
+      "sha256": "011da256b886f4e5cbe380cf7ac103cee27abdf0c757ab832385dd08a9db12a3"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600396-600540.json",
+      "count": 100,
+      "sha256": "ba6ac198ce0fe31b2e3afc38341149c97d21a1ba1a1f48f099b0fdfdcb997bc4"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600543-600665.json",
+      "count": 100,
+      "sha256": "c77e9ff670db2a39937c4b676543c6a72bf2455f8ec1044edd5a422b31f40339"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600666-600785.json",
+      "count": 100,
+      "sha256": "d427d75c313945899fe0c2a98bc3007c4eea2b92005afbc3c8b9a07dcb78f362"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600787-600917.json",
+      "count": 100,
+      "sha256": "cb409252c84cbaa6e2ac63f2d0380643146344374beeeaa0d79c0d61a1b1e71f"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/600918-601118.json",
+      "count": 100,
+      "sha256": "c18be9b78fdfc86aff3cfde0d16299992281ae09830760aabe1c4215b33b9378"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/601121-601686.json",
+      "count": 100,
+      "sha256": "bbd9488d0f79ac22aabfa2999e73a06b667bba90b2bda70d3e726d000aa9e542"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/601688-603023.json",
+      "count": 100,
+      "sha256": "9869285eae351f39cde9f3c60d03e2bb92ccf849da4dce38863dcdb2d6ce442a"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603025-603138.json",
+      "count": 100,
+      "sha256": "a69287b84926fbb0f4362ab8170eae58a1b55d77938f1f23910590d5449b60bf"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603139-603275.json",
+      "count": 100,
+      "sha256": "86169c5429838c78c47d7c4ed31ed20cb8f028f2d0b16967ba7669bf6c60e8a5"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603276-603399.json",
+      "count": 100,
+      "sha256": "10a793d6d981603db396bbe89ed5ffbce166b10b92bcb7f5e2282b2fe7a6d0e8"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603400-603655.json",
+      "count": 100,
+      "sha256": "55249e384bf6200bff71ee3da89f5825198eb5e1df188b57aff2eab16044e59a"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603656-603836.json",
+      "count": 100,
+      "sha256": "c52ea750b7033cbcd8c24587556cfb0674631087186b8a5d951d296e1564d22c"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/603838-605009.json",
+      "count": 100,
+      "sha256": "da67e23c9331c4777ee5f9d01af1b369fa06e53f20bd872998f739f80c5b3b87"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/605011-605577.json",
+      "count": 100,
+      "sha256": "0bc7f7517f5dcab660d61e91d4e85266c70c0eb43daafe1ec57625f2e3082b8e"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/605580-688108.json",
+      "count": 100,
+      "sha256": "1c398cb2753bf73dafaa7fa0357536dfbce33df29717b76febc7f3093d1b5221"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688109-688221.json",
+      "count": 100,
+      "sha256": "21e25242e1275f318fb249ebb0839b6dd57f5d904c39af8143e692e008cd8e22"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688222-688337.json",
+      "count": 100,
+      "sha256": "a4e3a43c65751df96c6b27bac7bcc6b64ce3a8522650f61dca5b76af2c8e81a5"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688338-688506.json",
+      "count": 100,
+      "sha256": "a5672b694a35c17b50fd83d92b0b043f234ab5d44cee4dcde0ce0442088bc7c9"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688507-688628.json",
+      "count": 100,
+      "sha256": "54d4846147258213a16b95085a108740d3af58da84280b765ffd7f6b4c59346c"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688629-688798.json",
+      "count": 100,
+      "sha256": "a79b62b707a7dcd2f3fb5f12b4f1cab1968c34f013c402ee56afaf80a2806d1c"
+    },
+    {
+      "file": "output/early/archive/2026-12-01/102950004939/records/688799-688981.json",
+      "count": 23,
+      "sha256": "afadb79ff309bfc1e24d005b8a331bda21cbcab553b00f29292f10b4da8512e5"
+    }
+  ],
+  "quote_source": {
+    "file": "output/early/archive/2026-12-01/102950004939/quote_audit.json",
+    "sha256": "6b096c0036d181d1c8b98261e3cd8937e6e1e7e97b171f31cfda6f7c98cff201",
+    "note": "Full provider collection audit; raw quote evidence retained in this version."
+  }
+}
