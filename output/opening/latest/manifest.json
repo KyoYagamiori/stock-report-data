@@ -10,16 +10,63 @@
       "quote_count": 17,
       "selected_file": "output/opening/archive/2026-11-30/103703106620.json",
       "sha256": "736f9ed98ca11e699db1d1fd086896c4252924fd7c1caffa8d56ba78b7b984a5"
+    },
+    "2026-12-01": {
+      "report_date": "2026-12-01",
+      "bar_end": "2026-12-01T09:45:00+08:00",
+      "published_at": "2026-12-01T10:27:57.495267+08:00",
+      "collection_mode": "replay",
+      "state": "complete",
+      "requested_count": 21,
+      "quote_count": 21,
+      "selected_file": "output/opening/archive/2026-12-01/102757495267.json",
+      "sha256": "ccf32d0ef3859fb1549e31d2f7fbf923099aa0a1207b80fd47f0b2be7952472e"
     }
   },
   "latest": {
-    "report_date": "2026-11-30",
-    "bar_end": "2026-11-30T09:45:00+08:00",
-    "published_at": "2026-11-30T10:37:03.106620+08:00",
+    "report_date": "2026-12-01",
+    "bar_end": "2026-12-01T09:45:00+08:00",
+    "published_at": "2026-12-01T10:27:57.495267+08:00",
+    "collection_mode": "replay",
     "state": "complete",
-    "requested_count": 17,
-    "quote_count": 17,
-    "selected_file": "output/opening/archive/2026-11-30/103703106620.json",
-    "sha256": "736f9ed98ca11e699db1d1fd086896c4252924fd7c1caffa8d56ba78b7b984a5"
+    "requested_count": 21,
+    "quote_count": 21,
+    "selected_file": "output/opening/archive/2026-12-01/102757495267.json",
+    "sha256": "ccf32d0ef3859fb1549e31d2f7fbf923099aa0a1207b80fd47f0b2be7952472e"
+  },
+  "direct_source": {
+    "provider": "eastmoney",
+    "endpoint": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+    "query": {
+      "klt": 15,
+      "fqt": 0,
+      "lmt": 64,
+      "end": "YYYYMMDD",
+      "fields1": "f1,f2,f3,f4,f5,f6",
+      "fields2": "f51,f52,f53,f54,f55,f56,f57"
+    },
+    "secid_prefix": {
+      "sh": "1.",
+      "sz": "0."
+    },
+    "response_rows": "data.klines",
+    "row_fields": [
+      "day",
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "amount"
+    ],
+    "volume_lot_size": 100,
+    "bar_end_local_time": "09:45:00",
+    "timezone": "Asia/Shanghai",
+    "fallback": {
+      "provider": "sina",
+      "url_template": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol={symbol}&scale=15&ma=no&datalen=64",
+      "timestamp_field": "day",
+      "volume_lot_size": 1
+    }
   }
 }

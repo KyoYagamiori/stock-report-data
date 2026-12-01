@@ -8,12 +8,15 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
+from time import sleep
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from report_support.index import sections, validate_body
 from report_support.action_handoff import collect as read_trade_plans
 
+from .completed_source import read_hashed
 from .history import TZ, canonical_bytes, write_json
 from .noon_repair import sina_minute_rows, sina_minute_url
 from .quotes import HEADERS
@@ -25,16 +28,38 @@ CUTOFF = time(9, 45)
 WIDE = ("sh000001", "sz399001", "sz399006", "sh510300")
 CODE = re.compile(r"(?<![0-9])(?:60|68|00|30|15|51|56|58)[0-9]{4}(?![0-9])")
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError)
+EASTMONEY = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+BAR_FIELDS = ("day", "open", "close", "high", "low", "volume", "amount")
+DIRECT_SOURCE = {
+    "provider": "eastmoney",
+    "endpoint": EASTMONEY,
+    "query": {"klt": 15, "fqt": 0, "lmt": 64, "end": "YYYYMMDD", "fields1": "f1,f2,f3,f4,f5,f6",
+              "fields2": "f51,f52,f53,f54,f55,f56,f57"},
+    "secid_prefix": {"sh": "1.", "sz": "0."},
+    "response_rows": "data.klines",
+    "row_fields": list(BAR_FIELDS),
+    "volume_lot_size": 100,
+    "bar_end_local_time": "09:45:00",
+    "timezone": "Asia/Shanghai",
+    "fallback": {
+        "provider": "sina",
+        "url_template": sina_minute_url("{symbol}", scale=15, count=64).replace("%7Bsymbol%7D", "{symbol}"),
+        "timestamp_field": "day",
+        "volume_lot_size": 1,
+    },
+}
 
 
-def opening_plan(root, day):
+def opening_plan(root, cutoff, previous_day):
     archive = root / "reports/archive"
     targets = dict.fromkeys(WIDE)
-    original = read_trade_plans(root, datetime.combine(day, CUTOFF, TZ), day.isoformat())
+    day = cutoff.date()
+    original = read_trade_plans(root, cutoff, day.isoformat())
     for plan in original["plans"]:
         if plan["status"] not in {"withdrawn", "expired"} and CODE.fullmatch(plan["code"]):
             code = plan["code"]
             targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
+    source = None
     for offset in range(1, 11):
         prior = day - timedelta(days=offset)
         path = archive / prior.strftime("%Y/%m/%d") / "evening.md"
@@ -56,19 +81,42 @@ def opening_plan(root, day):
                     context = " ".join(code for code in data["active_pool"] if isinstance(code, str))
             except (ValueError, AttributeError):
                 pass
-        for code in CODE.findall(report[1] + "\n" + report[4] + "\n" + context + "\n" + report[5]):
+        for code in CODE.findall("\n".join((report[1], report[4], context, report[5], report[2]))):
             market = "sh" if code[0] in ("5", "6") else "sz"
             targets.setdefault(market + code)
-        targets.setdefault("sh688700")
-        return list(targets)[:28], {
+        source = {
             "file": path.relative_to(root).as_posix(), "sha256": hashlib.sha256(raw).hexdigest(),
         }
-    return list(targets) + ["sh688700"], None
+        break
+    try:
+        reference = json.loads((root / "output/boll/latest/entry_plans.json").read_bytes())
+        if (reference["target_trade_date"] == day.isoformat()
+                and reference["market_date"] == previous_day.isoformat()
+                and datetime.fromisoformat(reference["published_at"]) <= cutoff):
+            plans, _ = read_hashed(root, reference, root / "output/boll/archive" / previous_day.isoformat())
+            if all(plans[key] == reference[key] for key in ("market_date", "target_trade_date", "published_at")):
+                for plan in plans["plans"]:
+                    code = plan["code"]
+                    if plan["trade_date"] == day.isoformat() and CODE.fullmatch(code):
+                        targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
+    except ERRORS:
+        pass
+    targets.setdefault("sh688700")
+    return list(targets)[:28], source
 
 
 def fetch(url):
-    with urlopen(Request(url, headers=HEADERS), timeout=5) as response:
-        raw = response.read(256_001)
+    try:
+        raw = subprocess.run(
+            ["curl", "-fsS", "--max-time", "8", "--max-filesize", "256000", url],
+            capture_output=True, check=True, timeout=9,
+        ).stdout
+    except FileNotFoundError:
+        headers = {**HEADERS, "Referer": "https://quote.eastmoney.com/"} if url.startswith(EASTMONEY) else HEADERS
+        with urlopen(Request(url, headers=headers), timeout=5) as response:
+            raw = response.read(256_001)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise OSError("opening_http_request_failed") from exc
     if len(raw) > 256_000:
         raise ValueError("opening_response_exceeds_limit")
     return raw
@@ -76,11 +124,10 @@ def fetch(url):
 
 def eastmoney_rows(raw, symbol):
     data = json.loads(raw).get("data") or {}
-    market = "1" if symbol.startswith("sh") else "0"
-    if str(data.get("code")) != symbol[2:] or str(data.get("market", market)) != market:
+    market = DIRECT_SOURCE["secid_prefix"][symbol[:2]][0]
+    if str(data.get("code")) != symbol[2:] or str(data.get("market")) != market:
         raise ValueError("opening_security_identity_mismatch")
-    keys = ("day", "open", "close", "high", "low", "volume", "amount")
-    return [dict(zip(keys, item.split(","), strict=True)) for item in data["klines"]]
+    return [dict(zip(BAR_FIELDS, item.split(","), strict=True)) for item in data["klines"]]
 
 
 def find_bar(rows, moment, lot_size):
@@ -109,13 +156,13 @@ def find_bar(rows, moment, lot_size):
 
 def collect(symbol, cutoff, previous_day, *, fetcher, clock):
     query = urlencode({
-        "secid": ("1." if symbol.startswith("sh") else "0.") + symbol[2:],
-        "klt": 15, "fqt": 0, "lmt": 64, "end": cutoff.strftime("%Y%m%d"),
-        "fields1": "f1,f2,f3,f4,f5,f6", "fields2": "f51,f52,f53,f54,f55,f56,f57",
+        "secid": DIRECT_SOURCE["secid_prefix"][symbol[:2]] + symbol[2:],
+        **DIRECT_SOURCE["query"],
+        "end": cutoff.strftime("%Y%m%d"),
     })
     urls = (
+        ("eastmoney", EASTMONEY + "?" + query),
         ("sina", sina_minute_url(symbol, scale=15, count=64)),
-        ("eastmoney", "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + query),
     )
     error = {}
     best = None
@@ -128,7 +175,7 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
                 raise ValueError("opening_observed_before_bar_end")
             eastmoney = provider == "eastmoney"
             rows = eastmoney_rows(raw, symbol) if eastmoney else sina_minute_rows(raw)
-            lots = 100 if eastmoney else 1
+            lots = DIRECT_SOURCE["volume_lot_size"] if eastmoney else 1
             bar = find_bar(rows, cutoff, lots)
             comparisons = {}
             for key, previous_time in (("previous_opening_bar", CUTOFF), ("previous_close_bar", time(15))):
@@ -156,17 +203,21 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
     return (best, None) if best is not None else (None, error)
 
 
-def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
+def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), fetcher=fetch, pause=sleep):
     now = clock().astimezone(TZ)
     day = now.date()
     cutoff = datetime.combine(day, CUTOFF, TZ)
+    ready_at = cutoff + timedelta(seconds=5)
+    if scheduled and cutoff - timedelta(minutes=5) <= now < ready_at:
+        pause((ready_at - now).total_seconds())
+        now = clock().astimezone(TZ)
     if now < cutoff or (now.time() >= time(10, 20) and not replay):
         return {"status": "outside_collection_window"}
     calendar = resolve_dates(root, cutoff, "intraday")
     if not calendar["is_trading_day"]:
         return {"status": "market_closed"}
     previous_day = datetime.fromisoformat(calendar["market_date"]).date()
-    targets, source = opening_plan(root, day)
+    targets, source = opening_plan(root, cutoff, previous_day)
     manifest_path = root / MANIFEST
     manifest = json.loads(manifest_path.read_bytes()) if manifest_path.is_file() else {"schema_version": 1, "daily": {}}
     day_key = day.isoformat()
@@ -184,14 +235,23 @@ def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
     gaps = {}
     missing = [symbol for symbol in targets if symbol not in quotes]
     with ThreadPoolExecutor(max_workers=16) as pool:
-        requests = {symbol: pool.submit(collect, symbol, cutoff, previous_day, fetcher=fetcher, clock=clock)
-                    for symbol in missing}
-        for symbol, request in requests.items():
-            quote, error = request.result()
-            if quote:
-                quotes[symbol] = quote
-            else:
-                gaps[symbol] = error
+        for attempt in range(2 if scheduled else 1):
+            if not missing:
+                break
+            if attempt:
+                if clock() >= cutoff + timedelta(minutes=4):
+                    break
+                pause(8)
+            requests = {symbol: pool.submit(collect, symbol, cutoff, previous_day, fetcher=fetcher, clock=clock)
+                        for symbol in missing}
+            gaps = {}
+            for symbol, request in requests.items():
+                quote, error = request.result()
+                if quote:
+                    quotes[symbol] = quote
+                else:
+                    gaps[symbol] = error
+            missing = list(gaps)
     quotes = {symbol: quotes[symbol] for symbol in targets if symbol in quotes}
     status = "complete" if not gaps else "partial" if quotes else "missing"
     if reference and quotes == archived.get("quotes") and targets == archived.get("requested"):
@@ -200,6 +260,7 @@ def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
     snapshot = {
         "schema_version": 1, "report_date": day_key, "bar_start": cutoff.replace(minute=30).isoformat(),
         "bar_end": cutoff.isoformat(), "published_at": published.isoformat(),
+        "collection_mode": "replay" if replay else "live",
         "previous_session": previous_day.isoformat(), "calendar_source": calendar["calendar_source"],
         "state": status, "scope": "focused_symbols_not_market_wide", "plan_source": source,
         "requested": targets, "quotes": quotes, "gaps": gaps,
@@ -211,9 +272,11 @@ def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
         file.write(raw)
     reference = {
         "report_date": day_key, "bar_end": snapshot["bar_end"], "published_at": snapshot["published_at"],
+        "collection_mode": snapshot["collection_mode"],
         "state": status, "requested_count": len(targets), "quote_count": len(quotes),
         "selected_file": path.as_posix(), "sha256": hashlib.sha256(raw).hexdigest(),
     }
+    manifest["direct_source"] = DIRECT_SOURCE
     manifest["daily"][day_key] = reference
     manifest["daily"] = dict(sorted(manifest["daily"].items())[-15:])
     manifest["latest"] = manifest["daily"][max(manifest["daily"])]
@@ -223,6 +286,8 @@ def run(root, *, replay=False, clock=lambda: datetime.now(TZ), fetcher=fetch):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", action="store_true", help="Allow late recovery of today's exact opening bar.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replay", action="store_true", help="Allow late recovery of today's exact opening bar.")
+    mode.add_argument("--scheduled", action="store_true", help="Wait for the first bar and retry missing symbols once before 09:49.")
     args = parser.parse_args()
-    print(json.dumps(run(Path.cwd(), replay=args.replay), ensure_ascii=False))
+    print(json.dumps(run(Path.cwd(), replay=args.replay, scheduled=args.scheduled), ensure_ascii=False))

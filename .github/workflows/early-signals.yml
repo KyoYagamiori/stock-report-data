@@ -23,9 +23,10 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    # Best effort polling. Actual quote age is checked independently.
-    - cron: "*/5 1-7 * * 1-5"
-    - cron: "46,49 1 * * 1-5"
+    # Keep discovery every five minutes. Its 09:40 and 09:45 runs also start the opening collector.
+    - cron: "0-35/5,50,55 1 * * 1-5"
+    - cron: "40,45 1 * * 1-5"
+    - cron: "*/5 2-7 * * 1-5"
 
 permissions:
   contents: write
@@ -34,7 +35,6 @@ jobs:
   discover:
     if: >-
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
-      && github.event.schedule != '46,49 1 * * 1-5'
       && inputs.stage != 'opening'
       && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
@@ -96,21 +96,21 @@ jobs:
 
   opening:
     if: >-
-      github.event.schedule == '46,49 1 * * 1-5'
+      github.event.schedule == '40,45 1 * * 1-5'
       || inputs.stage == 'opening'
       || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
       group: opening-quotes-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     env:
       TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 1
+          fetch-depth: 20
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /market_screen/
@@ -118,13 +118,15 @@ jobs:
             /reports/archive/
             /reports/forecasts/
             /output/cache/trade_calendar.json
+            /output/boll/latest/entry_plans.json
+            /output/boll/archive/*/entry-plans-*/plans.json
             /output/opening/
       - name: Collect exact 09:45 bars with matched previous-session bars
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           if [[ "$EVENT_NAME" == "schedule" ]]; then
-            python3 -m market_screen.opening
+            python3 -m market_screen.opening --scheduled
           else
             python3 -m market_screen.opening --replay
           fi

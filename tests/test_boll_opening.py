@@ -13,7 +13,8 @@ CUTOFF = datetime.fromisoformat("2026-11-30T09:45:00+08:00")
 
 
 def response(symbol):
-    return json.dumps({"data": {"code": symbol, "klines": [
+    market = int(symbol.startswith(("6", "5")) or symbol == "000001")
+    return json.dumps({"data": {"code": symbol, "market": market, "klines": [
         "2026-11-27 09:45,9.8,10,10.1,9.7,100,99000",
         "2026-11-27 15:00,9.8,10,10.1,9.7,100,99000",
         "2026-11-30 09:45,10,11,11.1,9.8,150,152000",
@@ -23,8 +24,12 @@ def response(symbol):
 
 class OpeningQuotesTest(unittest.TestCase):
     def test_uses_one_exact_bar_and_same_session_comparison(self):
+        def fetcher(url):
+            self.assertIn("push2his.eastmoney.com", url)
+            return response("600988")
+
         bar, error = collect("sh600988", CUTOFF, datetime(2026, 11, 27).date(),
-                             fetcher=lambda _: response("600988"), clock=lambda: CUTOFF)
+                             fetcher=fetcher, clock=lambda: CUTOFF)
         self.assertIsNone(error)
         self.assertEqual(bar["close"], 11)
         self.assertEqual(bar["volume"], 15_000)
@@ -46,6 +51,41 @@ class OpeningQuotesTest(unittest.TestCase):
                              fetcher=fetcher, clock=lambda: CUTOFF - timedelta(seconds=1))
         self.assertIsNone(bar)
         self.assertEqual(error["sina"], "opening_observed_before_bar_end")
+
+    def test_scheduled_collection_waits_for_close_then_retries_only_the_gap(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cal = root / "output/cache/trade_calendar.json"
+            cal.parent.mkdir(parents=True)
+            cal.write_text(json.dumps({
+                "source": "calendar source",
+                "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
+            }))
+            now = CUTOFF - timedelta(minutes=4)
+            pauses = []
+            requests = []
+
+            def pause(seconds):
+                nonlocal now
+                pauses.append(seconds)
+                now += timedelta(seconds=seconds)
+
+            def fetcher(url):
+                self.assertGreater(now, CUTOFF)
+                query = parse_qs(urlparse(url).query)
+                code = (query.get("secid") or query["symbol"])[0][-6:]
+                requests.append((code, len(pauses)))
+                if code == "688700" and len(pauses) == 1:
+                    raise TimeoutError
+                return response(code)
+
+            reference = run(root, scheduled=True, fetcher=fetcher, clock=lambda: now, pause=pause)
+            self.assertEqual(pauses, [245.0, 8])
+            self.assertEqual([code for code, attempt in requests if attempt == 2], ["688700"])
+            self.assertEqual(reference["state"], "complete")
+            self.assertEqual(reference["collection_mode"], "live")
+            self.assertEqual(reference["bar_end"], CUTOFF.isoformat())
+            self.assertEqual(reference["published_at"], now.isoformat())
 
     def test_archives_exact_bytes_and_keeps_successes_on_retry(self):
         with TemporaryDirectory() as directory:
