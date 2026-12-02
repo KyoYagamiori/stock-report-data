@@ -92,6 +92,20 @@ class MissedWindowTests(unittest.TestCase):
         with patch("market_screen.noon.resolve_dates", side_effect=AssertionError("not yet due")):
             self.assertIsNone(audit_missed_noon(Path("."), moment=datetime.fromisoformat("2026-11-16T11:50:00+08:00")))
 
+    def test_after_close_audit_uses_the_session_completed_before_noon(self):
+        now = datetime.fromisoformat("2026-11-16T18:30:00+08:00")
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calendar = root / "output/cache/trade_calendar.json"
+            calendar.parent.mkdir(parents=True)
+            calendar.write_text(json.dumps({"source": "exchange_test",
+                "trade_dates": ["2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17"]}))
+            result = audit_missed_noon(root, moment=now)
+        self.assertEqual("2026-11-16", result["report_date"])
+        self.assertEqual("2026-11-13", result["expected_market_date"])
+        self.assertFalse(result["accepted"])
+        self.assertEqual([], result["attempts"])
+
 
 if __name__ == "__main__":
     unittest.main()

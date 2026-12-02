@@ -9,6 +9,10 @@ on:
       - "config/boll_screen.json"
       - "tests/test_boll_noon*.py"
       - ".github/workflows/noon-ingest.yml"
+  workflow_run:
+    workflows: ["Stock report data pipeline v1.6.1"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       phase:
@@ -36,6 +40,9 @@ concurrency:
 
 jobs:
   ingest:
+    if: >-
+      github.event_name != 'workflow_run'
+      || (github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
@@ -43,6 +50,7 @@ jobs:
       REQUESTED_PHASE: ${{ inputs.phase }}
       EVENT_SCHEDULE: ${{ github.event.schedule }}
       EVENT_NAME: ${{ github.event_name }}
+      UPSTREAM_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,21 +86,26 @@ jobs:
           import os
           from market_screen.runner import TZ, resolve_dates
           now = datetime.now(TZ)
+          local_time = now.time().replace(tzinfo=None)
           dates = resolve_dates(Path('.'), now, 'early')
           phase = os.environ.get('REQUESTED_PHASE') or 'auto'
           schedule = os.environ.get('EVENT_SCHEDULE', '')
-          if schedule in ('17 0 * * 1-5', '17 2 * * 1-5'):
+          event = os.environ.get('EVENT_NAME')
+          if event == 'workflow_run':
+              started = datetime.fromisoformat(os.environ['UPSTREAM_STARTED_AT']).astimezone(TZ)
+              phase = 'noon' if started.date() == now.date() and time(11,30) <= local_time < time(12,20) else 'validate_only'
+          elif schedule in ('17 0 * * 1-5', '17 2 * * 1-5'):
               phase = 'membership'
           elif schedule:
               phase = 'noon'
           if phase == 'auto':
-              phase = ('noon' if time(11,30) <= now.time().replace(tzinfo=None) < time(12,20)
-                       else 'membership' if time(7) <= now.time().replace(tzinfo=None) < time(11,30)
-                       else 'replay')
+              phase = ('noon' if time(11,30) <= local_time < time(12,20)
+                       else 'membership' if time(7) <= local_time < time(11,30)
+                       else 'replay' if event == 'workflow_dispatch' else 'validate_only')
           if not dates['is_trading_day']:
               phase = 'validate_only'
-          if phase == 'noon' and not time(11,30) <= now.time().replace(tzinfo=None) < time(12,20):
-              print('Late noon trigger: preserve existing audit; do not collect later quotes.')
+          if phase == 'noon' and not time(11,30) <= local_time < time(12,20):
+              print('Outside the noon collection window; audit existing evidence only.')
               phase = 'validate_only'
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write('phase=' + phase + '\n')

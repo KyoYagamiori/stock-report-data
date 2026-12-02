@@ -17,6 +17,14 @@ from .noon_repair import verify_quote_evidence
 from .universe import membership_current, validate_universe
 
 
+def noon_dates(root: Path, moment: datetime) -> dict:
+    """Pin the daily baseline to the noon cutoff even when auditing after close."""
+    if moment.tzinfo is None:
+        raise ValueError("run_time_requires_timezone")
+    cutoff = moment.astimezone(TZ).replace(hour=11, minute=30, second=0, microsecond=0)
+    return resolve_dates(root, cutoff, "noon")
+
+
 def _read_hashed(root, reference, *, directory, path_key="file"):
     path = (root / reference[path_key]).resolve()
     if not path.is_relative_to(directory.resolve()):
@@ -30,7 +38,7 @@ def _read_hashed(root, reference, *, directory, path_key="file"):
 def accepted_noon(root: Path, moment: datetime) -> dict:
     """Do not treat a successful daily scan as successful midday collection."""
     root = Path(root).resolve()
-    dates = resolve_dates(root, moment, "noon")
+    dates = noon_dates(root, moment)
     today, target = dates["report_date"], dates["market_date"]
     result = {"accepted": False, "report_date": today, "expected_market_date": target,
               "valid_quotes": None, "no_trade_quotes": None, "missing_quotes": None}
@@ -222,7 +230,7 @@ def ensure_noon(root: Path, *, max_seconds=600, moment=None, collector=None, sna
     """Use one retry per component; keep old dates and explicit failed audits."""
     root = Path(root).resolve()
     now = moment or datetime.now(TZ)
-    dates = resolve_dates(root, now, "noon")
+    dates = noon_dates(root, now)
     result = {"schema_version": "1.0", "report_date": dates["report_date"],
               "expected_market_date": dates["market_date"], "is_trading_day": dates["is_trading_day"],
               "market_cutoff": dates["report_date"] + "T11:30:00+08:00", "attempts": []}
@@ -297,7 +305,7 @@ def audit_missed_noon(root: Path, *, moment=None, include_prior=True):
     now = moment or datetime.now(TZ)
     if now.time().replace(tzinfo=None) < time(12, 20):
         return None
-    dates = resolve_dates(Path(root), now, "noon")
+    dates = noon_dates(Path(root), now)
     if not dates["is_trading_day"]:
         return None
     latest = Path(root) / "output/boll/latest/noon_update.json"

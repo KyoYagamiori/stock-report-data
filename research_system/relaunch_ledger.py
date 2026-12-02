@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import date, datetime
 from hashlib import sha256
 import gzip
 import json
@@ -332,7 +332,7 @@ def main():
         raise ValueError("Current market date could not be verified")
     if args.asof and not args.offline_root:
         parser.error("--asof requires captured input for a local check")
-    if not args.asof and (not calendar.is_trading_day or now.time() < time(15, 10)):
+    if not args.asof and not calendar.is_trading_day:
         print("No completed trading day to record")
         return
     target = args.asof.isoformat() if args.asof else calendar.latest_completed_trading_day

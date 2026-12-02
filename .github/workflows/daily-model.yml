@@ -131,6 +131,7 @@ jobs:
   relaunch:
     if: >-
       github.event_name == 'workflow_dispatch'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
       || (github.event_name == 'schedule'
           && (github.event.schedule == '47 7 * * 1-5' || github.event.schedule == '47 12 * * 1-5'))
     runs-on: ubuntu-latest
