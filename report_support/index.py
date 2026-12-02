@@ -38,15 +38,21 @@ def write_json(path: Path, value):
     return True
 
 
-def validate_body(text: str, day: str, cycle: str):
+def validate_body(text: str, day: str, cycle: str, *, require_disclaimer: bool = True):
     # Reports may start with public YAML metadata. Validate the FIRST H1 rather
     # than requiring the title at byte zero or accepting a later decoy title.
     heading = re.search(r"^#\s+([^\n]+)$", text, re.M)
     if not heading or not re.match(re.escape(day) + r"\s+" + CYCLES[cycle] + r"(?:\s|$)", heading.group(1)):
         raise ValueError("report_title_date_or_cycle_mismatch")
-    if [int(m.group(1)) for m in SECTION.finditer(text)] != list(range(1, 8)):
+    headings = list(SECTION.finditer(text))
+    if [int(m.group(1)) for m in headings] != list(range(1, 8)):
         raise ValueError("complete_ordered_seven_sections_required")
-    if "本报告不构成投资建议" not in text:
+    ends = [match.start() for match in headings[1:]] + [len(text)]
+    for heading, end in zip(headings, ends):
+        body = text[heading.end():end].replace("本报告不构成投资建议", "")
+        if not body.strip(" \t\r\n。.-—_*"):
+            raise ValueError("complete_ordered_seven_sections_required")
+    if require_disclaimer and "本报告不构成投资建议" not in text:
         raise ValueError("report_disclaimer_missing")
 
 

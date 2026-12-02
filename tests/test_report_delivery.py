@@ -34,12 +34,34 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual("recover_same_cycle", self.check(result=result)["action"])
 
     def test_tool_truncation_is_not_treated_as_delivery_failure(self):
-        last = {**self.last, "recorded_status": "completed"}
+        last = {**self.last, "recorded_status": "completed", "chat_ref": self.old_result["chat_ref"]}
         result = {**self.old_result, "run_id": last["id"], "scheduled_for": last["scheduled_for"],
                   "content_text": report()[:120], "content_truncated": True}
         self.assertEqual("recorded_result_present", self.check(last=last, result=result)["action"])
         self.assertEqual("recover_same_cycle", self.check(last=last, result={**result, "run_id": "other-run"})["action"])
         self.assertEqual("recover_same_cycle", self.check(result=result)["action"])
+
+    def test_truncated_tool_result_cannot_borrow_another_runs_chat(self):
+        last = {**self.last, "recorded_status": "completed", "chat_ref": self.old_result["chat_ref"]}
+        result = {**self.old_result, "run_id": last["id"], "scheduled_for": last["scheduled_for"],
+                  "content_text": report(), "content_truncated": True}
+        for changes in ({"chat_ref": None}, {"chat_ref": {"id": "other", "type": "chatgpt"}}):
+            self.assertEqual("recover_same_cycle", self.check(last={**last, **changes}, result=result)["action"])
+
+    def test_complete_chat_body_with_no_archive_disclaimer_is_not_resent(self):
+        text = report().replace("本报告不构成投资建议。", "")
+        result = {**self.old_result, "run_id": self.last["id"], "scheduled_for": self.last["scheduled_for"],
+                  "content_text": text}
+        last = {**self.last, "recorded_status": "completed", "chat_ref": result["chat_ref"]}
+        self.assertEqual("recorded_result_present", self.check(last=last, result=result)["action"])
+
+    def test_result_published_before_the_due_time_cannot_satisfy_the_slot(self):
+        result = {**self.old_result, "run_id": self.last["id"], "scheduled_for": self.last["scheduled_for"],
+                  "content_text": report(), "completed_at": "2026-11-02T04:38:39Z"}
+        last = {**self.last, "recorded_status": "completed", "chat_ref": result["chat_ref"]}
+        self.assertEqual("report_publication_time_invalid", self.check(last=last, result=result)["reason"])
+        result["completed_at"] = "2026-11-02T04:40:05Z"
+        self.assertEqual("recorded_result_present", self.check(last=last, result=result)["action"])
 
     def test_truncated_wrong_cycle_title_cannot_count_as_noon_delivery(self):
         result = {**self.old_result, "scheduled_for": self.last["scheduled_for"], "content_truncated": True}

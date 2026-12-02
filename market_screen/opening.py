@@ -25,7 +25,8 @@ from .runner import resolve_dates
 OUTPUT = Path("output/opening")
 MANIFEST = OUTPUT / "latest/manifest.json"
 CUTOFF = time(9, 45)
-PREPARE_AT = time(9, 30)
+PREPARE_AT = time(9, 26)
+EARLY_REPORT_AT = time(9, 50)
 MAX_SYMBOLS = 28
 SINA_BAR_COUNT = 36  # Two complete 16-bar sessions and room for the current quote.
 WIDE = ("sh000001", "sz399001", "sz399006", "sh510300")
@@ -243,6 +244,7 @@ def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), 
     day = now.date()
     cutoff = datetime.combine(day, CUTOFF, TZ)
     ready_at = cutoff + timedelta(seconds=5)
+    report_at = datetime.combine(day, EARLY_REPORT_AT, TZ)
     if (now < cutoff and not (scheduled and now.time() >= PREPARE_AT)) or (now.time() >= time(10, 20) and not replay):
         return {"status": "outside_collection_window"}
     calendar = resolve_dates(root, cutoff, "intraday")
@@ -255,15 +257,13 @@ def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), 
     manifest_path = root / MANIFEST
     manifest = json.loads(manifest_path.read_bytes()) if manifest_path.is_file() else {"schema_version": 1, "daily": {}}
     day_key = day.isoformat()
-    reference = manifest["daily"].get(day_key)
+    primary = manifest["daily"].get(day_key)
+    replays = manifest.setdefault("replays", {})
+    reference = replays.get(day_key, primary) if replay or now > report_at else primary
     archived = {}
     if reference:
-        path = root / reference["selected_file"]
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != reference["sha256"]:
-            raise ValueError("opening_archive_hash_mismatch")
-        archived = json.loads(raw)
-        if archived["bar_end"] != cutoff.isoformat():
+        archived, _ = read_hashed(root, reference, root / OUTPUT / "archive" / day_key, path_key="selected_file")
+        if archived["report_date"] != day_key or archived["bar_end"] != cutoff.isoformat():
             raise ValueError("opening_archive_date_mismatch")
     quotes = dict(archived.get("quotes", {}))
     gaps = {}
@@ -291,10 +291,11 @@ def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), 
     if reference and quotes == archived.get("quotes") and targets == archived.get("requested"):
         return reference
     published = clock().astimezone(TZ)
+    collection_mode = "replay" if replay or published > report_at else "live"
     snapshot = {
         "schema_version": 1, "report_date": day_key, "bar_start": cutoff.replace(minute=30).isoformat(),
         "bar_end": cutoff.isoformat(), "published_at": published.isoformat(),
-        "collection_mode": "replay" if replay else "live",
+        "collection_mode": collection_mode,
         "previous_session": previous_day.isoformat(), "calendar_source": calendar["calendar_source"],
         "state": status, "scope": "focused_symbols_not_market_wide", "plan_source": source,
         "requested": targets, "quotes": quotes, "gaps": gaps,
@@ -311,8 +312,15 @@ def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), 
         "selected_file": path.as_posix(), "sha256": hashlib.sha256(raw).hexdigest(),
     }
     manifest["direct_source"] = DIRECT_SOURCE
-    manifest["daily"][day_key] = reference
+    if collection_mode == "replay":
+        replays[day_key] = reference
+    # Evening and verification replays must not replace the version the early
+    # report could already read. Retain legacy late-only days in the daily map.
+    if (collection_mode == "live" or not primary or primary.get("collection_mode") == "replay"
+            or datetime.fromisoformat(primary["published_at"]) > report_at):
+        manifest["daily"][day_key] = reference
     manifest["daily"] = dict(sorted(manifest["daily"].items())[-15:])
+    manifest["replays"] = {k: replays[k] for k in manifest["daily"] if k in replays}
     manifest["latest"] = manifest["daily"][max(manifest["daily"])]
     write_json(manifest_path, manifest)
     return reference

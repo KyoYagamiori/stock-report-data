@@ -76,6 +76,13 @@ class ReportIndexTests(unittest.TestCase):
             sync_index(self.root, moment=self.now)
         self.assertEqual("{broken", path.read_text())
 
+    def test_bare_headings_with_only_a_disclaimer_are_not_a_report(self):
+        body = "# 2026-11-02 午报\n\n" + "\n\n".join(f"## {n}. 标题" for n in range(1, 8))
+        self.body(text=body + "\n\n本报告不构成投资建议。")
+        out = sync_index(self.root, moment=self.now)
+        self.assertEqual([], out["added"])
+        self.assertEqual("complete_ordered_seven_sections_required", out["rejected"][0]["reason"])
+
     def test_hash_bound_public_sidecar_preserves_original_windows(self):
         path = self.body()
         meta = {"report_date": "2026-11-02", "report_type": "noon",

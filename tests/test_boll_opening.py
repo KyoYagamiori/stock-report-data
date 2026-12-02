@@ -82,7 +82,7 @@ class OpeningQuotesTest(unittest.TestCase):
                 "source": "calendar source",
                 "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
             }))
-            now = CUTOFF - timedelta(minutes=15)
+            now = CUTOFF - timedelta(minutes=16, seconds=21)
             pauses = []
             requests = []
 
@@ -101,7 +101,7 @@ class OpeningQuotesTest(unittest.TestCase):
                 return response(code)
 
             reference = run(root, scheduled=True, fetcher=fetcher, clock=lambda: now, pause=pause)
-            self.assertEqual(pauses, [905.0, 8])
+            self.assertEqual(pauses, [986.0, 8])
             self.assertEqual([code for code, attempt in requests if attempt == 2], ["688700"])
             self.assertEqual(reference["state"], "complete")
             self.assertEqual(reference["collection_mode"], "live")
@@ -135,3 +135,33 @@ class OpeningQuotesTest(unittest.TestCase):
             self.assertEqual(b["state"], "complete")
             self.assertEqual(json.loads((root / MANIFEST).read_bytes())["daily"]["2026-11-30"], b)
             self.assertEqual(run(root, fetcher=self.fail, clock=lambda: CUTOFF), b)
+
+    def test_delayed_scheduled_replay_preserves_the_on_time_archive(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cal = root / "output/cache/trade_calendar.json"
+            cal.parent.mkdir(parents=True)
+            cal.write_text(json.dumps({
+                "source": "calendar source",
+                "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
+            }))
+            missing = {"688700"}
+
+            def fetcher(url):
+                q = parse_qs(urlparse(url).query)
+                code = (q.get("secid") or q["symbol"])[0][-6:]
+                if code in missing:
+                    raise TimeoutError
+                return response(code)
+
+            live = run(root, fetcher=fetcher, clock=lambda: CUTOFF + timedelta(seconds=10))
+            missing.clear()
+            replay = run(root, scheduled=True, fetcher=fetcher, clock=lambda: CUTOFF + timedelta(minutes=8))
+            m = json.loads((root / MANIFEST).read_bytes())
+            day = CUTOFF.date().isoformat()
+            self.assertEqual(("live", "partial"), (live["collection_mode"], live["state"]))
+            self.assertEqual(("replay", "complete"), (replay["collection_mode"], replay["state"]))
+            self.assertEqual(live, m["daily"][day])
+            self.assertEqual(replay, m["replays"][day])
+            self.assertEqual(live, m["latest"])
+            self.assertEqual(replay, run(root, fetcher=self.fail, clock=lambda: CUTOFF + timedelta(minutes=9)))

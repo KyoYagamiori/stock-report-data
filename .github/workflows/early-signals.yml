@@ -19,7 +19,7 @@ on:
         options: [discovery, opening]
         default: discovery
   workflow_run:
-    workflows: ["Shanghai Shenzhen BOLL screen", "Independent noon market ingestion"]
+    workflows: ["Shanghai Shenzhen BOLL screen", "Independent noon market ingestion", "Stock report data pipeline v1.6.1"]
     types: [completed]
     branches: [main]
   schedule:
@@ -34,7 +34,8 @@ permissions:
 jobs:
   discover:
     if: >-
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.name != 'Stock report data pipeline v1.6.1'))
       && inputs.stage != 'opening'
       && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
@@ -97,6 +98,9 @@ jobs:
   opening:
     if: >-
       github.event.schedule == '30,35,40,45 1 * * 1-5'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'schedule'
+      && github.event.workflow_run.name == 'Stock report data pipeline v1.6.1')
       || inputs.stage == 'opening'
       || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
@@ -125,7 +129,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [[ "$EVENT_NAME" == "schedule" ]]; then
+          if [[ "$EVENT_NAME" == "schedule" || "$EVENT_NAME" == "workflow_run" ]]; then
             python3 -m market_screen.opening --scheduled
           else
             python3 -m market_screen.opening --replay

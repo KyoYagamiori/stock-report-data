@@ -85,25 +85,51 @@ def assess_delivery(task, report_date, cycle, *, moment):
         except (KeyError, AttributeError, TypeError, ValueError):
             return False
 
-    if same_cycle(last) and last.get("recorded_status") == "in_progress":
+    def chat_identity(record):
+        ref = record.get("chat_ref") or {}
+        if isinstance(ref, dict) and ref.get("type") in ("chatgpt", "codex"):
+            chat_id = ref.get("id")
+            if isinstance(chat_id, str) and chat_id.strip():
+                return ref["type"], chat_id
+        return None
+
+    current_run = same_cycle(last)
+    if current_run and last.get("recorded_status") == "in_progress":
         return {"action": "wait_for_active_run", "reason": "prevent_concurrent_duplicate",
                 "run_id": last.get("id")}
-    if same_cycle(result) and result.get("run_id") and not result.get("is_failure_message") and result.get("chat_ref"):
+    result_chat = chat_identity(result)
+    last_chat = chat_identity(last)
+    same_run = current_run and last.get("id") == result.get("run_id")
+    if (same_run and result_chat and (last.get("recorded_status") in {"failed", "no_update"}
+                                    or (last_chat and last_chat != result_chat))):
+        return {"action": "recover_same_cycle", "reason": "conflicting_run_or_chat_evidence",
+                "run_id": last.get("id")}
+    if same_cycle(result) and result.get("run_id") and not result.get("is_failure_message") and result_chat:
+        stamp = result.get("completed_at") or result.get("created_at")
+        if stamp is not None:
+            try:
+                published = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                if published.tzinfo is None or not due <= published <= moment:
+                    raise ValueError("report_publication_time_invalid")
+            except (AttributeError, TypeError, ValueError):
+                return {"action": "recover_same_cycle", "reason": "report_publication_time_invalid",
+                        "run_id": result["run_id"]}
         text = result.get("content_text", "")
-        if (result.get("content_truncated") and isinstance(text, str)
-                and text.split("\n", 1)[0].strip() == f"# {report_date} {CYCLES[cycle]}"
-                and same_cycle(last) and last.get("recorded_status") == "completed"
-                and last.get("id") == result["run_id"]):
-            return {"action": "recorded_result_present", "reason": "tool_excerpt_truncated",
-                    "run_id": result.get("run_id"), "device_delivery": "unknown"}
-        try:
-            validate_body(text, report_date, cycle)
-            return {"action": "recorded_result_present", "reason": "complete_matching_chat_result",
-                    "run_id": result.get("run_id"), "device_delivery": "unknown"}
-        except (ValueError, TypeError):
-            pass
+        if result.get("content_truncated"):
+            if (isinstance(text, str) and text.lstrip().split("\n", 1)[0].strip() == f"# {report_date} {CYCLES[cycle]}"
+                    and same_run and last.get("recorded_status") == "completed"
+                    and last_chat == result_chat and not result.get("requires_user_action")):
+                return {"action": "recorded_result_present", "reason": "tool_excerpt_truncated",
+                        "run_id": result.get("run_id"), "device_delivery": "unknown"}
+        else:
+            try:
+                validate_body(text, report_date, cycle, require_disclaimer=False)
+                return {"action": "recorded_result_present", "reason": "complete_matching_chat_result",
+                        "run_id": result.get("run_id"), "device_delivery": "unknown"}
+            except (ValueError, TypeError):
+                pass
     return {"action": "recover_same_cycle", "reason": last.get("recorded_status", "missing_matching_result")
-            if same_cycle(last) else "missing_matching_run", "run_id": last.get("id")}
+            if current_run else "missing_matching_run", "run_id": last.get("id")}
 
 
 if __name__ == "__main__":

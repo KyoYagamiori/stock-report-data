@@ -49,6 +49,21 @@ class QualityTests(unittest.TestCase):
         self.assertEqual("F", result.grade)
         self.assertTrue(any("quote window" in reason for reason in result.blocking_reasons))
 
+    def test_noon_cannot_use_the_previous_sessions_same_time_quotes(self) -> None:
+        payload = valid_snapshot()
+        for key in ("quote_time_min", "quote_time_max"):
+            payload[key] = payload[key].replace("2026-07-16", "2026-07-15")
+        result = evaluate_quality(payload, "trading_noon")
+        self.assertEqual("F", result.grade)
+        self.assertIn("noon quote times must belong to the report date", result.blocking_reasons)
+
+    def test_noon_rejects_a_report_cutoff_that_uses_later_prices(self) -> None:
+        payload = valid_snapshot()
+        payload["market_asof"] = "2026-07-16T13:00:00+08:00"
+        result = evaluate_quality(payload, "trading_noon")
+        self.assertEqual("F", result.grade)
+        self.assertIn("noon market_asof must be the 11:30 cutoff on the report date", result.blocking_reasons)
+
     def test_preopen_previous_close_is_not_grade_f(self) -> None:
         payload = valid_snapshot()
         payload.update(

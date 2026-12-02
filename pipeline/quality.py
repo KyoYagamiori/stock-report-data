@@ -106,6 +106,20 @@ def _blocking_reasons(
     if quote_window and not _quote_in_window(snapshot.get("quote_time_max"), quote_window) and not close_verified:
         blocking.append("quote_time_max is outside the profile quote window")
 
+    if quality_profile == "trading_noon":
+        first = _parse_iso(snapshot.get("quote_time_min"))
+        last = _parse_iso(snapshot.get("quote_time_max"))
+        published = _parse_iso(snapshot.get("published_at"))
+        if (not first or not last or first.date().isoformat() != report_date
+                or last.date().isoformat() != report_date):
+            blocking.append("noon quote times must belong to the report date")
+        elif not published or not first <= last <= published:
+            blocking.append("noon quote times must be ordered and no later than publication")
+        if snapshot.get("market_asof") is not None:
+            cutoff = _parse_iso(snapshot["market_asof"])
+            if not cutoff or cutoff.date().isoformat() != report_date or cutoff.time() != time(11, 30):
+                blocking.append("noon market_asof must be the 11:30 cutoff on the report date")
+
     max_age = profile.get("max_quote_age_minutes")
     if max_age is not None and not _quote_is_fresh(snapshot, int(max_age)):
         blocking.append(f"quote_time_max is older than {max_age} minutes")
