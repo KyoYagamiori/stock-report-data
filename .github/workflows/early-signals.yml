@@ -23,9 +23,9 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    # Keep discovery every five minutes. Its 09:40 and 09:45 runs also start the opening collector.
-    - cron: "0-35/5,50,55 1 * * 1-5"
-    - cron: "40,45 1 * * 1-5"
+    # Keep discovery every five minutes and give the opening job time to start before 09:45.
+    - cron: "0-25/5,50,55 1 * * 1-5"
+    - cron: "30,35,40,45 1 * * 1-5"
     - cron: "*/5 2-7 * * 1-5"
 
 permissions:
@@ -96,14 +96,14 @@ jobs:
 
   opening:
     if: >-
-      github.event.schedule == '40,45 1 * * 1-5'
+      github.event.schedule == '30,35,40,45 1 * * 1-5'
       || inputs.stage == 'opening'
       || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
       group: opening-quotes-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 23
     env:
       TZ: Asia/Shanghai
     steps:

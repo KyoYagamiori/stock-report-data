@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -25,6 +25,9 @@ from .runner import resolve_dates
 OUTPUT = Path("output/opening")
 MANIFEST = OUTPUT / "latest/manifest.json"
 CUTOFF = time(9, 45)
+PREPARE_AT = time(9, 30)
+MAX_SYMBOLS = 28
+SINA_BAR_COUNT = 36  # Two complete 16-bar sessions and room for the current quote.
 WIDE = ("sh000001", "sz399001", "sz399006", "sh510300")
 CODE = re.compile(r"(?<![0-9])(?:60|68|00|30|15|51|56|58)[0-9]{4}(?![0-9])")
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError)
@@ -43,7 +46,7 @@ DIRECT_SOURCE = {
     "timezone": "Asia/Shanghai",
     "fallback": {
         "provider": "sina",
-        "url_template": sina_minute_url("{symbol}", scale=15, count=64).replace("%7Bsymbol%7D", "{symbol}"),
+        "url_template": sina_minute_url("{symbol}", scale=15, count=SINA_BAR_COUNT).replace("%7Bsymbol%7D", "{symbol}"),
         "timestamp_field": "day",
         "volume_lot_size": 1,
     },
@@ -102,7 +105,7 @@ def opening_plan(root, cutoff, previous_day):
     except ERRORS:
         pass
     targets.setdefault("sh688700")
-    return list(targets)[:28], source
+    return list(targets)[:MAX_SYMBOLS], source
 
 
 def fetch(url):
@@ -162,7 +165,7 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
     })
     urls = (
         ("eastmoney", EASTMONEY + "?" + query),
-        ("sina", sina_minute_url(symbol, scale=15, count=64)),
+        ("sina", sina_minute_url(symbol, scale=15, count=SINA_BAR_COUNT)),
     )
     error = {}
     best = None
@@ -203,19 +206,50 @@ def collect(symbol, cutoff, previous_day, *, fetcher, clock):
     return (best, None) if best is not None else (None, error)
 
 
+def probe(root, report_day, symbols, *, clock=lambda: datetime.now(TZ), fetcher=fetch):
+    """Read the report's missing symbols without waiting for or updating an archive."""
+    targets = list(dict.fromkeys(symbols))
+    if not 0 < len(targets) <= MAX_SYMBOLS or any(not re.fullmatch(r"(?:sh|sz)[0-9]{6}", s) for s in targets):
+        raise ValueError("opening_probe_requires_bounded_shanghai_shenzhen_symbols")
+    now = clock().astimezone(TZ)
+    cutoff = datetime.combine(report_day, CUTOFF, TZ)
+    if now.date() != report_day or now < cutoff:
+        return {"status": "outside_collection_window", "report_date": report_day.isoformat()}
+    calendar = resolve_dates(root, cutoff, "intraday")
+    if not calendar["is_trading_day"]:
+        return {"status": "market_closed", "report_date": report_day.isoformat()}
+    previous_day = date.fromisoformat(calendar["market_date"])
+    quotes, gaps = {}, {}
+    with ThreadPoolExecutor(max_workers=min(8, len(targets))) as pool:
+        requests = {symbol: pool.submit(collect, symbol, cutoff, previous_day, fetcher=fetcher, clock=clock)
+                    for symbol in targets}
+        for symbol, request in requests.items():
+            quote, error = request.result()
+            if quote:
+                quotes[symbol] = quote
+            else:
+                gaps[symbol] = error
+    return {
+        "report_date": report_day.isoformat(), "bar_end": cutoff.isoformat(),
+        "previous_session": previous_day.isoformat(), "calendar_source": calendar["calendar_source"],
+        "verified_at": clock().astimezone(TZ).isoformat(),
+        "requested": targets, "quotes": quotes, "gaps": gaps,
+        "status": "complete" if not gaps else "partial" if quotes else "missing",
+    }
+
+
 def run(root, *, replay=False, scheduled=False, clock=lambda: datetime.now(TZ), fetcher=fetch, pause=sleep):
     now = clock().astimezone(TZ)
     day = now.date()
     cutoff = datetime.combine(day, CUTOFF, TZ)
     ready_at = cutoff + timedelta(seconds=5)
-    if scheduled and cutoff - timedelta(minutes=5) <= now < ready_at:
-        pause((ready_at - now).total_seconds())
-        now = clock().astimezone(TZ)
-    if now < cutoff or (now.time() >= time(10, 20) and not replay):
+    if (now < cutoff and not (scheduled and now.time() >= PREPARE_AT)) or (now.time() >= time(10, 20) and not replay):
         return {"status": "outside_collection_window"}
     calendar = resolve_dates(root, cutoff, "intraday")
     if not calendar["is_trading_day"]:
         return {"status": "market_closed"}
+    if scheduled and now < ready_at:
+        pause((ready_at - now).total_seconds())
     previous_day = datetime.fromisoformat(calendar["market_date"]).date()
     targets, source = opening_plan(root, cutoff, previous_day)
     manifest_path = root / MANIFEST
@@ -289,5 +323,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--replay", action="store_true", help="Allow late recovery of today's exact opening bar.")
     mode.add_argument("--scheduled", action="store_true", help="Wait for the first bar and retry missing symbols once before 09:49.")
+    mode.add_argument("--probe", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                      help="Check named symbols directly with today's date and without writing files.")
+    parser.add_argument("--symbols", nargs="+", metavar="SYMBOL", help="Symbols for --probe, e.g. sh510300 sz399001.")
     args = parser.parse_args()
-    print(json.dumps(run(Path.cwd(), replay=args.replay, scheduled=args.scheduled), ensure_ascii=False))
+    if bool(args.probe) != bool(args.symbols):
+        parser.error("--probe and --symbols must be provided together")
+    result = (probe(Path.cwd(), args.probe, args.symbols) if args.probe else
+              run(Path.cwd(), replay=args.replay, scheduled=args.scheduled))
+    print(json.dumps(result, ensure_ascii=False))

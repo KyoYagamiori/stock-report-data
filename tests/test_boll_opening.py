@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import parse_qs, urlparse
 
-from market_screen.opening import MANIFEST, collect, run
+from market_screen.opening import MANIFEST, collect, probe, run
 
 
 CUTOFF = datetime.fromisoformat("2026-11-30T09:45:00+08:00")
@@ -23,6 +23,27 @@ def response(symbol):
 
 
 class OpeningQuotesTest(unittest.TestCase):
+    def test_report_probe_keeps_exact_date_and_leaves_archive_untouched(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            cal = root / "output/cache/trade_calendar.json"
+            cal.parent.mkdir(parents=True)
+            cal.write_text(json.dumps({
+                "source": "calendar source",
+                "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
+            }))
+            symbols = ["sh600988", "sh600988"]
+            missing = probe(root, CUTOFF.date(), symbols, fetcher=self.fail,
+                            clock=lambda: CUTOFF - timedelta(seconds=1))
+            self.assertEqual(missing["status"], "outside_collection_window")
+            verified = probe(root, CUTOFF.date(), symbols, fetcher=lambda url: response("600988"),
+                             clock=lambda: CUTOFF + timedelta(seconds=30))
+            self.assertEqual(verified["status"], "complete")
+            self.assertEqual(verified["requested"], ["sh600988"])
+            self.assertEqual(verified["quotes"]["sh600988"]["close"], 11)
+            self.assertEqual(verified["bar_end"], CUTOFF.isoformat())
+            self.assertFalse((root / MANIFEST).exists())
+
     def test_uses_one_exact_bar_and_same_session_comparison(self):
         def fetcher(url):
             self.assertIn("push2his.eastmoney.com", url)
@@ -61,7 +82,7 @@ class OpeningQuotesTest(unittest.TestCase):
                 "source": "calendar source",
                 "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
             }))
-            now = CUTOFF - timedelta(minutes=4)
+            now = CUTOFF - timedelta(minutes=15)
             pauses = []
             requests = []
 
@@ -80,7 +101,7 @@ class OpeningQuotesTest(unittest.TestCase):
                 return response(code)
 
             reference = run(root, scheduled=True, fetcher=fetcher, clock=lambda: now, pause=pause)
-            self.assertEqual(pauses, [245.0, 8])
+            self.assertEqual(pauses, [905.0, 8])
             self.assertEqual([code for code, attempt in requests if attempt == 2], ["688700"])
             self.assertEqual(reference["state"], "complete")
             self.assertEqual(reference["collection_mode"], "live")
