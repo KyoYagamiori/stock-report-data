@@ -6,24 +6,24 @@
     "next_trading_day": "2026-12-07",
     "source": "AKShare tool_trade_date_hist_sina"
   },
-  "generated_at": "2026-12-04T09:31:06+08:00",
+  "generated_at": "2026-12-04T11:34:28+08:00",
   "health": {
     "last_attempt": {
       "blocking_reasons": [],
-      "finished_at": "2026-12-04T09:31:06+08:00",
-      "planned_at": "2026-12-04T09:30:00+08:00",
+      "finished_at": "2026-12-04T11:34:28+08:00",
+      "planned_at": "2026-12-04T11:33:00+08:00",
       "published": true,
       "quality_grade": "B",
       "reason": "published",
-      "report_cycle": "2026-12-04-intraday",
+      "report_cycle": "2026-12-04-noon",
       "report_date": "2026-12-04",
-      "snapshot_id": "20261204-0930-intraday-light-47243743769",
-      "snapshot_type": "intraday",
-      "started_at": "2026-12-04T09:30:57+08:00",
+      "snapshot_id": "20261204-1133-noon-full-47259971862",
+      "snapshot_type": "noon",
+      "started_at": "2026-12-04T11:33:31+08:00",
       "status": "published"
     },
     "last_grade_a_at": "2026-12-03T23:18:36+08:00",
-    "last_grade_b_at": "2026-12-04T09:31:06+08:00",
+    "last_grade_b_at": "2026-12-04T11:34:28+08:00",
     "latest_run": "output/health/latest_run.json"
   },
   "report_readiness": {
@@ -54,17 +54,27 @@
       "status": "not_ready"
     },
     "noon": {
+      "collection_mode": "historical_point_in_time_recovery",
       "missing_core_fields": [],
-      "missing_optional_fields": [],
-      "quality_grade": null,
-      "quality_profile": null,
-      "reasons": [
-        "stale report cycle 2026-12-03-noon; expected 2026-12-04-noon"
+      "missing_optional_fields": [
+        "total_turnover",
+        "market_breadth",
+        "sectors_top",
+        "sectors_bottom"
       ],
-      "selected_file": null,
-      "selected_snapshot_id": null,
-      "sha256": null,
-      "status": "not_ready"
+      "point_in_time_recovered": true,
+      "quality_grade": "B",
+      "quality_profile": "trading_noon",
+      "reasons": [
+        "quality profile thresholds met for grade B",
+        "indices coverage 3/3",
+        "core coverage 11/11"
+      ],
+      "schedule_delay_minutes": 0.52,
+      "selected_file": "output/archive/2026/12/04/noon/20261204-1133-noon-full-47259971862.json",
+      "selected_snapshot_id": "20261204-1133-noon-full-47259971862",
+      "sha256": "1fd73bcb8b4a29b231c745c280b6758b055f33a918c8328424118d6271b368ec",
+      "status": "ready_b"
     }
   },
   "schema_version": "1.6.1",
@@ -198,8 +208,8 @@
       "core_effective_count": 11,
       "effective_field_count": 36,
       "latest_alias": "output/latest/noon/report_data_compact.json",
-      "market_asof": "2026-12-03T11:30:00+08:00",
-      "market_date": "2026-12-03",
+      "market_asof": "2026-12-04T11:30:00+08:00",
+      "market_date": "2026-12-04",
       "missing_core_fields": [],
       "missing_optional_fields": [
         "total_turnover",
@@ -208,7 +218,7 @@
         "sectors_bottom"
       ],
       "point_in_time_recovered": true,
-      "published_at": "2026-12-03T12:03:11+08:00",
+      "published_at": "2026-12-04T11:34:28+08:00",
       "quality_grade": "B",
       "quality_profile": "trading_noon",
       "quality_reasons": [
@@ -216,13 +226,13 @@
         "indices coverage 3/3",
         "core coverage 11/11"
       ],
-      "quote_time_max": "2026-12-03T11:30:00+08:00",
-      "report_cycle": "2026-12-03-noon",
-      "schedule_delay_minutes": 0.08,
+      "quote_time_max": "2026-12-04T11:30:00+08:00",
+      "report_cycle": "2026-12-04-noon",
+      "schedule_delay_minutes": 0.52,
       "schema_version": "1.6.1",
-      "selected_file": "output/archive/2026/12/03/noon/20261203-1202-noon-full-47031812344.json",
-      "selected_snapshot_id": "20261203-1202-noon-full-47031812344",
-      "sha256": "8c3f4771d163789a3db9946d5ec243f4f05b60a30d53accd97f20dbb7688912f",
+      "selected_file": "output/archive/2026/12/04/noon/20261204-1133-noon-full-47259971862.json",
+      "selected_snapshot_id": "20261204-1133-noon-full-47259971862",
+      "sha256": "1fd73bcb8b4a29b231c745c280b6758b055f33a918c8328424118d6271b368ec",
       "snapshot_type": "noon",
       "suitable_reports": [
         "noon"
