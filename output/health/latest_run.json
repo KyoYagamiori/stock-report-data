@@ -1,88 +1,86 @@
 {
   "attempt_role": "delayed-current-phase",
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "realtime data is required but unavailable"
+  ],
   "collection_mode": "live_or_latest_completed",
   "coverage": {
     "core": {
       "expected": 11,
-      "ratio": 1.0,
-      "valid": 11
+      "ratio": 0.0,
+      "valid": 0
     },
     "indices": {
       "expected": 3,
-      "ratio": 1.0,
-      "valid": 3
+      "ratio": 0.3333333333333333,
+      "valid": 1
     },
     "market_breadth": {
       "expected": 5,
-      "ratio": 1.0,
-      "valid": 5
+      "ratio": 0.0,
+      "valid": 0
     },
     "report_active": {
       "expected": 8,
-      "ratio": 1.0,
-      "valid": 8
+      "ratio": 0.0,
+      "valid": 0
     },
     "sectors_bottom": {
       "expected": 5,
-      "ratio": 1.0,
-      "valid": 5
+      "ratio": 0.0,
+      "valid": 0
     },
     "sectors_top": {
       "expected": 5,
-      "ratio": 1.0,
-      "valid": 5
+      "ratio": 0.0,
+      "valid": 0
     },
     "watch": {
       "expected": 14,
-      "ratio": 1.0,
-      "valid": 14
+      "ratio": 0.0,
+      "valid": 0
     }
   },
-  "finished_at": "2026-12-03T23:18:36+08:00",
-  "planned_at": "2026-12-03T23:18:00+08:00",
+  "finished_at": "2026-12-04T09:03:26+08:00",
+  "planned_at": "2026-12-04T09:03:00+08:00",
   "point_in_time_recovered": false,
-  "published": true,
-  "quality_grade": "A",
-  "quality_reasons": [
-    "verified same-day A-grade close snapshot"
-  ],
-  "reason": "published",
-  "report_cycle": "2026-12-03-evening",
-  "report_date": "2026-12-03",
-  "schedule_delay_minutes": 0.6,
+  "published": false,
+  "quality_grade": "F",
+  "quality_reasons": [],
+  "reason": "quality gate failed: realtime data is required but unavailable",
+  "report_cycle": "2026-12-04-intraday",
+  "report_date": "2026-12-04",
+  "schedule_delay_minutes": 0.38,
   "schema_version": "1.6.1",
-  "snapshot_id": "20261203-2318-evening-full-47136443628",
-  "snapshot_mode": "full",
-  "snapshot_type": "evening",
+  "snapshot_id": "20261204-0903-intraday-light-47240068241",
+  "snapshot_mode": "light",
+  "snapshot_type": "intraday",
   "source_status": {
     "market_overview": {
       "errors": [
-        "AKShare stock_board_industry_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-        "AKShare stock_board_concept_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
         "市场汇总仅在沪深A股全页数量核对通过时提供。"
       ],
-      "finished_at": "2026-12-03T17:14:03+08:00",
+      "finished_at": "2026-12-04T09:03:26+08:00",
       "records_expected": 5,
-      "records_valid": 3,
+      "records_valid": 0,
       "retry_count": 0,
-      "source": "新浪证券批量行情（源日期时间）",
-      "started_at": "2026-12-03T17:13:18+08:00",
+      "source": "腾讯证券批量行情（成交额万元转元，成交量单位未核验故留空）",
+      "started_at": "2026-12-04T09:03:23+08:00",
       "status": "partial"
     },
     "stock_quotes": {
       "errors": [
         "批量接口仅覆盖配置池；全市场成交额、宽度及板块排名缺失，禁止以池内汇总替代。"
       ],
-      "finished_at": "2026-12-03T17:13:29+08:00",
+      "finished_at": "2026-12-04T09:03:26+08:00",
       "records_expected": 30,
-      "records_valid": 30,
+      "records_valid": 0,
       "retry_count": 0,
-      "source": "新浪证券批量行情（源日期时间）",
-      "started_at": "2026-12-03T17:13:18+08:00",
-      "status": "success"
+      "source": "腾讯证券批量行情（成交额万元转元，成交量单位未核验故留空）",
+      "started_at": "2026-12-04T09:03:23+08:00",
+      "status": "partial"
     }
   },
-  "started_at": "2026-12-03T23:18:36+08:00",
-  "status": "published"
+  "started_at": "2026-12-04T09:03:23+08:00",
+  "status": "not_published"
 }

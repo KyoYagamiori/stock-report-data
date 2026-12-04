@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-03T23:18:36+08:00
+- 更新时间：2026-12-04T09:03:26+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-03
 
@@ -9,9 +9,9 @@
 
 | 报告 | 状态 | 等级 | Snapshot ID | 权威文件 |
 |---|---|---|---|---|
-| early | ready_a | A | 20261203-0604-early-full-46980687506 | output/archive/2026/12/03/early/20261203-0604-early-full-46980687506.json |
-| noon | ready_b | B | 20261203-1202-noon-full-47031812344 | output/archive/2026/12/03/noon/20261203-1202-noon-full-47031812344.json |
-| evening | ready_a | A | 20261203-2318-evening-full-47136443628 | output/archive/2026/12/03/evening/20261203-2318-evening-full-47136443628.json |
+| early | not_ready | 暂无 | 暂无 | 暂无 |
+| noon | not_ready | 暂无 | 暂无 | 暂无 |
+| evening | not_ready | 暂无 | 暂无 | 暂无 |
 
 ## 权威快照指针
 
