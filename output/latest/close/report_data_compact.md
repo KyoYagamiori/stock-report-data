@@ -1,23 +1,23 @@
 # 股票行情快照 | 2026-12-07 close
 
 - Schema：1.6.1
-- Snapshot ID：`20261207-1601-close-full-47776190025`
+- Snapshot ID：`20261207-1659-close-full-47784984782`
 - 报告周期：`2026-12-07-close`
-- 质量等级：**B**
+- 质量等级：**A**
 - 质量 Profile：`trading_close`
 - 行情日期：2026-12-07
 - 行情时间范围：2026-12-07T15:00:03+08:00 至 2026-12-07T15:36:00+08:00
 - 采集模式：live_or_latest_completed
-- 调度延迟：0.10 分钟
-- 生成时间：2026-12-07T16:02:28+08:00
+- 调度延迟：0.50 分钟
+- 生成时间：2026-12-07T17:00:07+08:00
 - 适用报告：evening
 
 ## 读取结论
 
 - 核心字段缺失：无
-- 可选字段缺失：sectors_top；sectors_bottom
+- 可选字段缺失：无
 - 阻断原因：无
-- 降级动作：cap capital_consistency_score at 60
+- 降级动作：无
 - 风险提示：本快照只提供公开行情数据核验，不构成投资建议。
 
 ## 市场概览
@@ -30,8 +30,8 @@
 
 - 两市成交额：1,584,804,574,409
 - 市场宽度：上涨 1,556 / 下跌 3,886 / 平盘 139 / 涨停 59 / 跌停 69
-- 强势方向：暂无
-- 弱势方向：暂无
+- 强势方向：白酒(4.29%)、饮料制造(2.50%)、贵金属(2.49%)、旅游及酒店(2.32%)、港口航运(1.84%)
+- 弱势方向：电子化学品(-5.55%)、元件(-4.79%)、军工电子(-4.40%)、军工装备(-4.38%)、自动化设备(-4.27%)
 
 ## 观察池行情
 
@@ -71,4 +71,4 @@
 ## 数据源状态
 
 - `stock_quotes`：success；来源=新浪证券批量行情（源日期时间）；错误=批量接口仅覆盖配置池；全市场成交额、宽度及板块排名缺失，禁止以池内汇总替代。
-- `market_overview`：partial；来源=新浪证券批量行情（源日期时间）；错误=板块数据缺失：TimeoutError: collect_sectors exceeded 45s；市场汇总仅在沪深A股全页数量核对通过时提供。
+- `market_overview`：partial；来源=新浪证券批量行情（源日期时间）；错误=AKShare stock_board_industry_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))；AKShare stock_board_concept_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))；市场汇总仅在沪深A股全页数量核对通过时提供。
