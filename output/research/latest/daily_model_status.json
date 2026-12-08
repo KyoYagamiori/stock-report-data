@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "version": "daily_forward_trial_20261117_v1",
   "mode": "visible_daily_report_trial",
-  "generated_at": "2026-12-07T16:59:45.745356+08:00",
-  "published_at": "2026-12-07T16:59:45.745356+08:00",
-  "market_date": "2026-12-07",
+  "generated_at": "2026-12-08T19:08:12.624902+08:00",
+  "published_at": "2026-12-08T19:08:12.624902+08:00",
+  "market_date": "2026-12-08",
   "phase": "completed_daily_model",
   "model": {
     "file": "output/research/daily_model/models/2dba5b674b546daf6dd9cd6bde1636d0229920220eec0ab94dac3bab5b54c9df.json",
@@ -12,34 +12,34 @@
   },
   "model_frozen_at": "2026-11-17T10:42:26.626657+08:00",
   "source": {
-    "file": "output/boll/archive/2026-12-07/20261207T163918-early/early_queue.json",
-    "sha256": "57ed83e0fff43f3d60cef0e66b2b106902459f5690e4adb84f19452b7ba35a63",
-    "published_at": "2026-12-07T16:41:43.859526+08:00",
-    "screen_file": "output/boll/archive/2026-12-07/20261207T163918-early/screen.json",
-    "screen_sha256": "ab87450a1d4908bc8e6a9196577fd8d0e71611519138a8cb58db9932a44ba90f",
+    "file": "output/boll/archive/2026-12-08/20261208T190415-early/early_queue.json",
+    "sha256": "b5134e229f7e2ba34d600b4dd5b22709ec909d8bf8e836f77210aed07d4601c4",
+    "published_at": "2026-12-08T19:06:42.284859+08:00",
+    "screen_file": "output/boll/archive/2026-12-08/20261208T190415-early/screen.json",
+    "screen_sha256": "90a5fdbbee7ae5d8ecb1c46fac6f54a5f71597feaa95a6b8db83b62b8cf4f884",
     "producer_phase": "early",
     "bar_contract": "completed_1500_daily_not_intraday"
   },
   "own_data": {
     "file": "output/boll/bootstrap/history.jsonl.gz",
-    "sha256": "f40ce41e003c0427dd84d825638d156cfaf8f9676b82548f269e41a59fc1956c",
-    "market_date": "2026-12-07",
-    "codes": 5223,
-    "bars": 935015,
+    "sha256": "f4beee8000ea4faa96c29e759b9d09ad7bfba5bbfd67f56d5bde999fe732bfdb",
+    "market_date": "2026-12-08",
+    "codes": 5224,
+    "bars": 935073,
     "earliest_bar": "2025-11-24",
-    "latest_bar": "2026-12-07",
-    "requested_codes": 333,
-    "available_requested_codes": 333,
+    "latest_bar": "2026-12-08",
+    "requested_codes": 354,
+    "available_requested_codes": 354,
     "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
   },
   "model_status": "trained_and_running_daily_trial",
   "coverage": {
-    "source_early_pool_codes": 69,
-    "scored_codes": 54,
+    "source_early_pool_codes": 53,
+    "scored_codes": 29,
     "rejections": {
-      "outside_historical_mainboard_scope": 15
+      "outside_historical_mainboard_scope": 24
     },
-    "source_daily_universe": 5223,
+    "source_daily_universe": 5224,
     "full_market_model_scoring": false,
     "scope": "existing_early_candidate_pools_mainboard_only"
   },
@@ -47,18 +47,19 @@
   "publication_note": "published_at_is_generation_time;public_availability_verified_on_next_repository_read_before_entry",
   "feature_contract": "same_dimensionless_definitions;relative_market_and_scale_sensitive_alpha_excluded",
   "price_basis_gap": "historical_causal_adjusted_vs_live_raw_action_window_requires_review",
-  "new_predictions": 0,
-  "unique_prediction_count": 440,
-  "matured_feedback_rows": 335,
+  "new_predictions": 29,
+  "unique_prediction_count": 469,
+  "matured_feedback_rows": 359,
   "forward_results": {
-    "registered_unique_signals": 440,
+    "registered_unique_signals": 469,
     "horizons": {
       "1": {
         "states": {
           "matured_price_proxy": 379,
           "unresolved_exit_limit_proxy": 5,
           "unfilled_price_proxy": 3,
-          "pending": 53
+          "pending": 53,
+          "pending_public_availability_audit": 29
         },
         "groups": {
           "lightgbm": {
@@ -79,58 +80,60 @@
       },
       "3": {
         "states": {
-          "matured_price_proxy": 332,
+          "matured_price_proxy": 356,
           "unresolved_exit_limit_proxy": 1,
           "unfilled_price_proxy": 3,
-          "pending": 104
+          "pending": 80,
+          "pending_public_availability_audit": 29
         },
         "groups": {
           "lightgbm": {
-            "matured_signal_dates": 11,
-            "date_balanced_price_net_return_pct": 0.9879048347790284
+            "matured_signal_dates": 12,
+            "date_balanced_price_net_return_pct": 0.9868494313616467
           },
           "ridge": {
-            "matured_signal_dates": 11,
-            "date_balanced_price_net_return_pct": -0.22615340885183355
+            "matured_signal_dates": 12,
+            "date_balanced_price_net_return_pct": -0.013498787698301132
           },
           "early_rule": {
-            "matured_signal_dates": 11,
-            "date_balanced_price_net_return_pct": -0.7440695312138912
+            "matured_signal_dates": 12,
+            "date_balanced_price_net_return_pct": -0.6020946881957588
           }
         },
-        "paired_complete_cohorts": 40,
-        "paired_model_minus_rule_price_proxy_pct": 1.2413720451887675
+        "paired_complete_cohorts": 44,
+        "paired_model_minus_rule_price_proxy_pct": 1.1299392600594933
       },
       "5": {
         "states": {
-          "matured_price_proxy": 265,
+          "matured_price_proxy": 298,
           "unfilled_price_proxy": 3,
-          "unresolved_exit_limit_proxy": 3,
-          "pending": 169
+          "unresolved_exit_limit_proxy": 4,
+          "pending": 135,
+          "pending_public_availability_audit": 29
         },
         "groups": {
           "lightgbm": {
-            "matured_signal_dates": 9,
-            "date_balanced_price_net_return_pct": 1.8652919614770531
+            "matured_signal_dates": 10,
+            "date_balanced_price_net_return_pct": 1.5813035509146773
           },
           "ridge": {
-            "matured_signal_dates": 9,
-            "date_balanced_price_net_return_pct": -0.7834715305328109
+            "matured_signal_dates": 10,
+            "date_balanced_price_net_return_pct": -0.4510281877161806
           },
           "early_rule": {
-            "matured_signal_dates": 9,
-            "date_balanced_price_net_return_pct": -1.0503348554729557
+            "matured_signal_dates": 10,
+            "date_balanced_price_net_return_pct": -0.5257589993006434
           }
         },
-        "paired_complete_cohorts": 33,
-        "paired_model_minus_rule_price_proxy_pct": 2.467678430595725
+        "paired_complete_cohorts": 37,
+        "paired_model_minus_rule_price_proxy_pct": 1.6419817515694983
       }
     },
     "measurement": "fixed_horizon_price_proxies_not_trade_win_rate_or_portfolio_pnl",
     "net_excess_return_available": false,
     "production_activation": false
   },
-  "expired_suppressed": 1,
+  "expired_suppressed": 0,
   "report_use": "show_model_and_rule_rank_side_by_side_with_entry_and_exit_conditions;daily_scores_only_at_noon",
   "intraday_model_status": "not_trained_no_intraday_prediction_claim",
   "automatic_trading": false,
@@ -139,12 +142,12 @@
   "automatic_retraining": true,
   "retraining": {
     "enabled": true,
-    "checked_at": "2026-12-07T16:43:20.420278+08:00",
+    "checked_at": "2026-12-08T19:08:12.624902+08:00",
     "status": "waiting_for_qualified_feedback",
-    "matured_price_proxy_rows": 335,
+    "matured_price_proxy_rows": 359,
     "qualified_rows": 0,
     "qualified_signal_dates": 0,
-    "forward_sessions": 14,
+    "forward_sessions": 15,
     "production_activation": false,
     "required_evidence": [
       "official_benchmark",
