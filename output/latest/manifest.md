@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-08T22:52:10+08:00
+- 更新时间：2026-12-08T23:26:18+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-08
 
@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | early | ready_a | A | 20261208-0454-early-full-47916272482 | output/archive/2026/12/08/early/20261208-0454-early-full-47916272482.json |
 | noon | ready_b | B | 20261208-1136-noon-full-47980031700 | output/archive/2026/12/08/noon/20261208-1136-noon-full-47980031700.json |
-| evening | ready_a | A | 20261208-2252-evening-full-48086017009 | output/archive/2026/12/08/evening/20261208-2252-evening-full-48086017009.json |
+| evening | ready_a | A | 20261208-2326-evening-full-48093017434 | output/archive/2026/12/08/evening/20261208-2326-evening-full-48093017434.json |
 
 ## 权威快照指针
 
@@ -20,7 +20,7 @@
 | early | A | 2026-12-08-early | 2026-12-07 | 2026-12-07T15:36:00+08:00 | output/archive/2026/12/08/early/20261208-0454-early-full-47916272482.json | `c6f78dd19ee74a78d85e1e1178afa18975156d0e2836e918c236d1b90b1f42b2` |
 | noon | B | 2026-12-08-noon | 2026-12-08 | 2026-12-08T11:30:00+08:00 | output/archive/2026/12/08/noon/20261208-1136-noon-full-47980031700.json | `0c6debf5e5cab3b1a786f29a77989b3ab1b6c2086a25d6704fdf03633b80ae7e` |
 | close | A | 2026-12-08-close | 2026-12-08 | 2026-12-08T15:36:00+08:00 | output/archive/2026/12/08/close/20261208-1919-close-full-48048103264.json | `a179f704c28e7916cb80450a1d1548dc36834576b765857141ddf31f580bad95` |
-| evening | A | 2026-12-08-evening | 2026-12-08 | 2026-12-08T15:36:00+08:00 | output/archive/2026/12/08/evening/20261208-2252-evening-full-48086017009.json | `6f461d5eaf448fad93605eb1d6ace8232463d82ff19067eb28fd1232a071c914` |
+| evening | A | 2026-12-08-evening | 2026-12-08 | 2026-12-08T15:36:00+08:00 | output/archive/2026/12/08/evening/20261208-2326-evening-full-48093017434.json | `a9066964093c4e9e9f11498c2d86da5da2d3d7863324b277749bf359c45bf444` |
 | intraday | B | 2026-12-08-intraday | 2026-12-08 | 2026-12-08T10:33:39+08:00 | output/archive/2026/12/08/intraday/20261208-1033-intraday-light-47971348992.json | `925e19e23a73744eda7e2a972487c86fd3d7d1e1ed342c649b481f4b26261587` |
 
 > 机器读取应以 Manifest 中的不可变 JSON 文件和 SHA-256 为准；`latest` 仅供人工查看与旧入口兼容。
