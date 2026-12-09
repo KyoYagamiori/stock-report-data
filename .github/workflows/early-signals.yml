@@ -75,7 +75,6 @@ jobs:
       - name: Check early discovery contracts
         run: python -m unittest discover -s tests -p 'test_boll_early*.py'
       - name: Review completed entry windows for the existing shortlist
-        if: github.event_name == 'schedule'
         continue-on-error: true
         timeout-minutes: 2
         run: |
