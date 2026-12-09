@@ -67,6 +67,8 @@ def collect(root, now, target_day=None):
                                "first_issued_at": issued.isoformat(), "original_from": start.isoformat() if start else None,
                                "original_until": end.isoformat(), "buy_low": band[1], "buy_high": band[2],
                                "stop": band[0], "entry_rule": plan["entry_rule"], "source_file": path, "source_sha256": sha256,
+                               **{field: plan[field] for field in ("entry_checks", "sector_etf", "peer_codes")
+                                  if field in plan},
                                "status": ("expired" if now >= end else "original_conditional_window_active"
                                           if start else "original_start_check_required")}
         else:

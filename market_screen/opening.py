@@ -17,6 +17,7 @@ from report_support.index import sections, validate_body
 from report_support.action_handoff import collect as read_trade_plans
 
 from .completed_source import read_hashed
+from .entry_plans import read_day as read_entry_plans
 from .history import TZ, canonical_bytes, write_json
 from .noon_repair import sina_minute_rows, sina_minute_url
 from .quotes import HEADERS
@@ -92,19 +93,12 @@ def opening_plan(root, cutoff, previous_day):
             "file": path.relative_to(root).as_posix(), "sha256": hashlib.sha256(raw).hexdigest(),
         }
         break
-    try:
-        reference = json.loads((root / "output/boll/latest/entry_plans.json").read_bytes())
-        if (reference["target_trade_date"] == day.isoformat()
-                and reference["market_date"] == previous_day.isoformat()
-                and datetime.fromisoformat(reference["published_at"]) <= cutoff):
-            plans, _ = read_hashed(root, reference, root / "output/boll/archive" / previous_day.isoformat())
-            if all(plans[key] == reference[key] for key in ("market_date", "target_trade_date", "published_at")):
-                for plan in plans["plans"]:
-                    code = plan["code"]
-                    if plan["trade_date"] == day.isoformat() and CODE.fullmatch(code):
-                        targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
-    except ERRORS:
-        pass
+    bundle, _ = read_entry_plans(root, day.isoformat(), previous_day.isoformat(), cutoff)
+    if bundle:
+        for plan in bundle["plans"]:
+            code = plan["code"]
+            if plan["trade_date"] == day.isoformat() and CODE.fullmatch(code):
+                targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
     targets.setdefault("sh688700")
     return list(targets)[:MAX_SYMBOLS], source
 
@@ -158,20 +152,23 @@ def find_bar(rows, moment, lot_size):
     return {"bar_end": moment.isoformat(), **bar}
 
 
-def collect(symbol, cutoff, previous_day, *, fetcher, clock):
+def tape_urls(symbol, cutoff):
     query = urlencode({
         "secid": DIRECT_SOURCE["secid_prefix"][symbol[:2]] + symbol[2:],
         **DIRECT_SOURCE["query"],
         "end": cutoff.strftime("%Y%m%d"),
     })
-    urls = (
+    return (
         ("eastmoney", EASTMONEY + "?" + query),
         ("sina", sina_minute_url(symbol, scale=15, count=SINA_BAR_COUNT)),
     )
+
+
+def collect(symbol, cutoff, previous_day, *, fetcher, clock):
     error = {}
     best = None
     best_coverage = -1
-    for provider, url in urls:
+    for provider, url in tape_urls(symbol, cutoff):
         try:
             raw = fetcher(url)
             observed = clock()

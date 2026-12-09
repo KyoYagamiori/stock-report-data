@@ -84,6 +84,15 @@ jobs:
             fi
           fi
           echo "phase=$phase" >> "$GITHUB_OUTPUT"
+      - name: Check original entry windows at the 15:00 close
+        if: steps.cycle.outputs.phase == 'close'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m market_screen.entry_review --phase close
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m market_screen.workflow_io publish --phase entry-review-close
       - name: Update daily history and screen Shanghai and Shenzhen A shares
         id: collect
         if: steps.cycle.outputs.phase != 'validate_only'

@@ -6,6 +6,8 @@ on:
     paths:
       - "market_screen/early*.py"
       - "market_screen/opening.py"
+      - "market_screen/entry_review.py"
+      - "market_screen/entry_plans.py"
       - "market_screen/vcp.py"
       - "market_screen/exits.py"
       - "config/early_signals.json"
@@ -63,12 +65,24 @@ jobs:
             /output/cache/trade_calendar.json
             /output/boll/latest/
             /output/boll/bootstrap/
+            /output/boll/archive/*/*/entry_plans.json
+            /output/boll/archive/*/entry-plans-*/plans.json
             /output/early/
+            /reports/forecasts/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Check early discovery contracts
         run: python -m unittest discover -s tests -p 'test_boll_early*.py'
+      - name: Review completed entry windows for the existing shortlist
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m market_screen.entry_review --phase live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m market_screen.workflow_io publish --phase entry-review-live
       - name: Hydrate current immutable daily and membership evidence
         run: python -m market_screen.workflow_io hydrate --phase early
       - name: Discover current early opportunities without history downloads
@@ -123,6 +137,8 @@ jobs:
             /reports/forecasts/
             /output/cache/trade_calendar.json
             /output/boll/latest/entry_plans.json
+            /output/boll/latest/entry_plans/by_date/
+            /output/boll/archive/*/*/entry_plans.json
             /output/boll/archive/*/entry-plans-*/plans.json
             /output/opening/
       - name: Collect exact 09:45 bars with matched previous-session bars

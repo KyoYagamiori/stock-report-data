@@ -68,6 +68,9 @@ jobs:
             /schemas/
             /requirements.txt
             /output/boll/latest/
+            /output/boll/archive/*/*/entry_plans.json
+            /output/boll/archive/*/entry-plans-*/plans.json
+            /reports/forecasts/
             /output/research/noon/
             /output/boll/state/universe.json
             /output/boll/state/universe_meta.json
@@ -115,6 +118,15 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Verify independent noon contracts
         run: python -m unittest discover -s tests -p "test_boll_noon*.py"
+      - name: Check original morning plan windows at 11:30
+        if: steps.stage.outputs.phase == 'noon'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          python -m market_screen.entry_review --phase noon
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m market_screen.workflow_io publish --phase entry-review-noon
       - name: Hydrate only referenced immutable evidence
         if: steps.stage.outputs.phase != 'validate_only'
         env:

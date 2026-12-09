@@ -161,6 +161,12 @@ def resolve_conflicts(root, paths):
         elif path == "output/boll/latest/a_share_catalog.json":
             versions = [json.loads(stage(i, path)) for i in (2, 3)]
             merged = max(versions, key=lambda p: (p["market_date"], p["published_at"]))
+        elif path == "output/boll/latest/entry_plans.json" or path.startswith("output/boll/latest/entry_plans/by_date/"):
+            from .entry_plans import pointer_order
+            merged = max((json.loads(stage(i, path)) for i in (2, 3)), key=pointer_order)
+        elif path.startswith("output/boll/latest/entry_review/"):
+            from .entry_review import pointer_order
+            merged = max((json.loads(stage(i, path)) for i in (2, 3)), key=pointer_order)
         elif path.startswith("output/latest/") and path.endswith(".json") and "report_data" in path:
             versions = [json.loads(stage(i, path)) for i in (2, 3)]
             if versions[0].get("snapshot_type") == versions[1].get("snapshot_type"):

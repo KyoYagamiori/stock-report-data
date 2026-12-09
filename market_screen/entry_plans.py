@@ -11,6 +11,9 @@ from pathlib import Path
 from .history import TZ, write_json
 
 VERSION = "entry_plans_20261130_v1"
+LATEST = Path("output/boll/latest/entry_plans.json")
+BY_DATE = LATEST.with_suffix("") / "by_date"
+ARCHIVE = Path("output/boll/archive")
 COST = 0.004
 MIN_REWARD_RISK = 2.0
 WINDOW_START = "09:50:00+08:00"
@@ -81,6 +84,58 @@ def build(rows, source_days, today, asof):
             "evaluated_count": len(rows), "conditional_count": len(prepared), "confirmed_count": 0,
             "scope": "沪深完成日线的中轨承接及开口突破预案，人工核公告、同业、实际分钟量价与可成交性",
             "selection": "before_reader_shortlist_cutoff", "rejections": dict(notes), "plans": prepared[:8]}
+
+
+def pointer_order(ref):
+    return (ref.get("market_date", ""), ref.get("published_at", ""))
+
+
+def publish_daily_bundle(root, directory, reader, sessions):
+    """Expose already-calculated plans from an accepted immutable daily screen."""
+    from .completed_source import read_hashed
+
+    ref = {"file": reader["reader_file"], "sha256": reader["reader_sha256"]}
+    queue, _ = read_hashed(root, ref, directory)
+    payload = queue.get("entry_plans")
+    if not payload or not payload.get("target_trade_date"):
+        return
+    day = queue["market_date"]
+    target = next((session for session in sessions if session > day), None)
+    if (payload["market_date"] != day or payload["target_trade_date"] != target
+            or payload["published_at"] != queue["published_at"]):
+        raise ValueError("entry_plan_daily_identity_mismatch")
+    bundle = directory / "entry_plans.json"
+    document = {**payload, "source_queue": ref, "vcp_watchlist": queue.get("vcp_shadow", {}).get("watchlist", [])}
+    write_json(bundle, document)
+    pointer = {"file": bundle.relative_to(root).as_posix(),
+               "sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
+               **{key: payload[key] for key in ("market_date", "target_trade_date", "published_at", "conditional_count")}}
+    for relative in (BY_DATE / (target + ".json"), LATEST):
+        path = root / relative
+        prior = json.loads(path.read_bytes()) if path.exists() else {}
+        if pointer_order(pointer) >= pointer_order(prior):
+            write_json(path, pointer)
+
+
+def read_day(root, target_day, baseline_day, cutoff):
+    """Read a date-matched bundle even after the latest alias rolls to the next day."""
+    from .completed_source import read_hashed
+
+    for path in (BY_DATE / (target_day + ".json"), LATEST):
+        try:
+            ref = json.loads((root / path).read_bytes())
+            published = datetime.fromisoformat(ref["published_at"])
+            if (ref["target_trade_date"] != target_day or ref["market_date"] != baseline_day
+                    or published.tzinfo is None or published >= datetime.fromisoformat(target_day + "T09:30:00+08:00")
+                    or published > cutoff):
+                continue
+            payload, _ = read_hashed(root, ref, root / ARCHIVE / baseline_day)
+            if any(payload[key] != ref[key] for key in ("market_date", "target_trade_date", "published_at")):
+                continue
+            return payload, ref
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return None, None
 
 
 def from_archived_screen(root, screen_ref, now):

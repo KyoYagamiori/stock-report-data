@@ -251,6 +251,12 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
         summary["early_signals"] = write_early(root, run_dir, records, dates, config, quotes, summary["published_at"])
     except (ValueError, KeyError, TypeError, OSError) as exc:
         summary["early_signals"] = {"status": "unavailable", "reason": str(exc)[:300]}
+    if complete and dates["phase"] in {"early", "close"} and summary["early_signals"].get("entry_plan_coverage"):
+        from .entry_plans import publish_daily_bundle
+        try:
+            publish_daily_bundle(root, run_dir, summary["early_signals"], dates["expected_sessions"])
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            summary["entry_plan_publication_error"] = str(exc)[:300]
     write_json(run_dir / "candidates.json", {"screen_complete": complete, "market_date": dates["market_date"],
                "scope_note": summary["quality_note"], "candidates": candidates})
     summary["candidate_sha256"] = hashlib.sha256((run_dir / "candidates.json").read_bytes()).hexdigest()

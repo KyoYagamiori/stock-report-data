@@ -12,6 +12,14 @@
 
 明确区分“入场条件已核实”“有具体条件的入场预案”和“观察”。首页列前两类，观察放跟踪节。三类首选可空缺。每条入场预案需列有效起止、完成分钟线量价触发、买入价带、失效和可卖仓减仓/退出。确认后实际价格须仍在原带内。确认超过原窗、缺成交证据或只触及价带时，保留对应实测状态。新计划可以写 `plan.valid_from`，时间须与实际可交易时段、原 `valid_until` 和发布时点一致。
 
+## 原窗分钟证据
+
+完成日线发布 `output/boll/latest/entry_plans/by_date/YYYY-MM-DD.json`。日期是目标交易日，指针包含来源日、已发布预案及 SHA-256。当天收盘后通过这个入口复盘当天的原窗。最新别名可同时指向下一交易日。
+
+原有盘中、午间和收盘工作流从该入口及已登记原窗选取最多八只沪深候选，同一代码只取一次。复核读取 `output/boll/latest/entry_review/YYYY-MM-DD/{live|noon|close}.json` 指向的文件。午间核 11:30，晚间核 15:00，早报仍查独立的 09:45 首根。按实际公开时点验日期、行情截点和 SHA-256。原窗外、未走完、不同日或缺少同窗基线的证据照实保留为缺项。
+
+在原计划里已写明同窗规则时，可把相同数值登记为 `plan.entry_checks`。字段包括 `completed_minutes`（15）、`test_low_at_or_below`、`bar_close_inside_band`、`bar_close_above_open`、`minimum_same_window_volume_ratio` 和 `minimum_low_above_stop`。明确比较对象时可同时登记 `plan.sector_etf` 和 `plan.peer_codes`，使用沪深六码代码。同窗报价、技术条件、后续价带内价格证据及实际成交分别记录。仅有文字条件的原案继续显示实测分钟量价，由报告按原文逐条核验。公司公告和可成交性单独核对。预案可以在条件发生前刊登，版面标待触发并保留原价带、窗口和失效条件。
+
 `output/boll/latest/a_share_catalog.json` 记录沪深京同日官方名录，逐市场引用原件。技术扫描和报价覆盖根据各期各自实际分母披露。
 
 ```json
