@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261210T103555-intraday",
+  "scope": "SSE/SZSE ordinary A-shares; all sectors; main board, ChiNext, STAR; BSE/B/CDR excluded",
+  "market_date": "2026-12-09",
+  "market_cutoff": "2026-12-09T15:00:00+08:00",
+  "report_date": "2026-12-10",
+  "phase": "intraday",
+  "planned_at": "2026-12-10T10:35:55.670572+08:00",
+  "planned_at_basis": "actual_collection_start_not_scheduler_due_time",
+  "started_at": "2026-12-10T10:35:55.670572+08:00",
+  "published_at": "2026-12-10T10:38:14.805051+08:00",
+  "elapsed_seconds": 134.52,
+  "point_in_time_recovered": true,
+  "universe_count": 5222,
+  "exchange_counts": {
+    "SZ": 2905,
+    "SH": 2317
+  },
+  "universe_fresh": false,
+  "universe_provenance": {
+    "schema_version": 1,
+    "mode": "cache",
+    "asof": "2026-12-10",
+    "version_date": "2026-11-02",
+    "retrieved_at": "2026-11-02T17:57:02.657872+08:00",
+    "fresh": false,
+    "freshness_reasons": [
+      "official_refresh_failed: ValueError: sse_main: HTTPError: HTTP Error 403: Forbidden; sse_star: HTTPError: HTTP Error 403: Forbidden",
+      "same_day_frozen_universe_unavailable: same_day_frozen_universe_missing"
+    ],
+    "point_in_time_compatible": true,
+    "source_version_dates": {
+      "sse_main": null,
+      "sse_star": null,
+      "szse": "2026-11-02"
+    },
+    "sse_source_version_unknown": true,
+    "counts": {
+      "total": 5222,
+      "combined_total": 5222,
+      "exchange_counts": {
+        "SH": 2317,
+        "SZ": 2905
+      },
+      "board_counts": {
+        "SZ_main": 1494,
+        "SZ_chinext": 1411,
+        "SH_main": 1700,
+        "SH_star": 617
+      },
+      "unique_codes": 5222,
+      "duplicates": [],
+      "complete": true
+    },
+    "total": 5222,
+    "combined_total": 5222,
+    "official_reported_total_including_exclusions": 5223,
+    "source_counts": {
+      "sse_main": 1700,
+      "sse_star": 618,
+      "szse": 2905
+    },
+    "sources": {
+      "sse_main": {
+        "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageSize=10000&pageHelp.pageNo=1&pageHelp.endPage=1",
+        "retrieved_at": "2026-11-02T17:57:00.792449+08:00",
+        "http_status": 200,
+        "http_headers": {
+          "date": "Mon, 02 Nov 2026 09:56:59 GMT",
+          "content-type": "application/json;charset=UTF-8",
+          "content-length": "1944405"
+        },
+        "bytes": 1944405,
+        "sha256": "14cd2ee2ffa0ac31c169ac31e68cd206b2b9827468656a4de7fba7b72fa5ce26",
+        "raw_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/sse_main.json",
+        "attempt_count": 1,
+        "earlier_errors": [],
+        "reported_total": 1700,
+        "downloaded_rows": 1700,
+        "page_no": 1,
+        "page_count": 1,
+        "pages_complete": true,
+        "source_version_date": null,
+        "source_version_note": "SSE response supplies no version date; retrieval date is separate.",
+        "http_server_date": "2026-11-02",
+        "original_raw_file": "output/boll/state/universe_sources/20261102T175657444801+0800/sse_main.json",
+        "raw_file_available": true
+      },
+      "sse_star": {
+        "url": "https://query.sse.com.cn/sseQuery/commonQuery.do?STOCK_TYPE=8&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageSize=10000&pageHelp.pageNo=1&pageHelp.endPage=1",
+        "retrieved_at": "2026-11-02T17:57:00.521778+08:00",
+        "http_status": 200,
+        "http_headers": {
+          "date": "Mon, 02 Nov 2026 09:56:59 GMT",
+          "content-type": "application/json;charset=UTF-8",
+          "content-length": "715280"
+        },
+        "bytes": 715280,
+        "sha256": "575d73e4bb7495812aa6a7b3487d4d6b09d7f361814b832a49327e89e92c7b68",
+        "raw_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/sse_star.json",
+        "attempt_count": 1,
+        "earlier_errors": [],
+        "reported_total": 618,
+        "downloaded_rows": 618,
+        "page_no": 1,
+        "page_count": 1,
+        "pages_complete": true,
+        "source_version_date": null,
+        "source_version_note": "SSE response supplies no version date; retrieval date is separate.",
+        "http_server_date": "2026-11-02",
+        "original_raw_file": "output/boll/state/universe_sources/20261102T175657444801+0800/sse_star.json",
+        "raw_file_available": true
+      },
+      "szse_metadata": {
+        "url": "https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1110&TABKEY=tab1&PAGENO=1",
+        "retrieved_at": "2026-11-02T17:57:00.148626+08:00",
+        "http_status": 200,
+        "http_headers": {
+          "date": "Mon, 02 Nov 2026 09:56:59 GMT",
+          "content-type": "application/json",
+          "content-length": "21478"
+        },
+        "bytes": 21478,
+        "sha256": "5a31c3be5a5e94221a4313393f5529807748dc0d4fa0bdedcdf5cade4231cdf2",
+        "raw_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/szse_metadata.json",
+        "attempt_count": 2,
+        "earlier_errors": [
+          "URLError:<urlopen error [Errno 104] Connection reset by peer>"
+        ],
+        "reported_total": 2905,
+        "downloaded_rows": 2905,
+        "page_no": 1,
+        "page_count": 146,
+        "page_size": 20,
+        "xlsx_complete": true,
+        "json_sample_rows": 20,
+        "json_xlsx_sample_agrees": true,
+        "source_version_date": "2026-11-02",
+        "http_server_date": "2026-11-02",
+        "original_raw_file": "output/boll/state/universe_sources/20261102T175657444801+0800/szse_metadata.json",
+        "raw_file_available": true
+      },
+      "szse_xlsx": {
+        "url": "https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1110&TABKEY=tab1",
+        "retrieved_at": "2026-11-02T17:57:01.889139+08:00",
+        "http_status": 200,
+        "http_headers": {
+          "date": "Mon, 02 Nov 2026 09:56:59 GMT",
+          "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=GBK",
+          "content-length": "545182"
+        },
+        "bytes": 545182,
+        "sha256": "0c737e5ffa0614654a86d2c28f274127832ad3b696d4fe29e327920bac33a36e",
+        "raw_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/szse_xlsx.xlsx",
+        "attempt_count": 2,
+        "earlier_errors": [
+          "URLError:<urlopen error [Errno 104] Connection reset by peer>"
+        ],
+        "reported_total": 2905,
+        "downloaded_rows": 2905,
+        "page_no": 1,
+        "page_count": 146,
+        "page_size": 20,
+        "xlsx_complete": true,
+        "json_sample_rows": 20,
+        "json_xlsx_sample_agrees": true,
+        "source_version_date": "2026-11-02",
+        "http_server_date": "2026-11-02",
+        "original_raw_file": "output/boll/state/universe_sources/20261102T175657444801+0800/szse.xlsx",
+        "raw_file_available": true
+      }
+    },
+    "source_audits": {
+      "sse_main": {
+        "reported_total": 1700,
+        "downloaded_rows": 1700,
+        "page_no": 1,
+        "page_count": 1,
+        "pages_complete": true,
+        "source_version_date": null,
+        "source_version_note": "SSE response supplies no version date; retrieval date is separate."
+      },
+      "sse_star": {
+        "reported_total": 618,
+        "downloaded_rows": 618,
+        "page_no": 1,
+        "page_count": 1,
+        "pages_complete": true,
+        "source_version_date": null,
+        "source_version_note": "SSE response supplies no version date; retrieval date is separate."
+      },
+      "szse": {
+        "reported_total": 2905,
+        "downloaded_rows": 2905,
+        "page_no": 1,
+        "page_count": 146,
+        "page_size": 20,
+        "xlsx_complete": true,
+        "json_sample_rows": 20,
+        "json_xlsx_sample_agrees": true,
+        "source_version_date": "2026-11-02"
+      }
+    },
+    "excluded": [
+      {
+        "code": "689009",
+        "reason": "CDR"
+      }
+    ],
+    "ordinary_A_share_policy": "All official listing states retained; ST, suspension, liquidity and history filtering occurs later.",
+    "universe_sha256": "476d6df4019d1fba112411a18763a501ea3984ba99cae7944d4ee4f104ed15c4",
+    "loaded_at": "2026-12-10T10:36:05.223843+08:00",
+    "cached_original_mode": "official_live"
+  },
+  "universe_current": false,
+  "universe_source_evidence": {
+    "sse_main": {
+      "status": "archived",
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/sse_main.json",
+      "sha256": "14cd2ee2ffa0ac31c169ac31e68cd206b2b9827468656a4de7fba7b72fa5ce26"
+    },
+    "sse_star": {
+      "status": "archived",
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/sse_star.json",
+      "sha256": "575d73e4bb7495812aa6a7b3487d4d6b09d7f361814b832a49327e89e92c7b68"
+    },
+    "szse_metadata": {
+      "status": "archived",
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/szse_metadata.json",
+      "sha256": "5a31c3be5a5e94221a4313393f5529807748dc0d4fa0bdedcdf5cade4231cdf2"
+    },
+    "szse_xlsx": {
+      "status": "archived",
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe_sources/szse_xlsx.xlsx",
+      "sha256": "0c737e5ffa0614654a86d2c28f274127832ad3b696d4fe29e327920bac33a36e"
+    }
+  },
+  "universe_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/universe.json",
+  "universe_sha256": "84f79302788721602d8a3488e674656c5f3658bde5400f6f19f263a4e2dbf621",
+  "status_counts": {
+    "screened": 4981,
+    "excluded": 239,
+    "unresolved": 2
+  },
+  "unresolved_count": 2,
+  "unresolved_codes": [
+    "301666",
+    "603213"
+  ],
+  "all_codes_accounted_for": true,
+  "technical_screen_complete": false,
+  "candidate_count": 20,
+  "parameters": {
+    "history_bars": 160,
+    "adjustment": "unadjusted",
+    "boll": {
+      "n": 20,
+      "stddev": 2,
+      "ddof": 0
+    },
+    "kdj": {
+      "n": 9,
+      "k": 3,
+      "d": 3,
+      "seed": 50
+    },
+    "macd": {
+      "fast": 12,
+      "slow": 26,
+      "signal": 9,
+      "histogram_multiplier": 2
+    }
+  },
+  "record_shards": [
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/000001-000518.json",
+      "count": 100,
+      "sha256": "fd4e24f98fb117a39c8ecd484d31d5c5a14c149aabb7c9ae2db9a5930828418b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/000519-000672.json",
+      "count": 100,
+      "sha256": "9a7d6fc9c6bd0cb657cd2663b3eef7f8c48a0aa1b3f92248f297fdc4b86cf2d3"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/000676-000822.json",
+      "count": 100,
+      "sha256": "1e8e58ba3512ecda2cf31d22ac6314ec09218b9108e901076ca7029532a18eb7"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/000823-000981.json",
+      "count": 100,
+      "sha256": "056d326c844c2493b10d390a81751ba18870c6499334b85b39e56fc1aa611d48"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/000983-001338.json",
+      "count": 100,
+      "sha256": "1af6bb63bbe7ebdc16907cfd582f89ff323d285c5f54470762e5d23833f4a775"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/001339-002072.json",
+      "count": 100,
+      "sha256": "59ed8520889ae36ef0383bb730170e7e995bead7e0fb37f2a8b0215a6c600e22"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002073-002178.json",
+      "count": 100,
+      "sha256": "81758c94a0b65b82ef23f5f5015d7567c68237f765fbd53e93734c45105b1c83"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002179-002283.json",
+      "count": 100,
+      "sha256": "9c39c48ad361c4a03c57a83b4f80085817f903a732f07c8f861f96524711fa27"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002284-002389.json",
+      "count": 100,
+      "sha256": "bae5d82a4c1ff6870e2a43f09e753bbbee692dca5609b5a09ee7d3ca2a41f557"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002390-002498.json",
+      "count": 100,
+      "sha256": "5f1e16bd942647b363e5ff40c9780235f0cb4598bd5c12337e60dfbabcfbf227"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002500-002606.json",
+      "count": 100,
+      "sha256": "8c836cad4944f49de8be7b6b5157533590e6fbc64e40b069574c3527e44b74a9"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002607-002717.json",
+      "count": 100,
+      "sha256": "06f94f9650abcddcf490a586b51b2ba100f1d852dcd4b8f4c476772c9a06c2e5"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002718-002832.json",
+      "count": 100,
+      "sha256": "82fc7a48dceed8574b37589c381949e7ab9c1d60cc38e35f31ea1929baac3ed7"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002833-002942.json",
+      "count": 100,
+      "sha256": "c1162bc097d4e369d104f4b633e11148f86dda3aa5aa24716891129f3e3990e4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/002943-300006.json",
+      "count": 100,
+      "sha256": "167c87ed14d9f5662b82547948a8176a28d7b7c66dafbe3a5c37aefcf49ee13d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300007-300119.json",
+      "count": 100,
+      "sha256": "4efa17ddcd2746c559bb13e8ee844abab63c9d150e8a1d6afb04cfb2dcbaf067"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300120-300225.json",
+      "count": 100,
+      "sha256": "206b6f21782f6a2ee61a7d54e6d1a67281db44943b9962d69841490bc72ddcea"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300226-300334.json",
+      "count": 100,
+      "sha256": "be393af03ae79190caf9bbd07ffe2b2f87880c56211aaf8e918e3eeeb9ab751e"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300335-300445.json",
+      "count": 100,
+      "sha256": "db0ae51bc5c1cdcb5bf0e63dc9ca9e307d308ac047ee8db685c9edb1c0c269c4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300446-300549.json",
+      "count": 100,
+      "sha256": "69d149bf34d5f1b21511992379da155a1fa42f8d95e0b5911aa2a9b7f4216586"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300550-300652.json",
+      "count": 100,
+      "sha256": "723e3493413ae5e0de1c62bdeae85eeceba3a260693135819a7991bd5988da9a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300653-300759.json",
+      "count": 100,
+      "sha256": "028ed22746a72659f18584b8f5332c10c04ab5b3852f76be6b9a2a6e2300aa82"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300760-300862.json",
+      "count": 100,
+      "sha256": "1cf2b6f59ad162195c4b2e75866219d0e252b09a33c434175a3ed83e7d6d0c66"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300863-300968.json",
+      "count": 100,
+      "sha256": "cdb5ca84687bd70857a0168c44a9443b639a6089914001b822e2855118e6f952"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/300969-301075.json",
+      "count": 100,
+      "sha256": "0741ce9468a8fe6e35ffd8a9c55ceab63e0b5b41c77c8f6363ad43a1bf2f314b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/301076-301193.json",
+      "count": 100,
+      "sha256": "6e10878568cc8f071e7fe633d8d6e0a2638484e8a1c8f9182bae0af372b76b2e"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/301195-301314.json",
+      "count": 100,
+      "sha256": "b54c4ecd111d3ed7d01d1a8f810c0e0120d450be90859d15ad0bd412fbcdb8d4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/301315-301511.json",
+      "count": 100,
+      "sha256": "97e073eb53ced45fb42072d632b1d6198984e0ff3814fcfb4ec0e21d7d43e738"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/301512-301699.json",
+      "count": 100,
+      "sha256": "4ff45cbe22dff8cca1ab9b811b4091bb46b562a657e96ca2862bd7d725dc4f88"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/301707-600128.json",
+      "count": 100,
+      "sha256": "23c20e73f67f68b8c75ed4b51f040c2a8e997d38741dad53c407e61717007679"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600129-600261.json",
+      "count": 100,
+      "sha256": "c5e75c7854c71d46c807019127138d97289cbba956554edccf70e58ac8f2f93f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600262-600395.json",
+      "count": 100,
+      "sha256": "5522630df7a55e502aee608867a1a2afa4f106305b69c50e89d8213601808e27"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600396-600540.json",
+      "count": 100,
+      "sha256": "e97f07ed96bf5c5a0a5f7a8dbdca0b8fb4e91370520e2d31e00b03096c4c3e3d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600543-600665.json",
+      "count": 100,
+      "sha256": "6e954aaa17eb437658f6b313e05455a3c521403d9d1d29266f742c0324db27de"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600666-600785.json",
+      "count": 100,
+      "sha256": "468c4e225ae99fe3c397d9cdbc2e9c094c2d1283a46ca476d637a0fc93b86e67"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600787-600917.json",
+      "count": 100,
+      "sha256": "16a91abf5ab9d6432bf50b1bf3b155b6d2c65779e0b699cfa12a4353fe65f372"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/600918-601118.json",
+      "count": 100,
+      "sha256": "689b49b2c23f899c70cf8e733cc936208c8747a2fb486e6253ee62b8a81868c0"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/601121-601686.json",
+      "count": 100,
+      "sha256": "456d79ac8a4ce21aedbd4bb01f380ea2b46b2300f17fe9d4595e133e103f82b6"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/601688-603023.json",
+      "count": 100,
+      "sha256": "0f048b8d9a02fc05a0ab241c6500414211f4d9893be3faf95a560e19e8a5b812"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603025-603138.json",
+      "count": 100,
+      "sha256": "0c9395226d011873e9701bf8ba2470d9ba007aa6c3212bd8db9526fc2b76dceb"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603139-603275.json",
+      "count": 100,
+      "sha256": "0ab8a69bddf5162135d7a42bcd99ab06e341f1a2870cd6017d8ad054db120382"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603276-603399.json",
+      "count": 100,
+      "sha256": "392009b8308e6dc415fa7eed67398092d0355d64ce2038a4668b971d1ff7bd23"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603400-603655.json",
+      "count": 100,
+      "sha256": "b4c0c24a905b39ed2b44bb4b43ce294882d146f043b492d33699d3ade9d47d36"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603656-603836.json",
+      "count": 100,
+      "sha256": "ec1e67f9c82eaef72122f66914e9fd26e2927d521fd0db95ad4e8e7dbe38f3cd"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/603838-605009.json",
+      "count": 100,
+      "sha256": "b35510aa0052d25492eb551ba3102c6b36833e86a4603282cfc663de920038cf"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/605011-605577.json",
+      "count": 100,
+      "sha256": "c1d9998a0f2cb825a606172e2ef4e780961ad1e1f52b75a684eb4aac1f220336"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/605580-688108.json",
+      "count": 100,
+      "sha256": "6ed99c3417ffb19299209e366274937c0018067221c29f7bd45f21a20f5e1df5"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688109-688221.json",
+      "count": 100,
+      "sha256": "886ff70e09a13602af2d3b34c04f222d9f88401c926054facfd81a31e9099308"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688222-688337.json",
+      "count": 100,
+      "sha256": "d03320961c36ddb8151a0cbec142eb618593481f49cab4ad07085d885432404c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688338-688506.json",
+      "count": 100,
+      "sha256": "32d078c80c8147b3eade0873a364b7b2dfc47558ad7d85881387ad4fa914d7de"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688507-688628.json",
+      "count": 100,
+      "sha256": "56784a166fdfbfaaa8e161ed813b615e38c9a8a823588a4f12af9adf885c4ad4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688629-688798.json",
+      "count": 100,
+      "sha256": "11e873de14f187a1776b7cb942b168ffbc0e2ce26914a457c5728720cdbb5f41"
+    },
+    {
+      "file": "output/boll/archive/2026-12-09/20261210T103555-intraday/records/688799-688981.json",
+      "count": 22,
+      "sha256": "817d4e2ee5c88f4ac917239232e4e04e9cd5ae84bfdcdda87a272490dbfc5eb5"
+    }
+  ],
+  "candidate_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/candidates.json",
+  "company_diligence_complete": false,
+  "focus_stock_code": null,
+  "recommendation_status": "partial_screen_candidate_review_required",
+  "quality_note": "Technical screen coverage and company research are separate. No automatic recommendation or statistical win rate.",
+  "update_methods": {
+    "cache_hit": 5018,
+    "risk_warning_exclusion": 195,
+    "history_fetch": 9
+  },
+  "research_shadow": {
+    "selected_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/research_shadow.json",
+    "sha256": "24dc0aeba18c00cbe37e4ce85c18fc40368afa98def46e48b0ade1a4ed82745a",
+    "reader_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/research_queue.json",
+    "reader_sha256": "e1d6d4f045a86439e2fa7ede669a747b748224c55c03899b98f0e5c68db0d07e",
+    "mode": "shadow",
+    "feature_version": "boll_context_atr_v2",
+    "evaluated_count": 5222,
+    "feature_available_count": 4981,
+    "pool_counts": {
+      "squeeze_breakout": 20,
+      "trend_pullback": 20,
+      "trend_repair": 20
+    },
+    "entry_qualified_count": 0,
+    "activation_status": "blocked_pending_historical_out_of_sample_and_20_session_shadow_review"
+  },
+  "early_signals": {
+    "reader_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/early_queue.json",
+    "reader_sha256": "d2eb2a6196a49814b1ebfe8e3fa77b88614bd30993422b983fbc0b299c754c67",
+    "method_version": "boll_early_v3_20261105",
+    "mode": "active_research_discovery_unvalidated_ranking",
+    "feature_available_count": 3547,
+    "evaluated_count": 5222,
+    "pool_counts": {
+      "fresh_mid_reclaim": 20,
+      "first_mid_retest": 3,
+      "squeeze_prepare": 20,
+      "first_expansion": 10
+    },
+    "model_status": "not_trained"
+  },
+  "candidate_sha256": "84221e02e4a7802bca0047c0889bff015161927702bf6f1869f38031698d7877",
+  "overlay_file": "output/boll/archive/2026-12-09/20261210T103555-intraday/overlay.json"
+}
