@@ -6,7 +6,7 @@ revision_of: reports/archive/2026/12/10/early.md
 opening_evidence_scope: focused_replay
 ---
 
-# 2026-12-10 早报｜开盘证据更正
+# 2026-12-10 早报 开盘证据更正
 
 沪深A股交易日。行情与资讯截点仍为09:45。分钟行情为事后补验，核取于10:11–10:12，原发布时的可用性按原稿记录。[09:45分钟原件](https://github.com/KyoYagamiori/stock-report-data/blob/main/output/opening/archive/2026-12-10/101249313896.json)
 
@@ -26,7 +26,7 @@ opening_evidence_scope: focused_replay
 
 ## 3. 全球重点新闻
 
-美联储北京时间03:00加息25个基点至4.00%–4.25%。开盘安集科技与半导体ETF方向分化，仍需观察板块承接。[美联储](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [09:45分钟原件](https://github.com/KyoYagamiori/stock-report-data/blob/main/output/opening/archive/2026-12-10/101249313896.json)
+美联储北京时间03:00加息25个基点至4.00%–4.25%。安集科技和半导体ETF首根均小幅下跌，仍需观察板块承接。[美联储](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) · [09:45分钟原件](https://github.com/KyoYagamiori/stock-report-data/blob/main/output/opening/archive/2026-12-10/101249313896.json)
 
 ## 4. 板块与ETF
 
