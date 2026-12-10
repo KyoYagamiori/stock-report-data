@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import parse_qs, urlparse
 
-from market_screen.opening import MANIFEST, collect, probe, run
+from market_screen.opening import MANIFEST, collect, opening_plan, probe, run
 
 
 CUTOFF = datetime.fromisoformat("2026-11-30T09:45:00+08:00")
@@ -82,7 +82,7 @@ class OpeningQuotesTest(unittest.TestCase):
                 "source": "calendar source",
                 "trade_dates": ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"],
             }))
-            now = CUTOFF - timedelta(minutes=16, seconds=21)
+            now = CUTOFF.replace(hour=9, minute=0)
             pauses = []
             requests = []
 
@@ -101,12 +101,27 @@ class OpeningQuotesTest(unittest.TestCase):
                 return response(code)
 
             reference = run(root, scheduled=True, fetcher=fetcher, clock=lambda: now, pause=pause)
-            self.assertEqual(pauses, [986.0, 8])
+            self.assertEqual(pauses, [2705.0, 8])
             self.assertEqual([code for code, attempt in requests if attempt == 2], ["688700"])
             self.assertEqual(reference["state"], "complete")
             self.assertEqual(reference["collection_mode"], "live")
             self.assertEqual(reference["bar_end"], CUTOFF.isoformat())
             self.assertEqual(reference["published_at"], now.isoformat())
+
+    def test_opening_targets_use_previous_trading_evening(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for day, code in (("27", "688676"), ("29", "600801")):
+                archive = root / f"reports/archive/2026/11/{day}/evening.md"
+                archive.parent.mkdir(parents=True)
+                sections = "\n".join(f"## {n}. 标题\n\n观察 {code}。" for n in range(1, 8))
+                archive.write_text(f"# 2026-11-{day} 晚报\n\n{sections}\n\n本报告不构成投资建议。")
+
+            targets, source = opening_plan(root, CUTOFF, datetime(2026, 11, 27).date())
+
+            self.assertIn("sh688676", targets)
+            self.assertNotIn("sh600801", targets)
+            self.assertTrue(source["file"].endswith("/27/evening.md"))
 
     def test_archives_exact_bytes_and_keeps_successes_on_retry(self):
         with TemporaryDirectory() as directory:

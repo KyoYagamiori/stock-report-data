@@ -111,16 +111,19 @@ jobs:
   opening:
     if: >-
       github.event.schedule == '30,35,40,45 1 * * 1-5'
-      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.event == 'schedule'
-      && github.event.workflow_run.name == 'Stock report data pipeline v1.6.1')
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule'
+      && ((github.event.workflow_run.name == 'Stock report data pipeline v1.6.1'
+      && github.event.workflow_run.conclusion == 'success')
+      || (github.event.workflow_run.name == 'Shanghai Shenzhen BOLL screen'
+      && (contains(github.event.workflow_run.created_at, 'T00:')
+      || contains(github.event.workflow_run.created_at, 'T01:')))))
       || inputs.stage == 'opening'
       || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
       group: opening-quotes-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 23
+    timeout-minutes: 60
     env:
       TZ: Asia/Shanghai
     steps:

@@ -148,3 +148,37 @@ class ReportIndexTests(unittest.TestCase):
         out = sync_index(self.root, moment=self.now)
         self.assertEqual([], out["added"])
         self.assertIn("title_date_or_cycle_mismatch", out["rejected"][0]["reason"])
+
+    def test_exact_predecessors_use_last_trading_evening_and_same_day_revisions(self):
+        self.body("2026-12-04", "evening")
+        self.body("2026-12-04", "noon")
+        self.body("2026-12-06", "evening")
+        self.body("2026-12-07", "early")
+        revised = self.body("2026-12-07", "early", suffix=".revision-1015")
+        self.body("2026-12-07", "evening")
+        write_json(self.root / "output/cache/trade_calendar.json", {
+            "source": "verified test calendar",
+            "trade_dates": ["2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08"],
+        })
+        sync_index(self.root, moment=datetime.fromisoformat("2026-12-07T21:05:00+08:00"))
+        refs = self.read("handoff")["report_predecessors"]["by_report_date"]
+        monday = refs["2026-12-07"]
+        self.assertEqual("2026-12-04", monday["previous_trading_evening"]["report_date"])
+        self.assertEqual(revised.relative_to(self.root).as_posix(), monday["same_day_early"]["selected_file"])
+        self.assertEqual("awaiting_archive", monday["same_day_noon"]["status"])
+        self.assertEqual("2026-12-07", refs["2026-12-08"]["previous_trading_evening"]["report_date"])
+
+    def test_standalone_direction_is_available_without_creating_a_trade_window(self):
+        folder = self.root / "reports/forecasts/2026/11/02"
+        forecast = {"code": "510300", "check_day": "2026-11-02", "relation": "below", "price": 4.069,
+                    "quote_asof": "2026-10-30T15:00:00+08:00"}
+        for cycle, timestamp in (("early", "09:51"), ("evening", "21:01")):
+            write_json(folder / (cycle + ".json"), {"schema_version": 1, "calls": [forecast],
+                                                   "issued_at": f"2026-11-02T{timestamp}:00+08:00"})
+        sync_index(self.root, moment=self.now.replace(hour=22))
+        plans = self.read("handoff")["trade_plan_handoff"]
+        self.assertEqual("2026-11-02", plans["latest_forecast_day"])
+        self.assertEqual([], plans["plans"])
+        [direction] = plans["direction_calls"]
+        self.assertTrue(direction["source_file"].endswith("/early.json"))
+        self.assertEqual(4.069, direction["price"])

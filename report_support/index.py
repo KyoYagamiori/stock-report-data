@@ -6,7 +6,7 @@ only this program needs to merge the historical ledger.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, time
 import hashlib
 import json
 from pathlib import Path
@@ -72,6 +72,59 @@ def _resolve_body(root, relative):
     if not path.is_relative_to((root / "reports/archive").resolve()) or not ARCHIVE.fullmatch(relative):
         raise ValueError("invalid_report_archive_path")
     return path
+
+
+def _verified_report(root, entry):
+    raw = _resolve_body(root, entry["selected_file"]).read_bytes()
+    text = raw.decode("utf-8")
+    validate_body(text, entry["report_date"], entry["report_type"])
+    digest = hashlib.sha256(raw).hexdigest()
+    if entry.get("sha256") and entry["sha256"] != digest:
+        raise ValueError("indexed_body_sha256_mismatch")
+    return raw, text, digest
+
+
+def _report_predecessors(root, entries, moment):
+    from pipeline.calendar import resolve_calendar
+
+    calendar = resolve_calendar(datetime.combine(moment.date(), time(), TZ), root, ak_module=None)
+    if not calendar.valid or not calendar.source or "fallback" in calendar.source.lower():
+        return {"status": "verified_trade_calendar_unavailable", "by_report_date": {}}
+
+    by_cycle = {}
+    for entry in entries:
+        key = entry.get("report_date"), entry.get("report_type")
+        prior = by_cycle.get(key)
+        if prior is None or _rank(entry) > _rank(prior):
+            by_cycle[key] = entry
+
+    def report_ref(day, cycle):
+        canonical = f"reports/archive/{day.replace('-', '/')}/{cycle}.md"
+        entry = by_cycle.get((day, cycle))
+        if entry is None:
+            return {"report_date": day, "report_type": cycle, "expected_file": canonical,
+                    "status": "awaiting_archive"}
+        try:
+            _, _, digest = _verified_report(root, entry)
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError):
+            return {"report_date": day, "report_type": cycle, "expected_file": canonical,
+                    "status": "archive_validation_failed"}
+        return {"report_date": day, "report_type": cycle, "selected_file": entry["selected_file"],
+                "archived_at": entry.get("archived_at"), "sha256": digest, "status": "archive_verified"}
+
+    rows = {}
+    previous = calendar.latest_completed_trading_day
+    targets = [(calendar.date, previous, calendar.is_trading_day),
+               (calendar.next_trading_day, calendar.date if calendar.is_trading_day else previous, True)]
+    for target, last_trade, is_trading_day in targets:
+        if target is None or last_trade >= target:
+            continue
+        row = {"is_trading_day": is_trading_day,
+               "previous_trading_evening": report_ref(last_trade, "evening")}
+        if is_trading_day:
+            row.update(same_day_early=report_ref(target, "early"), same_day_noon=report_ref(target, "noon"))
+        rows[target] = row
+    return {"status": "calendar_verified", "by_report_date": rows}
 
 
 def sync_index(root: Path, *, moment=None):
@@ -151,7 +204,9 @@ def sync_index(root: Path, *, moment=None):
                "index_updated_at": manifest.get("updated_at"), "history_count": len(manifest["reports"]),
                "archive_does_not_prove_chat_delivery": True, "latest_by_cycle": {}}
     from .action_handoff import collect as action_handoff
-    handoff["trade_plan_handoff"] = action_handoff(root, datetime.fromisoformat(now))
+    indexed_at = datetime.fromisoformat(now)
+    handoff["trade_plan_handoff"] = action_handoff(root, indexed_at)
+    handoff["report_predecessors"] = _report_predecessors(root, manifest["reports"], indexed_at)
     for key, source in (("official_a_share_catalog", "a_share_catalog.json"), ("entry_plan_supplement", "entry_plans.json")):
         try:
             ref = json.loads((root / "output/boll/latest" / source).read_bytes())
@@ -161,12 +216,7 @@ def sync_index(root: Path, *, moment=None):
             continue
     for cycle, entry in manifest["latest_by_cycle"].items():
         try:
-            raw = _resolve_body(root, entry["selected_file"]).read_bytes()
-            text = raw.decode("utf-8")
-            validate_body(text, entry["report_date"], cycle)
-            digest = hashlib.sha256(raw).hexdigest()
-            if entry.get("sha256") and entry["sha256"] != digest:
-                raise ValueError("indexed_body_sha256_mismatch")
+            raw, text, digest = _verified_report(root, entry)
             parts = sections(text)
             keep = ("report_date", "report_type", "title", "selected_file", "archived_at", "body_archived_at",
                     "market_cutoff", "news_cutoff", "indicator_cutoff", "snapshot_id", "quality",

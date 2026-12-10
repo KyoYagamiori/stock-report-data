@@ -7,6 +7,7 @@ on:
       - "reports/archive/**.md"
       - "reports/archive/**-handoff.json"
       - "reports/forecasts/**.json"
+      - "pipeline/calendar.py"
       - "report_support/__init__.py"
       - "report_support/action_handoff.py"
       - "report_support/index.py"
@@ -40,9 +41,12 @@ jobs:
             /reports/archive/
             /reports/forecasts/
             /reports/latest/
+            /output/cache/trade_calendar.json
             /output/boll/latest/a_share_catalog.json
             /output/boll/latest/entry_plans.json
             /report_support/
+            /pipeline/__init__.py
+            /pipeline/calendar.py
             /tests/__init__.py
             /tests/test_report_index.py
             /tests/test_report_delivery.py
@@ -68,7 +72,7 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
             if [ "$attempt" -eq 3 ]; then exit 1; fi
             git fetch --depth=1 origin main
-            if git diff --quiet "$base" origin/main -- reports/archive reports/forecasts reports/latest report_support; then
+            if git diff --quiet "$base" origin/main -- reports/archive reports/forecasts reports/latest report_support pipeline/calendar.py output/cache/trade_calendar.json; then
               git rebase --onto origin/main "$base"
             else
               git reset --hard origin/main

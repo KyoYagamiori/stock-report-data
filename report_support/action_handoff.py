@@ -1,11 +1,14 @@
 """Carry forward the original public entry window without renewing it on a new report."""
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 import hashlib
 import json
 import math
 import re
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Asia/Shanghai")
 
 
 def _clock(value):
@@ -19,8 +22,26 @@ def _price(value):
     return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
+def _direction(call, issued, path, digest):
+    relation, price, high = call.get("relation"), call.get("price"), call.get("high")
+    if relation not in ("above", "below", "between") or not _price(price):
+        return None
+    if relation == "between" and (not _price(high) or high < price):
+        return None
+    try:
+        check_day = date.fromisoformat(call["check_day"])
+    except ValueError:
+        return None
+    if issued >= datetime.combine(check_day, time(15), TZ):
+        return None
+    return {"code": call["code"], "check_day": call["check_day"], "relation": relation,
+            "price": price, "quote_asof": call["quote_asof"], "issued_at": issued.isoformat(),
+            **({"high": high} if relation == "between" else {}),
+            "source_file": path, "source_sha256": digest}
+
+
 def collect(root, now, target_day=None):
-    events = []
+    events, directions = [], []
     for offset in range(14):
         folder = root / "reports/forecasts" / (now - timedelta(days=offset)).strftime("%Y/%m/%d")
         for cycle in ("early", "noon", "evening", "manual"):
@@ -36,12 +57,18 @@ def collect(root, now, target_day=None):
                 if (document.get("schema_version") != 1 or issued > now
                         or issued.strftime("%Y/%m/%d") != folder.relative_to(root / "reports/forecasts").as_posix()):
                     continue
+                path = file.relative_to(root).as_posix()
+                digest = hashlib.sha256(raw).hexdigest()
                 for call in document["calls"]:
                     if (not re.fullmatch(r"\d{6}", call["code"]) or _clock(call["quote_asof"]) > issued
-                            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", call["check_day"])
-                            or not isinstance(call.get("plan"), dict)):
+                            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", call["check_day"])):
                         continue
-                    events.append((issued, file.relative_to(root).as_posix(), hashlib.sha256(raw).hexdigest(), call))
+                    if isinstance(call.get("plan"), dict):
+                        events.append((issued, path, digest, call))
+                    if target_day is None or call["check_day"] == target_day:
+                        direction = _direction(call, issued, path, digest)
+                        if direction is not None:
+                            directions.append(direction)
             except (OSError, ValueError, TypeError, KeyError):
                 continue
     frozen, observations = {}, {}
@@ -78,10 +105,13 @@ def collect(root, now, target_day=None):
                 for pair, old in frozen.items():
                     if pair[0] == code and issued < _clock(old["original_until"]) and old["status"] != "withdrawn":
                         old.update(status="withdrawn", withdrawal_source=path, withdrawn_at=issued.isoformat())
-    latest_day = max((day for _, day in frozen.keys() | observations.keys()), default=None)
+    plan_days = {day for _, day in frozen.keys() | observations.keys()}
+    latest_day = max(plan_days | {call["check_day"] for call in directions}, default=None)
     return {"latest_forecast_day": latest_day,
             "plans": [p for key, p in sorted(frozen.items())
                       if key[1] == latest_day or p["status"] not in {"withdrawn", "expired"}],
             "observations": [p for key, p in sorted(observations.items()) if key[1] == latest_day],
+            "direction_calls": sorted((call for call in directions if call["check_day"] == latest_day),
+                                      key=lambda call: (call["issued_at"], call["code"])),
             "source_kind": "versioned_public_forecast_files",
             "execution_state": "requires_time_matched_price_volume_check"}

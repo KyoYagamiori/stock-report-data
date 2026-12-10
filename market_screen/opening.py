@@ -26,7 +26,7 @@ from .runner import resolve_dates
 OUTPUT = Path("output/opening")
 MANIFEST = OUTPUT / "latest/manifest.json"
 CUTOFF = time(9, 45)
-PREPARE_AT = time(9, 26)
+PREPARE_AT = time(8, 55)
 EARLY_REPORT_AT = time(9, 50)
 MAX_SYMBOLS = 28
 SINA_BAR_COUNT = 36  # Two complete 16-bar sessions and room for the current quote.
@@ -65,17 +65,14 @@ def opening_plan(root, cutoff, previous_day):
             code = plan["code"]
             targets.setdefault(("sh" if code[0] in ("5", "6") else "sz") + code)
     source = None
-    for offset in range(1, 11):
-        prior = day - timedelta(days=offset)
-        path = archive / prior.strftime("%Y/%m/%d") / "evening.md"
-        if not path.is_file():
-            continue
+    path = archive / previous_day.strftime("%Y/%m/%d") / "evening.md"
+    try:
         raw = path.read_bytes()
         body = raw.decode("utf-8")
-        try:
-            validate_body(body, prior.isoformat(), "evening")
-        except ValueError:
-            continue
+        validate_body(body, previous_day.isoformat(), "evening")
+    except (OSError, ValueError):
+        pass
+    else:
         report = sections(body)
         meta = re.search(r"<!-- report_metadata (.+?) -->", body)
         context = ""
@@ -92,7 +89,6 @@ def opening_plan(root, cutoff, previous_day):
         source = {
             "file": path.relative_to(root).as_posix(), "sha256": hashlib.sha256(raw).hexdigest(),
         }
-        break
     bundle, _ = read_entry_plans(root, day.isoformat(), previous_day.isoformat(), cutoff)
     if bundle:
         for plan in bundle["plans"]:
