@@ -1,16 +1,16 @@
-# 股票行情快照 | 2026-12-11 evening
+# 股票行情快照 | 2026-12-12 early
 
 - Schema：1.6.1
-- Snapshot ID：`20261211-2351-evening-full-48817489294`
-- 报告周期：`2026-12-11-evening`
+- Snapshot ID：`20261212-0403-early-full-48864100457`
+- 报告周期：`2026-12-12-early`
 - 质量等级：**A**
-- 质量 Profile：`trading_evening`
+- 质量 Profile：`non_trading`
 - 行情日期：2026-12-11
 - 行情时间范围：2026-12-11T15:00:03+08:00 至 2026-12-11T15:36:00+08:00
 - 采集模式：live_or_latest_completed
-- 调度延迟：0.03 分钟
-- 生成时间：2026-12-11T23:51:02+08:00
-- 适用报告：evening
+- 调度延迟：0.72 分钟
+- 生成时间：2026-12-12T04:03:43+08:00
+- 适用报告：early
 
 ## 读取结论
 
@@ -70,5 +70,5 @@
 
 ## 数据源状态
 
-- `market_overview`：partial；来源=新浪证券批量行情（源日期时间）；错误=AKShare stock_board_industry_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))；AKShare stock_board_concept_name_em failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))；市场汇总仅在沪深A股全页数量核对通过时提供。
-- `stock_quotes`：success；来源=新浪证券批量行情（源日期时间）；错误=批量接口仅覆盖配置池；全市场成交额、宽度及板块排名缺失，禁止以池内汇总替代。
+- `stock_quotes`：success；来源=verified previous close snapshot 20261211-1520-close-full-48808028876；错误=无
+- `market_overview`：success；来源=verified previous close snapshot 20261211-1520-close-full-48808028876；错误=无
