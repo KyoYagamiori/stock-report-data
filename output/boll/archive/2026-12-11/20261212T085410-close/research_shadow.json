@@ -1,0 +1,4752 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "boll_multisetup_v2_20261103",
+  "mode": "shadow",
+  "production_strategy": "boll_v1",
+  "feature_version": "boll_context_atr_v2",
+  "report_date": "2026-12-12",
+  "market_date": "2026-12-11",
+  "phase": "close",
+  "evaluated_count": 5223,
+  "feature_available_count": 4981,
+  "feature_computed_including_exclusions_count": 5026,
+  "structure_eligible_count": 516,
+  "pool_counts": {
+    "squeeze_breakout": 20,
+    "trend_pullback": 20,
+    "trend_repair": 20
+  },
+  "deduplicated_candidate_count": 57,
+  "context": {
+    "market_medians": {
+      "return_5d_pct": 2.6564344746162982,
+      "return_20d_pct": -5.172413793103436
+    },
+    "industry_medians": {
+      "J 金融业": {
+        "return_5d_pct": 1.2078482811389901,
+        "return_20d_pct": -2.183010117729517
+      },
+      "K 房地产": {
+        "return_5d_pct": 5.270655270655267,
+        "return_20d_pct": -7.520325203252032
+      },
+      "C 制造业": {
+        "return_5d_pct": 2.5954796667491564,
+        "return_20d_pct": -5.838235294117644
+      },
+      "F 批发零售": {
+        "return_5d_pct": 4.198473282442761,
+        "return_20d_pct": -4.654377880184324
+      },
+      "D 水电煤气": {
+        "return_5d_pct": 3.285815387726221,
+        "return_20d_pct": -4.447597752551314
+      },
+      "E 建筑业": {
+        "return_5d_pct": 2.7468870893507913,
+        "return_20d_pct": -9.776447319457821
+      },
+      "N 公共环保": {
+        "return_5d_pct": 3.437064561077552,
+        "return_20d_pct": -5.3380782918149405
+      },
+      "A 农林牧渔": {
+        "return_5d_pct": 5.084745762711851,
+        "return_20d_pct": -1.5611448395490002
+      },
+      "L 商务服务": {
+        "return_5d_pct": 3.785058860224011,
+        "return_20d_pct": -7.490876132514057
+      },
+      "G 运输仓储": {
+        "return_5d_pct": 3.259443608442336,
+        "return_20d_pct": -3.197463768115927
+      },
+      "I 信息技术": {
+        "return_5d_pct": 0.793650793650813,
+        "return_20d_pct": -3.5067212156633443
+      },
+      "B 采矿业": {
+        "return_5d_pct": 2.487949057202321,
+        "return_20d_pct": -6.65233426104111
+      },
+      "H 住宿餐饮": {
+        "return_5d_pct": 24.667191146312142,
+        "return_20d_pct": 12.693386925527072
+      },
+      "M 科研服务": {
+        "return_5d_pct": 2.2480569238545134,
+        "return_20d_pct": -8.118457423241482
+      },
+      "Q 卫生": {
+        "return_5d_pct": 4.999999999999982,
+        "return_20d_pct": -6.738715829624919
+      },
+      "P 教育": {
+        "return_5d_pct": 6.149732620320858,
+        "return_20d_pct": -3.7810945273631935
+      },
+      "S 综合": {},
+      "R 文化传播": {
+        "return_5d_pct": 2.932096859834765,
+        "return_20d_pct": -16.482339365972493
+      },
+      "O 居民服务": {},
+      "金融业": {
+        "return_5d_pct": 0.211622513602705,
+        "return_20d_pct": -1.276569988499865
+      },
+      "交通运输、仓储和邮政业": {
+        "return_5d_pct": 2.35294117647058,
+        "return_20d_pct": 0.12315270935963074
+      },
+      "制造业": {
+        "return_5d_pct": 2.6567944250871056,
+        "return_20d_pct": -5.394605394605401
+      },
+      "房地产业": {
+        "return_5d_pct": 3.586840228245358,
+        "return_20d_pct": -4.764020122222085
+      },
+      "电力、热力、燃气及水生产和供应业": {
+        "return_5d_pct": 2.9656563181770124,
+        "return_20d_pct": -3.0799734426128933
+      },
+      "采矿业": {
+        "return_5d_pct": 3.6798839458414,
+        "return_20d_pct": -3.417391834730216
+      },
+      "信息传输、软件和信息技术服务业": {
+        "return_5d_pct": 0.2952029520295163,
+        "return_20d_pct": -5.405405405405417
+      },
+      "建筑业": {
+        "return_5d_pct": 2.4423742543633553,
+        "return_20d_pct": -2.9959559074465902
+      },
+      "批发和零售业": {
+        "return_5d_pct": 4.836193447737913,
+        "return_20d_pct": -4.162436548223347
+      },
+      "租赁和商务服务业": {
+        "return_5d_pct": 3.984258087986048,
+        "return_20d_pct": -0.8243691225221561
+      },
+      "水利、环境和公共设施管理业": {
+        "return_5d_pct": 3.6050156739811934,
+        "return_20d_pct": -2.0539152759948665
+      },
+      "文化、体育和娱乐业": {
+        "return_5d_pct": 4.691876750700286,
+        "return_20d_pct": -9.450897571277729
+      },
+      "农、林、牧、渔业": {
+        "return_5d_pct": 6.092352713984372,
+        "return_20d_pct": 0.6027466562285311
+      },
+      "住宿和餐饮业": {
+        "return_5d_pct": 11.601209960513193,
+        "return_20d_pct": 9.420546464382884
+      },
+      "卫生和社会工作": {
+        "return_5d_pct": 9.647779479326179,
+        "return_20d_pct": 1.2443438914027105
+      },
+      "教育": {
+        "return_5d_pct": 8.391608391608397,
+        "return_20d_pct": -3.366583541147128
+      },
+      "综合": {
+        "return_5d_pct": 2.412955465587052,
+        "return_20d_pct": -9.372146118721464
+      },
+      "科学研究和技术服务业": {
+        "return_5d_pct": 1.1989100817438647,
+        "return_20d_pct": -7.835051546391747
+      }
+    },
+    "market_reference": "median_of_feature_available_screened_stocks_proxy_not_official_index",
+    "feature_cohort_count": 4981,
+    "breadth_count": 4981,
+    "fraction_above_mid": 0.6892190323228268,
+    "regime": "mixed",
+    "regime_status": "research_label_no_production_filter",
+    "noon_return_median_pct": null,
+    "noon_return_count": 0
+  },
+  "pools": {
+    "squeeze_breakout": [
+      {
+        "code": "002345",
+        "name": "潮宏基",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.37549999999999994,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.9989350372736947,
+          "bandwidth_percentile_120": 1.0,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.46870838881491395,
+          "distance_to_mid_atr": 3.3608521970705745,
+          "band_position": 1.0638371258255284,
+          "prior20_high": 9.28,
+          "support_low_5d": 7.91,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 19.01140684410647,
+          "return_20d_pct": 14.512195121951233,
+          "macd_hist_atr": 1.0448788819337416,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 16.354972369490174,
+          "industry_5d_pct": 16.415927177357315,
+          "market_20d_pct": 19.684608915054667,
+          "industry_20d_pct": 20.35043041606888
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 68.131,
+        "price": 9.39,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002568",
+        "name": "百润股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.6079999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.0263812842210043,
+          "bandwidth_percentile_120": 0.8916666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 1.118421052631579,
+          "distance_to_mid_atr": 4.747532894736847,
+          "band_position": 1.0079809962954163,
+          "prior20_high": 20.2,
+          "support_low_5d": 17.11,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 16.802325581395362,
+          "return_20d_pct": 23.175965665236053,
+          "macd_hist_atr": 1.5884674951422406,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 14.145891106779064,
+          "industry_5d_pct": 14.206845914646205,
+          "market_20d_pct": 28.348379458339487,
+          "industry_20d_pct": 29.014200959353698
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 69.641,
+        "price": 20.09,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600583",
+        "name": "海油工程",
+        "industry": "采矿业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.21150000000000002,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.889344262295082,
+          "bandwidth_percentile_120": 1.0,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.8723404255319143,
+          "distance_to_mid_atr": 3.9503546099290805,
+          "band_position": 1.0999907560258995,
+          "prior20_high": 7.24,
+          "support_low_5d": 6.35,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 15.275590551181107,
+          "return_20d_pct": 13.31269349845201,
+          "macd_hist_atr": 1.0816950332008304,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 12.61915607656481,
+          "industry_5d_pct": 11.595706605339707,
+          "market_20d_pct": 18.485107291555444,
+          "industry_20d_pct": 16.730085333182224
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 7.32,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "688090",
+        "name": "瑞松科技",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 5.019,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.309602649006623,
+          "bandwidth_percentile_120": 0.2833333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.13289499900378593,
+          "distance_to_mid_atr": 1.5656505279936237,
+          "band_position": 0.9377430065355307,
+          "prior20_high": 59.67,
+          "support_low_5d": 48.0,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 15.047619047619044,
+          "return_20d_pct": 14.393939393939403,
+          "macd_hist_atr": 0.447266604601493,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 12.391184573002747,
+          "industry_5d_pct": 12.390824622531937,
+          "market_20d_pct": 19.56635318704284,
+          "industry_20d_pct": 19.788544788544804
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 72.675,
+        "price": 60.4,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600162",
+        "name": "香江控股",
+        "industry": "房地产业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.25449999999999995,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.823056300268095,
+          "bandwidth_percentile_120": 0.275,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.1925343811394907,
+          "distance_to_mid_atr": 1.6797642436149307,
+          "band_position": 0.9388876481198442,
+          "prior20_high": 3.82,
+          "support_low_5d": 3.1,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 14.417177914110436,
+          "return_20d_pct": 15.838509316770178,
+          "macd_hist_atr": 0.5652434216638851,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 11.760743439494139,
+          "industry_5d_pct": 10.830337685865079,
+          "market_20d_pct": 21.010923109873616,
+          "industry_20d_pct": 20.602529438992264
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 3.73,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603477",
+        "name": "巨星农牧",
+        "industry": "农、林、牧、渔业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.7029999999999997,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.073001158748549,
+          "bandwidth_percentile_120": 0.7416666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.4260312944523474,
+          "distance_to_mid_atr": 2.6209103840682815,
+          "band_position": 1.0723755742591883,
+          "prior20_high": 17.36,
+          "support_low_5d": 14.75,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 14.153439153439162,
+          "return_20d_pct": 8.417085427135685,
+          "macd_hist_atr": 0.6461744213067947,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 11.497004678822865,
+          "industry_5d_pct": 8.06108643945479,
+          "market_20d_pct": 13.589499220239121,
+          "industry_20d_pct": 7.814338770907154
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 68.722,
+        "price": 17.26,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "605499",
+        "name": "东鹏饮料",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 4.205499999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.3416765991259423,
+          "bandwidth_percentile_120": 0.7916666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.6177624539293782,
+          "distance_to_mid_atr": 2.822256568778981,
+          "band_position": 1.0656076252027102,
+          "prior20_high": 124.19,
+          "support_low_5d": 110.2,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 13.398810596503875,
+          "return_20d_pct": 14.180729450190533,
+          "macd_hist_atr": 0.7815237720023346,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.742376121887578,
+          "industry_5d_pct": 10.742016171416768,
+          "market_20d_pct": 19.35314324329397,
+          "industry_20d_pct": 19.575334844795933
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 125.85,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002043",
+        "name": "兔 宝 宝",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.5920000000000001,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.032697547683925,
+          "bandwidth_percentile_120": 0.8,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.6317567567567546,
+          "distance_to_mid_atr": 2.693412162162162,
+          "band_position": 1.1114018800333958,
+          "prior20_high": 14.58,
+          "support_low_5d": 12.81,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 13.35907335907336,
+          "return_20d_pct": 19.934640522875814,
+          "macd_hist_atr": 0.6012956280211528,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.702638884457063,
+          "industry_5d_pct": 10.763593692324203,
+          "market_20d_pct": 25.107054315979248,
+          "industry_20d_pct": 25.77287581699346
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.322,
+        "price": 14.68,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002955",
+        "name": "鸿合科技",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.8335,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.134158581465372,
+          "bandwidth_percentile_120": 0.6,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.3643305154076918,
+          "distance_to_mid_atr": 1.7319334605944912,
+          "band_position": 0.9194884100519107,
+          "prior20_high": 32.33,
+          "support_low_5d": 26.03,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.962962962962955,
+          "return_20d_pct": 16.849100860046917,
+          "macd_hist_atr": 0.6814326102343512,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.306528488346657,
+          "industry_5d_pct": 10.367483296213798,
+          "market_20d_pct": 22.021514653150355,
+          "industry_20d_pct": 22.687336154164562
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 64.316,
+        "price": 29.89,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600256",
+        "name": "广汇能源",
+        "industry": "采矿业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.21549999999999989,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.9724137931034464,
+          "bandwidth_percentile_120": 0.6916666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.5545243619489538,
+          "distance_to_mid_atr": 2.9860788863109082,
+          "band_position": 0.9826648818335478,
+          "prior20_high": 7.31,
+          "support_low_5d": 6.41,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.752721617418361,
+          "return_20d_pct": 11.026033690658487,
+          "macd_hist_atr": 1.00183194424798,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.096287142802062,
+          "industry_5d_pct": 9.072837671576961,
+          "market_20d_pct": 16.198447483761925,
+          "industry_20d_pct": 14.443425525388703
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.445,
+        "price": 7.25,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600258",
+        "name": "首旅酒店",
+        "industry": "住宿和餐饮业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.4925,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.2702523240371844,
+          "bandwidth_percentile_120": 0.7333333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.7441624365482239,
+          "distance_to_mid_atr": 3.0091370558375656,
+          "band_position": 1.1673390399612098,
+          "prior20_high": 14.96,
+          "support_low_5d": 13.3,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.640239341810023,
+          "return_20d_pct": 16.65375677769172,
+          "macd_hist_atr": 0.522500900494126,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.983804867193726,
+          "industry_5d_pct": 1.0390293812968299,
+          "market_20d_pct": 21.826170570795156,
+          "industry_20d_pct": 7.233210313308835
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 72.095,
+        "price": 15.06,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603699",
+        "name": "纽威股份",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.9344999999999999,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.3374439461883405,
+          "bandwidth_percentile_120": 0.7,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.47660894287929545,
+          "distance_to_mid_atr": 3.075730162832775,
+          "band_position": 0.9934287924976,
+          "prior20_high": 45.1,
+          "support_low_5d": 39.0,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.314278519264676,
+          "return_20d_pct": 16.601307189542492,
+          "macd_hist_atr": 0.984297692666615,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.657844044648378,
+          "industry_5d_pct": 9.657484094177569,
+          "market_20d_pct": 21.773720982645926,
+          "industry_20d_pct": 21.995912584147895
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 65.905,
+        "price": 44.6,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603193",
+        "name": "润本股份",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.7314999999999995,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.975543478260867,
+          "bandwidth_percentile_120": 0.5416666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.26999316473000917,
+          "distance_to_mid_atr": 2.162679425837318,
+          "band_position": 1.1468275392436618,
+          "prior20_high": 17.9,
+          "support_low_5d": 16.23,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.126751980499684,
+          "return_20d_pct": 11.178247734138957,
+          "macd_hist_atr": 0.7404232071907716,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.470317505883386,
+          "industry_5d_pct": 9.469957555412577,
+          "market_20d_pct": 16.350661527242394,
+          "industry_20d_pct": 16.572853128744356
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.152,
+        "price": 18.4,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "301039",
+        "name": "中集车辆",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.22650000000000006,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.945383615084526,
+          "bandwidth_percentile_120": 0.6333333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.5099337748344367,
+          "distance_to_mid_atr": 2.3818984547461377,
+          "band_position": 1.0689624249700973,
+          "prior20_high": 7.84,
+          "support_low_5d": 6.84,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.099125364431496,
+          "return_20d_pct": 13.088235294117645,
+          "macd_hist_atr": 0.746845684277722,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.442690889815196,
+          "industry_5d_pct": 9.50364569768234,
+          "market_20d_pct": 18.260649087221083,
+          "industry_20d_pct": 18.92647058823529
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 65.094,
+        "price": 7.69,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603882",
+        "name": "金域医学",
+        "industry": "卫生和社会工作",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.0459999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.572404371584699,
+          "bandwidth_percentile_120": 0.08333333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.13432122370936847,
+          "distance_to_mid_atr": 1.77055449330784,
+          "band_position": 1.0505798397352077,
+          "prior20_high": 29.0,
+          "support_low_5d": 26.11,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.841100076394206,
+          "return_20d_pct": 11.755725190839694,
+          "macd_hist_atr": 0.5117098674030853,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.184665601777908,
+          "industry_5d_pct": 2.193320597068027,
+          "market_20d_pct": 16.92813898394313,
+          "industry_20d_pct": 10.511381299436984
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 83.917,
+        "price": 29.28,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603580",
+        "name": "艾艾精工",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 3.86,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.1269841269841265,
+          "bandwidth_percentile_120": 0.11666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.04883419689119295,
+          "distance_to_mid_atr": 1.066191709844559,
+          "band_position": 0.9024766205830235,
+          "prior20_high": 66.85,
+          "support_low_5d": 55.11,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.801242236024834,
+          "return_20d_pct": 7.969151670951158,
+          "macd_hist_atr": 0.29539057039357847,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.144807761408536,
+          "industry_5d_pct": 9.144447810937727,
+          "market_20d_pct": 13.141565464054594,
+          "industry_20d_pct": 13.363757065556559
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.475,
+        "price": 63.0,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603605",
+        "name": "珀莱雅",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.3700000000000014,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.647854657904912,
+          "bandwidth_percentile_120": 0.4166666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.20218978102189836,
+          "distance_to_mid_atr": 2.6726277372262772,
+          "band_position": 1.133177710797262,
+          "prior20_high": 51.59,
+          "support_low_5d": 46.25,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.077715757835982,
+          "return_20d_pct": 8.039256629776581,
+          "macd_hist_atr": 1.117325602823583,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.421281283219685,
+          "industry_5d_pct": 8.420921332748875,
+          "market_20d_pct": 13.211670422880017,
+          "industry_20d_pct": 13.433862024381982
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.717,
+        "price": 51.74,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603883",
+        "name": "老百姓",
+        "industry": "批发和零售业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.562,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.401937046004843,
+          "bandwidth_percentile_120": 0.925,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.9056939501779333,
+          "distance_to_mid_atr": 2.54270462633452,
+          "band_position": 0.980751333087581,
+          "prior20_high": 16.75,
+          "support_low_5d": 14.84,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.872483221476514,
+          "return_20d_pct": 15.848527349228615,
+          "macd_hist_atr": 0.6975373206155095,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.216048746860217,
+          "industry_5d_pct": 6.036289773738601,
+          "market_20d_pct": 21.02094114233205,
+          "industry_20d_pct": 20.010963897451962
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 84.792,
+        "price": 16.52,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002216",
+        "name": "三全食品",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.36149999999999977,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.7679938744257253,
+          "bandwidth_percentile_120": 0.8333333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.655601659751038,
+          "distance_to_mid_atr": 3.2005532503457834,
+          "band_position": 1.2183791692674988,
+          "prior20_high": 12.68,
+          "support_low_5d": 11.76,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.584250635055037,
+          "return_20d_pct": 13.368055555555557,
+          "macd_hist_atr": 0.7417131322697271,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.927816160438739,
+          "industry_5d_pct": 7.9887709683058805,
+          "market_20d_pct": 18.540469348658995,
+          "industry_20d_pct": 19.206290849673202
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.994,
+        "price": 13.06,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600751",
+        "name": "海航科技",
+        "industry": "交通运输、仓储和邮政业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.1075,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.7985865724381624,
+          "bandwidth_percentile_120": 0.6416666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.2697674418604643,
+          "distance_to_mid_atr": 1.5720930232558143,
+          "band_position": 0.9729905683033993,
+          "prior20_high": 2.9,
+          "support_low_5d": 2.55,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.546875,
+          "return_20d_pct": 8.015267175572527,
+          "macd_hist_atr": 0.5768603272299947,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.890440525383702,
+          "industry_5d_pct": 8.19393382352942,
+          "market_20d_pct": 13.187680968675963,
+          "industry_20d_pct": 7.892114466212896
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 2.83,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      }
+    ],
+    "trend_pullback": [
+      {
+        "code": "600467",
+        "name": "好当家",
+        "industry": "农、林、牧、渔业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.4085,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 10.693717277486911,
+          "bandwidth_percentile_120": 0.9,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.6425948592411266,
+          "distance_to_mid_atr": 1.127294981640146,
+          "band_position": 0.7403739346120162,
+          "prior20_high": 4.24,
+          "support_low_5d": 2.98,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 15.407854984894254,
+          "return_20d_pct": 39.92673992673992,
+          "macd_hist_atr": -0.11320870705956705,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 12.751420510277956,
+          "industry_5d_pct": 9.315502270909882,
+          "market_20d_pct": 45.09915371984336,
+          "industry_20d_pct": 39.32399327051139
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 3.82,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "003030",
+        "name": "祖名股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.3349999999999995,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 5.571786310517527,
+          "bandwidth_percentile_120": 0.4166666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.009737827715357064,
+          "distance_to_mid_atr": 1.515355805243446,
+          "band_position": 1.018588130410422,
+          "prior20_high": 24.89,
+          "support_low_5d": 20.52,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 15.30317613089509,
+          "return_20d_pct": 6.63106364040944,
+          "macd_hist_atr": 0.5008445178409713,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 12.646741656278792,
+          "industry_5d_pct": 12.707696464145934,
+          "market_20d_pct": 11.803477433512876,
+          "industry_20d_pct": 12.469298934527085
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 23.96,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "688798",
+        "name": "艾为电子",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 5.694,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.627272727272729,
+          "bandwidth_percentile_120": 0.7,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.20899192132068806,
+          "distance_to_mid_atr": 1.5652441166139799,
+          "band_position": 0.9972672196877134,
+          "prior20_high": 65.8,
+          "support_low_5d": 53.39,
+          "breakout_prior20": true,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 13.168724279835399,
+          "return_20d_pct": 30.17751479289941,
+          "macd_hist_atr": 0.13272143309728826,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.512289805219101,
+          "industry_5d_pct": 10.511929854748292,
+          "market_20d_pct": 35.34992858600285,
+          "industry_20d_pct": 35.57212018750481
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 87.565,
+        "price": 66.0,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002708",
+        "name": "光洋股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 2.5079999999999996,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.239159001314059,
+          "bandwidth_percentile_120": 0.8333333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.45813397129186645,
+          "distance_to_mid_atr": 1.9728867623604471,
+          "band_position": 0.8522370637351266,
+          "prior20_high": 30.97,
+          "support_low_5d": 25.8,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 12.490761271249085,
+          "return_20d_pct": 23.488843813387426,
+          "macd_hist_atr": 0.17855885298892277,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.834326796632787,
+          "industry_5d_pct": 9.895281604499928,
+          "market_20d_pct": 28.661257606490864,
+          "industry_20d_pct": 29.32707910750507
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 30.44,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300829",
+        "name": "金丹科技",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 3.809499999999999,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 10.685834502103784,
+          "bandwidth_percentile_120": 0.6666666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.47171544822155076,
+          "distance_to_mid_atr": 0.8250426565166036,
+          "band_position": 0.7362017714226824,
+          "prior20_high": 40.0,
+          "support_low_5d": 30.18,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 12.212779351589553,
+          "return_20d_pct": 24.563242487770776,
+          "macd_hist_atr": -0.09675422647400846,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.556344876973256,
+          "industry_5d_pct": 9.617299684840397,
+          "market_20d_pct": 29.73565628087421,
+          "industry_20d_pct": 30.40147778188842
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.08,
+        "price": 35.65,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "301125",
+        "name": "腾亚精工",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.0050000000000001,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.633663366336634,
+          "bandwidth_percentile_120": 0.45,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.13134328358208922,
+          "distance_to_mid_atr": 1.2552238805970146,
+          "band_position": 0.939676661404109,
+          "prior20_high": 15.53,
+          "support_low_5d": 13.29,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.890694239290989,
+          "return_20d_pct": 4.05219780219781,
+          "macd_hist_atr": 0.2779685462846348,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.23425976467469,
+          "industry_5d_pct": 9.295214572541832,
+          "market_20d_pct": 9.224611595301246,
+          "industry_20d_pct": 9.890433096315455
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 15.15,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603580",
+        "name": "艾艾精工",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 3.86,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.1269841269841265,
+          "bandwidth_percentile_120": 0.11666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.04883419689119295,
+          "distance_to_mid_atr": 1.066191709844559,
+          "band_position": 0.9024766205830235,
+          "prior20_high": 66.85,
+          "support_low_5d": 55.11,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.801242236024834,
+          "return_20d_pct": 7.969151670951158,
+          "macd_hist_atr": 0.29539057039357847,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.144807761408536,
+          "industry_5d_pct": 9.144447810937727,
+          "market_20d_pct": 13.141565464054594,
+          "industry_20d_pct": 13.363757065556559
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.475,
+        "price": 63.0,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300969",
+        "name": "恒帅股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 8.4485,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.456956956956956,
+          "bandwidth_percentile_120": 0.625,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.14268805113333738,
+          "distance_to_mid_atr": 1.083446765698054,
+          "band_position": 0.7963625559789258,
+          "prior20_high": 104.25,
+          "support_low_5d": 91.0,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.74496644295302,
+          "return_20d_pct": 6.833493743984609,
+          "macd_hist_atr": 0.11456549756367447,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.08853196833672,
+          "industry_5d_pct": 9.149486776203863,
+          "market_20d_pct": 12.005907537088046,
+          "industry_20d_pct": 12.671729038102253
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 99.9,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "301606",
+        "name": "绿联科技",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 3.6254999999999993,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 5.274221704975268,
+          "bandwidth_percentile_120": 0.25833333333333336,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.5345469590401312,
+          "distance_to_mid_atr": 1.5546821128120256,
+          "band_position": 1.0812630032967274,
+          "prior20_high": 68.5,
+          "support_low_5d": 60.2,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.301813471502587,
+          "return_20d_pct": 24.303797468354425,
+          "macd_hist_atr": 0.06595048182936372,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.64537899688629,
+          "industry_5d_pct": 8.70633380475343,
+          "market_20d_pct": 29.476211261457863,
+          "industry_20d_pct": 30.14203276247207
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 68.74,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002705",
+        "name": "新宝股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.45550000000000007,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.896492728828059,
+          "bandwidth_percentile_120": 0.825,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.028540065861690226,
+          "distance_to_mid_atr": 1.2843029637760681,
+          "band_position": 0.93925653521615,
+          "prior20_high": 12.32,
+          "support_low_5d": 10.51,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 10.596026490066212,
+          "return_20d_pct": 6.1762034514078135,
+          "macd_hist_atr": 0.3152075177406517,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.9395920154499136,
+          "industry_5d_pct": 8.000546823317055,
+          "market_20d_pct": 11.34861724451125,
+          "industry_20d_pct": 12.014438745525457
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 11.69,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "605577",
+        "name": "龙版传媒",
+        "industry": "文化、体育和娱乐业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.9074999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 10.146276595744679,
+          "bandwidth_percentile_120": 0.5833333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.17562254259502014,
+          "distance_to_mid_atr": 0.45373525557011846,
+          "band_position": 0.6156459903348747,
+          "prior20_high": 22.2,
+          "support_low_5d": 16.57,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 10.26392961876832,
+          "return_20d_pct": 16.69770328988207,
+          "macd_hist_atr": -0.17193743474456147,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.607495144152021,
+          "industry_5d_pct": 5.572052868068034,
+          "market_20d_pct": 21.87011708298551,
+          "industry_20d_pct": 26.1486008611598
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 18.8,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603708",
+        "name": "家家悦",
+        "industry": "批发和零售业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.7574999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.836642599277977,
+          "bandwidth_percentile_120": 1.0,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.4613861386138626,
+          "distance_to_mid_atr": 1.2297029702970297,
+          "band_position": 0.7903545702906878,
+          "prior20_high": 12.16,
+          "support_low_5d": 9.73,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 10.248756218905463,
+          "return_20d_pct": 15.778474399164043,
+          "macd_hist_atr": 0.1624219965213196,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.592321744289165,
+          "industry_5d_pct": 5.41256277116755,
+          "market_20d_pct": 20.950888192267477,
+          "industry_20d_pct": 19.94091094738739
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.809,
+        "price": 11.08,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603766",
+        "name": "隆鑫通用",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.5245000000000003,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.9549295774647906,
+          "bandwidth_percentile_120": 0.3333333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.5948522402287912,
+          "distance_to_mid_atr": 2.6158245948522385,
+          "band_position": 1.2878170075494701,
+          "prior20_high": 17.17,
+          "support_low_5d": 16.05,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 10.180012414649298,
+          "return_20d_pct": 11.987381703470025,
+          "macd_hist_atr": 0.34121744211139526,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.523577940032999,
+          "industry_5d_pct": 7.523217989562192,
+          "market_20d_pct": 17.15979549657346,
+          "industry_20d_pct": 17.381987098075427
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 72.173,
+        "price": 17.75,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300765",
+        "name": "石药创新",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 2.2,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 5.659891947517366,
+          "bandwidth_percentile_120": 0.6583333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.278863636363634,
+          "distance_to_mid_atr": 2.13,
+          "band_position": 0.924012180773278,
+          "prior20_high": 38.95,
+          "support_low_5d": 35.02,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 9.740259740259738,
+          "return_20d_pct": 13.125727590221192,
+          "macd_hist_atr": 0.7781252030429998,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.08382526564344,
+          "industry_5d_pct": 7.1447800735105815,
+          "market_20d_pct": 18.298141383324626,
+          "industry_20d_pct": 18.963962884338837
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 38.87,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300824",
+        "name": "北鼎股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.1045,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 10.924826904055392,
+          "bandwidth_percentile_120": 0.85,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.5147125396106838,
+          "distance_to_mid_atr": 0.6274332277048434,
+          "band_position": 0.804251397142787,
+          "prior20_high": 11.18,
+          "support_low_5d": 8.7,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 9.41558441558441,
+          "return_20d_pct": 41.00418410041839,
+          "macd_hist_atr": -0.05057283511983124,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 6.759149940968112,
+          "industry_5d_pct": 6.820104748835254,
+          "market_20d_pct": 46.17659789352183,
+          "industry_20d_pct": 46.84241939453604
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 10.11,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300015",
+        "name": "爱尔眼科",
+        "industry": "Q 卫生",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.25599999999999995,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 2.758620689655172,
+          "bandwidth_percentile_120": 0.55,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.3222656249999984,
+          "distance_to_mid_atr": 1.4804687499999987,
+          "band_position": 0.9316236784187488,
+          "prior20_high": 9.33,
+          "support_low_5d": 8.42,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 9.305064782096583,
+          "return_20d_pct": 4.977375565610864,
+          "macd_hist_atr": 0.2494900489159588,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 6.648630307480285,
+          "industry_5d_pct": 4.305064782096601,
+          "market_20d_pct": 10.149789358714301,
+          "industry_20d_pct": 11.716091395235782
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 9.28,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600223",
+        "name": "福瑞达",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.30549999999999994,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 5.484739676840214,
+          "bandwidth_percentile_120": 0.9083333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.07692307692307791,
+          "distance_to_mid_atr": 0.8085106382978722,
+          "band_position": 0.7571332392574103,
+          "prior20_high": 6.0,
+          "support_low_5d": 5.03,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 9.215686274509816,
+          "return_20d_pct": 6.70498084291189,
+          "macd_hist_atr": 0.17271832435080703,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 6.559251799893517,
+          "industry_5d_pct": 6.55889184942271,
+          "market_20d_pct": 11.877394636015325,
+          "industry_20d_pct": 12.09958623751729
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 81.958,
+        "price": 5.57,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300181",
+        "name": "佐力药业",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.4159999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.234836702954898,
+          "bandwidth_percentile_120": 0.48333333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.1526442307692295,
+          "distance_to_mid_atr": 0.9158653846153856,
+          "band_position": 0.7898781258781477,
+          "prior20_high": 13.18,
+          "support_low_5d": 11.72,
+          "breakout_prior20": false,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 8.706677937447171,
+          "return_20d_pct": 6.721991701244812,
+          "macd_hist_atr": 0.32695327450611256,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 6.050243462830873,
+          "industry_5d_pct": 6.111198270698015,
+          "market_20d_pct": 11.894405494348248,
+          "industry_20d_pct": 12.560226995362456
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 86.864,
+        "price": 12.86,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603868",
+        "name": "飞科电器",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.2739999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.326370757180156,
+          "bandwidth_percentile_120": 0.6666666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.36224489795918446,
+          "distance_to_mid_atr": 1.9654631083202498,
+          "band_position": 1.1071509378978974,
+          "prior20_high": 37.95,
+          "support_low_5d": 35.03,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 8.40645343900368,
+          "return_20d_pct": 8.19209039548021,
+          "macd_hist_atr": 0.29166995164779896,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 5.750018964387382,
+          "industry_5d_pct": 5.749659013916575,
+          "market_20d_pct": 13.364504188583647,
+          "industry_20d_pct": 13.586695790085612
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.539,
+        "price": 38.3,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "301035",
+        "name": "润丰股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.464500000000001,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.4129573525984647,
+          "bandwidth_percentile_120": 0.225,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.037214066234207775,
+          "distance_to_mid_atr": 1.9679071355411375,
+          "band_position": 1.0281548415904214,
+          "prior20_high": 42.33,
+          "support_low_5d": 39.65,
+          "breakout_prior20": true,
+          "reclaimed_mid": false,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 8.221941992433802,
+          "return_20d_pct": 5.35232015713234,
+          "macd_hist_atr": 0.8324962825144816,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 5.565507517817504,
+          "industry_5d_pct": 5.6264623256846455,
+          "market_20d_pct": 10.524733950235776,
+          "industry_20d_pct": 11.190555451249985
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 70.216,
+        "price": 42.91,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      }
+    ],
+    "trend_repair": [
+      {
+        "code": "002696",
+        "name": "百洋股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.6745,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.68082368082368,
+          "bandwidth_percentile_120": 0.7083333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -1.5819125277983694,
+          "distance_to_mid_atr": 0.7561156412157151,
+          "band_position": 0.6800028900349988,
+          "prior20_high": 11.01,
+          "support_low_5d": 6.19,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 19.538461538461526,
+          "return_20d_pct": -26.070409134157945,
+          "macd_hist_atr": 0.2199321975217509,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 16.88202706384523,
+          "industry_5d_pct": 16.94298187171237,
+          "market_20d_pct": -20.89799534105451,
+          "industry_20d_pct": -20.2321738400403
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 7.77,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002623",
+        "name": "亚玛顿",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.6535000000000002,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.129301868239923,
+          "bandwidth_percentile_120": 0.7916666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.7127305715149701,
+          "distance_to_mid_atr": 1.0108859993952233,
+          "band_position": 0.7718975353022814,
+          "prior20_high": 26.99,
+          "support_low_5d": 16.81,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 18.18710052295176,
+          "return_20d_pct": -22.51428571428572,
+          "macd_hist_atr": 0.06702125046497494,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 15.530666048335462,
+          "industry_5d_pct": 15.591620856202603,
+          "market_20d_pct": -17.341871921182282,
+          "industry_20d_pct": -16.676050420168075
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 20.34,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600802",
+        "name": "福建水泥",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.4675000000000001,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.921755725190842,
+          "bandwidth_percentile_120": 0.7916666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -1.5048128342245988,
+          "distance_to_mid_atr": 0.017112299465240653,
+          "band_position": 0.5037061447675402,
+          "prior20_high": 8.03,
+          "support_low_5d": 4.41,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 17.225950782997778,
+          "return_20d_pct": -32.21216041397154,
+          "macd_hist_atr": 0.23637130546044594,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 14.56951630838148,
+          "industry_5d_pct": 14.569156357910671,
+          "market_20d_pct": -27.0397466208681,
+          "industry_20d_pct": -26.81755501936614
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 5.24,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "301187",
+        "name": "欧圣电气",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.2005,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 7.150089338892197,
+          "bandwidth_percentile_120": 0.775,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.27905039566847073,
+          "distance_to_mid_atr": 1.2969596001665962,
+          "band_position": 0.8429347712066414,
+          "prior20_high": 18.56,
+          "support_low_5d": 14.1,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 16.75938803894297,
+          "return_20d_pct": 3.0693677102516803,
+          "macd_hist_atr": 0.164035859665021,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 14.102953564326672,
+          "industry_5d_pct": 14.163908372193813,
+          "market_20d_pct": 8.241781503355117,
+          "industry_20d_pct": 8.907603004369324
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 16.79,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603103",
+        "name": "横店影视",
+        "industry": "文化、体育和娱乐业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.5565000000000004,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.390835579514826,
+          "bandwidth_percentile_120": 0.7666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.1962736909733389,
+          "distance_to_mid_atr": 0.859299710889818,
+          "band_position": 0.7464932175179926,
+          "prior20_high": 21.24,
+          "support_low_5d": 15.68,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 13.386308068459662,
+          "return_20d_pct": -3.9357845675815573,
+          "macd_hist_atr": 0.017703277631569737,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.729873593843365,
+          "industry_5d_pct": 8.694431317759378,
+          "market_20d_pct": 1.2366292255218787,
+          "industry_20d_pct": 5.515113003696172
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 18.55,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002599",
+        "name": "盛通股份",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.26799999999999996,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.685314685314685,
+          "bandwidth_percentile_120": 0.675,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.6287313432835817,
+          "distance_to_mid_atr": 1.848880597014925,
+          "band_position": 0.927728361546659,
+          "prior20_high": 6.04,
+          "support_low_5d": 4.95,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 13.267326732673258,
+          "return_20d_pct": -3.2148900169204797,
+          "macd_hist_atr": 0.38977543800863323,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.61089225805696,
+          "industry_5d_pct": 10.671847065924101,
+          "market_20d_pct": 1.9575237761829563,
+          "industry_20d_pct": 2.6233452771971644
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 5.72,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "688798",
+        "name": "艾为电子",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 5.694,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.627272727272729,
+          "bandwidth_percentile_120": 0.7,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": 0.20899192132068806,
+          "distance_to_mid_atr": 1.5652441166139799,
+          "band_position": 0.9972672196877134,
+          "prior20_high": 65.8,
+          "support_low_5d": 53.39,
+          "breakout_prior20": true,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 13.168724279835399,
+          "return_20d_pct": 30.17751479289941,
+          "macd_hist_atr": 0.13272143309728826,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.512289805219101,
+          "industry_5d_pct": 10.511929854748292,
+          "market_20d_pct": 35.34992858600285,
+          "industry_20d_pct": 35.57212018750481
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 87.565,
+        "price": 66.0,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "605011",
+        "name": "杭州热电",
+        "industry": "电力、热力、燃气及水生产和供应业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.5415,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.392857142857143,
+          "bandwidth_percentile_120": 0.23333333333333334,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": -0.5826408125577103,
+          "distance_to_mid_atr": 2.608494921514315,
+          "band_position": 1.148117186371122,
+          "prior20_high": 16.05,
+          "support_low_5d": 13.96,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 13.111268603827074,
+          "return_20d_pct": 1.6560509554140124,
+          "macd_hist_atr": 0.7478021079463972,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 10.454834129210777,
+          "industry_5d_pct": 10.145612285650062,
+          "market_20d_pct": 6.828464748517448,
+          "industry_20d_pct": 4.736024398026906
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 15.96,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002508",
+        "name": "老板电器",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.5515,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.4169764560099134,
+          "bandwidth_percentile_120": 0.925,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.3236627379873067,
+          "distance_to_mid_atr": 1.3789664551223941,
+          "band_position": 0.7941530330653027,
+          "prior20_high": 16.68,
+          "support_low_5d": 14.38,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 12.005551700208184,
+          "return_20d_pct": 3.594351732991008,
+          "macd_hist_atr": 0.2943380440723886,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.349117225591886,
+          "industry_5d_pct": 9.410072033459027,
+          "market_20d_pct": 8.766765526094444,
+          "industry_20d_pct": 9.432587027108653
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 16.14,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603580",
+        "name": "艾艾精工",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "squeeze_breakout",
+          "trend_pullback",
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 3.86,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.1269841269841265,
+          "bandwidth_percentile_120": 0.11666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": 0.04883419689119295,
+          "distance_to_mid_atr": 1.066191709844559,
+          "band_position": 0.9024766205830235,
+          "prior20_high": 66.85,
+          "support_low_5d": 55.11,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 11.801242236024834,
+          "return_20d_pct": 7.969151670951158,
+          "macd_hist_atr": 0.29539057039357847,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 9.144807761408536,
+          "industry_5d_pct": 9.144447810937727,
+          "market_20d_pct": 13.141565464054594,
+          "industry_20d_pct": 13.363757065556559
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": true,
+        "baseline_v1_score": 71.475,
+        "price": 63.0,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603151",
+        "name": "邦基科技",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 1.6315000000000006,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 8.068743818001982,
+          "bandwidth_percentile_120": 0.625,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.28133619368679097,
+          "distance_to_mid_atr": 0.24517315353968644,
+          "band_position": 0.569591933192484,
+          "prior20_high": 23.6,
+          "support_low_5d": 17.29,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.589403973509915,
+          "return_20d_pct": -9.327354260089693,
+          "macd_hist_atr": -0.03221149851225034,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.932969498893616,
+          "industry_5d_pct": 8.93260954842281,
+          "market_20d_pct": -4.1549404669862575,
+          "industry_20d_pct": -3.9327488654842924
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 20.22,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300633",
+        "name": "开立医疗",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.8789999999999999,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.507692307692307,
+          "bandwidth_percentile_120": 0.9083333333333333,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.8594994311717878,
+          "distance_to_mid_atr": 0.8907849829351551,
+          "band_position": 0.6487047768043609,
+          "prior20_high": 21.95,
+          "support_low_5d": 17.46,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.111111111111116,
+          "return_20d_pct": -8.750584932147875,
+          "macd_hist_atr": 0.3050434186559104,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.454676636494817,
+          "industry_5d_pct": 8.51563144436196,
+          "market_20d_pct": -3.5781711390444393,
+          "industry_20d_pct": -2.912349638030231
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 19.5,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "600396",
+        "name": "华电辽能",
+        "industry": "电力、热力、燃气及水生产和供应业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.45150000000000035,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.902280130293163,
+          "bandwidth_percentile_120": 0.06666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": -0.7895902547065342,
+          "distance_to_mid_atr": 1.537098560354375,
+          "band_position": 0.9693751442507053,
+          "prior20_high": 9.93,
+          "support_low_5d": 8.0,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.09770808202657,
+          "return_20d_pct": -3.9624608967674613,
+          "macd_hist_atr": 0.6448376916183236,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.44127360741027,
+          "industry_5d_pct": 8.132051763849557,
+          "market_20d_pct": 1.2099528963359747,
+          "industry_20d_pct": -0.882487454154568
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 9.21,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "601086",
+        "name": "国芳集团",
+        "industry": "批发和零售业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.878,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 7.7356828193832605,
+          "bandwidth_percentile_120": 0.39166666666666666,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.7676537585421407,
+          "distance_to_mid_atr": 0.913439635535307,
+          "band_position": 0.7860621794383017,
+          "prior20_high": 13.52,
+          "support_low_5d": 9.91,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 11.056751467710368,
+          "return_20d_pct": -7.271241830065367,
+          "macd_hist_atr": 0.20219181868737504,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.40031699309407,
+          "industry_5d_pct": 6.220558019972455,
+          "market_20d_pct": -2.0988280369619314,
+          "industry_20d_pct": -3.10880528184202
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 11.35,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "300871",
+        "name": "回盛生物",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.8620000000000003,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 4.67969598262758,
+          "bandwidth_percentile_120": 0.475,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.044663573085845794,
+          "distance_to_mid_atr": 0.9820185614849213,
+          "band_position": 0.8072542858435146,
+          "prior20_high": 19.59,
+          "support_low_5d": 16.44,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 10.763680096211692,
+          "return_20d_pct": 4.599659284497459,
+          "macd_hist_atr": 0.3124145589197305,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 8.107245621595393,
+          "industry_5d_pct": 8.168200429462535,
+          "market_20d_pct": 9.772073077600895,
+          "industry_20d_pct": 10.437894578615104
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 18.42,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603991",
+        "name": "领先股份",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 7.845500000000003,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 6.271884243344794,
+          "bandwidth_percentile_120": 0.06666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": true,
+          "mid_slope_5d_atr": -0.5031546746542609,
+          "distance_to_mid_atr": 1.4269326365432418,
+          "band_position": 1.0183718838236544,
+          "prior20_high": 133.8,
+          "support_low_5d": 104.0,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.406001765225081,
+          "return_20d_pct": 0.7977437550362731,
+          "macd_hist_atr": 0.4360902606798439,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.749567290608783,
+          "industry_5d_pct": 7.749207340137976,
+          "market_20d_pct": 5.970157548139709,
+          "industry_20d_pct": 6.192349149641674
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 125.09,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "603536",
+        "name": "惠发食品",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.678,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 7.4179431072210065,
+          "bandwidth_percentile_120": 0.7666666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -1.064896755162241,
+          "distance_to_mid_atr": 0.499262536873156,
+          "band_position": 0.6519707050067155,
+          "prior20_high": 13.0,
+          "support_low_5d": 8.01,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.253317249698446,
+          "return_20d_pct": -22.146507666098803,
+          "macd_hist_atr": 0.07081244413639702,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.596882775082148,
+          "industry_5d_pct": 7.59652282461134,
+          "market_20d_pct": -16.97409387299537,
+          "industry_20d_pct": -16.7519022714934
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 9.14,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002905",
+        "name": "金逸影视",
+        "industry": "R 文化传播",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.7895,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 9.127167630057803,
+          "bandwidth_percentile_120": 0.925,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.3559214692843557,
+          "distance_to_mid_atr": 0.24825839138695344,
+          "band_position": 0.5596190885260374,
+          "prior20_high": 11.98,
+          "support_low_5d": 7.46,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 10.19108280254779,
+          "return_20d_pct": -12.62626262626263,
+          "macd_hist_atr": 0.004051561653306079,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.5346483279314915,
+          "industry_5d_pct": 7.258985942713025,
+          "market_20d_pct": -7.453848833159194,
+          "industry_20d_pct": 3.856076739709863
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 8.65,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "002045",
+        "name": "国光电器",
+        "industry": "C 制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.6945000000000003,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 7.272251308900526,
+          "bandwidth_percentile_120": 0.8,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.6529877609791239,
+          "distance_to_mid_atr": 0.6090712742980585,
+          "band_position": 0.6737343460176282,
+          "prior20_high": 10.9,
+          "support_low_5d": 8.3,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": false,
+          "return_5d_pct": 9.770114942528751,
+          "return_20d_pct": -6.464250734573951,
+          "macd_hist_atr": -0.016201897280276975,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.113680467912453,
+          "industry_5d_pct": 7.174635275779595,
+          "market_20d_pct": -1.2918369414705149,
+          "industry_20d_pct": -0.6260154404563067
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 9.55,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      },
+      {
+        "code": "601339",
+        "name": "百隆东方",
+        "industry": "制造业",
+        "daily_asof": "2026-12-11",
+        "setups": [
+          "trend_repair"
+        ],
+        "features": {
+          "version": "boll_context_atr_v2",
+          "available": true,
+          "asof": "2026-12-11",
+          "price_basis": "unadjusted_requires_corporate_action_review",
+          "atr20": 0.3029999999999998,
+          "atr_method": "simple_mean_20_true_ranges",
+          "atr_pct": 3.879641485275286,
+          "bandwidth_percentile_120": 0.9416666666666667,
+          "bandwidth_reference_count": 120,
+          "recent_squeeze_120": false,
+          "mid_slope_5d_atr": -0.168316831683166,
+          "distance_to_mid_atr": 1.7821782178217804,
+          "band_position": 0.7939439948514521,
+          "prior20_high": 8.11,
+          "support_low_5d": 7.07,
+          "breakout_prior20": false,
+          "reclaimed_mid": true,
+          "pullback_reclaimed": true,
+          "return_5d_pct": 9.691011235955038,
+          "return_20d_pct": 0.774193548387081,
+          "macd_hist_atr": 0.47300291135731565,
+          "two_close_mid_failure": false
+        },
+        "relative_strength": {
+          "market_5d_pct": 7.03457676133874,
+          "industry_5d_pct": 7.034216810867933,
+          "market_20d_pct": 5.946607341490517,
+          "industry_20d_pct": 6.168798942992482
+        },
+        "context": {
+          "regime": "mixed",
+          "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+        },
+        "structure_eligible": true,
+        "rejection_reasons": [],
+        "entry_status": "review_required",
+        "evidence_gaps": [
+          "corporate_action_window_requires_source_review",
+          "exchange_industry_category_may_be_coarse_not_subsector"
+        ],
+        "baseline_v1_eligible": false,
+        "baseline_v1_score": null,
+        "price": 7.81,
+        "noon_return_pct": null,
+        "noon_relative_market_pct": null,
+        "volume_vs_previous_full_morning": null,
+        "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+      }
+    ]
+  },
+  "shortlist": [
+    {
+      "code": "002696",
+      "name": "百洋股份",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_repair"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.6745,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 8.68082368082368,
+        "bandwidth_percentile_120": 0.7083333333333334,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": -1.5819125277983694,
+        "distance_to_mid_atr": 0.7561156412157151,
+        "band_position": 0.6800028900349988,
+        "prior20_high": 11.01,
+        "support_low_5d": 6.19,
+        "breakout_prior20": false,
+        "reclaimed_mid": true,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 19.538461538461526,
+        "return_20d_pct": -26.070409134157945,
+        "macd_hist_atr": 0.2199321975217509,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 16.88202706384523,
+        "industry_5d_pct": 16.94298187171237,
+        "market_20d_pct": -20.89799534105451,
+        "industry_20d_pct": -20.2321738400403
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 7.77,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "002345",
+      "name": "潮宏基",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.37549999999999994,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 3.9989350372736947,
+        "bandwidth_percentile_120": 1.0,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.46870838881491395,
+        "distance_to_mid_atr": 3.3608521970705745,
+        "band_position": 1.0638371258255284,
+        "prior20_high": 9.28,
+        "support_low_5d": 7.91,
+        "breakout_prior20": true,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 19.01140684410647,
+        "return_20d_pct": 14.512195121951233,
+        "macd_hist_atr": 1.0448788819337416,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 16.354972369490174,
+        "industry_5d_pct": 16.415927177357315,
+        "market_20d_pct": 19.684608915054667,
+        "industry_20d_pct": 20.35043041606888
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 68.131,
+      "price": 9.39,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "002623",
+      "name": "亚玛顿",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_repair"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 1.6535000000000002,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 8.129301868239923,
+        "bandwidth_percentile_120": 0.7916666666666666,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": -0.7127305715149701,
+        "distance_to_mid_atr": 1.0108859993952233,
+        "band_position": 0.7718975353022814,
+        "prior20_high": 26.99,
+        "support_low_5d": 16.81,
+        "breakout_prior20": false,
+        "reclaimed_mid": true,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 18.18710052295176,
+        "return_20d_pct": -22.51428571428572,
+        "macd_hist_atr": 0.06702125046497494,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 15.530666048335462,
+        "industry_5d_pct": 15.591620856202603,
+        "market_20d_pct": -17.341871921182282,
+        "industry_20d_pct": -16.676050420168075
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 20.34,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "600802",
+      "name": "福建水泥",
+      "industry": "制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_repair"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.4675000000000001,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 8.921755725190842,
+        "bandwidth_percentile_120": 0.7916666666666666,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": -1.5048128342245988,
+        "distance_to_mid_atr": 0.017112299465240653,
+        "band_position": 0.5037061447675402,
+        "prior20_high": 8.03,
+        "support_low_5d": 4.41,
+        "breakout_prior20": false,
+        "reclaimed_mid": true,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 17.225950782997778,
+        "return_20d_pct": -32.21216041397154,
+        "macd_hist_atr": 0.23637130546044594,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 14.56951630838148,
+        "industry_5d_pct": 14.569156357910671,
+        "market_20d_pct": -27.0397466208681,
+        "industry_20d_pct": -26.81755501936614
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 5.24,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "002568",
+      "name": "百润股份",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.6079999999999998,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 3.0263812842210043,
+        "bandwidth_percentile_120": 0.8916666666666667,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 1.118421052631579,
+        "distance_to_mid_atr": 4.747532894736847,
+        "band_position": 1.0079809962954163,
+        "prior20_high": 20.2,
+        "support_low_5d": 17.11,
+        "breakout_prior20": false,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 16.802325581395362,
+        "return_20d_pct": 23.175965665236053,
+        "macd_hist_atr": 1.5884674951422406,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 14.145891106779064,
+        "industry_5d_pct": 14.206845914646205,
+        "market_20d_pct": 28.348379458339487,
+        "industry_20d_pct": 29.014200959353698
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 69.641,
+      "price": 20.09,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "301187",
+      "name": "欧圣电气",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_repair"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 1.2005,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 7.150089338892197,
+        "bandwidth_percentile_120": 0.775,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": -0.27905039566847073,
+        "distance_to_mid_atr": 1.2969596001665962,
+        "band_position": 0.8429347712066414,
+        "prior20_high": 18.56,
+        "support_low_5d": 14.1,
+        "breakout_prior20": false,
+        "reclaimed_mid": true,
+        "pullback_reclaimed": true,
+        "return_5d_pct": 16.75938803894297,
+        "return_20d_pct": 3.0693677102516803,
+        "macd_hist_atr": 0.164035859665021,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 14.102953564326672,
+        "industry_5d_pct": 14.163908372193813,
+        "market_20d_pct": 8.241781503355117,
+        "industry_20d_pct": 8.907603004369324
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 16.79,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "industry": "农、林、牧、渔业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_pullback"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.4085,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 10.693717277486911,
+        "bandwidth_percentile_120": 0.9,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": 0.6425948592411266,
+        "distance_to_mid_atr": 1.127294981640146,
+        "band_position": 0.7403739346120162,
+        "prior20_high": 4.24,
+        "support_low_5d": 2.98,
+        "breakout_prior20": false,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": true,
+        "return_5d_pct": 15.407854984894254,
+        "return_20d_pct": 39.92673992673992,
+        "macd_hist_atr": -0.11320870705956705,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 12.751420510277956,
+        "industry_5d_pct": 9.315502270909882,
+        "market_20d_pct": 45.09915371984336,
+        "industry_20d_pct": 39.32399327051139
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 3.82,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "003030",
+      "name": "祖名股份",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_pullback"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 1.3349999999999995,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 5.571786310517527,
+        "bandwidth_percentile_120": 0.4166666666666667,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": 0.009737827715357064,
+        "distance_to_mid_atr": 1.515355805243446,
+        "band_position": 1.018588130410422,
+        "prior20_high": 24.89,
+        "support_low_5d": 20.52,
+        "breakout_prior20": false,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": true,
+        "return_5d_pct": 15.30317613089509,
+        "return_20d_pct": 6.63106364040944,
+        "macd_hist_atr": 0.5008445178409713,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 12.646741656278792,
+        "industry_5d_pct": 12.707696464145934,
+        "market_20d_pct": 11.803477433512876,
+        "industry_20d_pct": 12.469298934527085
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 23.96,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "600583",
+      "name": "海油工程",
+      "industry": "采矿业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.21150000000000002,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 2.889344262295082,
+        "bandwidth_percentile_120": 1.0,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.8723404255319143,
+        "distance_to_mid_atr": 3.9503546099290805,
+        "band_position": 1.0999907560258995,
+        "prior20_high": 7.24,
+        "support_low_5d": 6.35,
+        "breakout_prior20": true,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 15.275590551181107,
+        "return_20d_pct": 13.31269349845201,
+        "macd_hist_atr": 1.0816950332008304,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 12.61915607656481,
+        "industry_5d_pct": 11.595706605339707,
+        "market_20d_pct": 18.485107291555444,
+        "industry_20d_pct": 16.730085333182224
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 7.32,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "688090",
+      "name": "瑞松科技",
+      "industry": "制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 5.019,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 8.309602649006623,
+        "bandwidth_percentile_120": 0.2833333333333333,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.13289499900378593,
+        "distance_to_mid_atr": 1.5656505279936237,
+        "band_position": 0.9377430065355307,
+        "prior20_high": 59.67,
+        "support_low_5d": 48.0,
+        "breakout_prior20": true,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 15.047619047619044,
+        "return_20d_pct": 14.393939393939403,
+        "macd_hist_atr": 0.447266604601493,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 12.391184573002747,
+        "industry_5d_pct": 12.390824622531937,
+        "market_20d_pct": 19.56635318704284,
+        "industry_20d_pct": 19.788544788544804
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 72.675,
+      "price": 60.4,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "600162",
+      "name": "香江控股",
+      "industry": "房地产业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.25449999999999995,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 6.823056300268095,
+        "bandwidth_percentile_120": 0.275,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.1925343811394907,
+        "distance_to_mid_atr": 1.6797642436149307,
+        "band_position": 0.9388876481198442,
+        "prior20_high": 3.82,
+        "support_low_5d": 3.1,
+        "breakout_prior20": false,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 14.417177914110436,
+        "return_20d_pct": 15.838509316770178,
+        "macd_hist_atr": 0.5652434216638851,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 11.760743439494139,
+        "industry_5d_pct": 10.830337685865079,
+        "market_20d_pct": 21.010923109873616,
+        "industry_20d_pct": 20.602529438992264
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 3.73,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "603477",
+      "name": "巨星农牧",
+      "industry": "农、林、牧、渔业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.7029999999999997,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 4.073001158748549,
+        "bandwidth_percentile_120": 0.7416666666666667,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.4260312944523474,
+        "distance_to_mid_atr": 2.6209103840682815,
+        "band_position": 1.0723755742591883,
+        "prior20_high": 17.36,
+        "support_low_5d": 14.75,
+        "breakout_prior20": false,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 14.153439153439162,
+        "return_20d_pct": 8.417085427135685,
+        "macd_hist_atr": 0.6461744213067947,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 11.497004678822865,
+        "industry_5d_pct": 8.06108643945479,
+        "market_20d_pct": 13.589499220239121,
+        "industry_20d_pct": 7.814338770907154
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 68.722,
+      "price": 17.26,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "605499",
+      "name": "东鹏饮料",
+      "industry": "制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 4.205499999999998,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 3.3416765991259423,
+        "bandwidth_percentile_120": 0.7916666666666666,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.6177624539293782,
+        "distance_to_mid_atr": 2.822256568778981,
+        "band_position": 1.0656076252027102,
+        "prior20_high": 124.19,
+        "support_low_5d": 110.2,
+        "breakout_prior20": true,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 13.398810596503875,
+        "return_20d_pct": 14.180729450190533,
+        "macd_hist_atr": 0.7815237720023346,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 10.742376121887578,
+        "industry_5d_pct": 10.742016171416768,
+        "market_20d_pct": 19.35314324329397,
+        "industry_20d_pct": 19.575334844795933
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 125.85,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "603103",
+      "name": "横店影视",
+      "industry": "文化、体育和娱乐业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "trend_repair"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 1.5565000000000004,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 8.390835579514826,
+        "bandwidth_percentile_120": 0.7666666666666667,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": false,
+        "mid_slope_5d_atr": -0.1962736909733389,
+        "distance_to_mid_atr": 0.859299710889818,
+        "band_position": 0.7464932175179926,
+        "prior20_high": 21.24,
+        "support_low_5d": 15.68,
+        "breakout_prior20": false,
+        "reclaimed_mid": true,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 13.386308068459662,
+        "return_20d_pct": -3.9357845675815573,
+        "macd_hist_atr": 0.017703277631569737,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 10.729873593843365,
+        "industry_5d_pct": 8.694431317759378,
+        "market_20d_pct": 1.2366292255218787,
+        "industry_20d_pct": 5.515113003696172
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": false,
+      "baseline_v1_score": null,
+      "price": 18.55,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    },
+    {
+      "code": "002043",
+      "name": "兔 宝 宝",
+      "industry": "C 制造业",
+      "daily_asof": "2026-12-11",
+      "setups": [
+        "squeeze_breakout"
+      ],
+      "features": {
+        "version": "boll_context_atr_v2",
+        "available": true,
+        "asof": "2026-12-11",
+        "price_basis": "unadjusted_requires_corporate_action_review",
+        "atr20": 0.5920000000000001,
+        "atr_method": "simple_mean_20_true_ranges",
+        "atr_pct": 4.032697547683925,
+        "bandwidth_percentile_120": 0.8,
+        "bandwidth_reference_count": 120,
+        "recent_squeeze_120": true,
+        "mid_slope_5d_atr": 0.6317567567567546,
+        "distance_to_mid_atr": 2.693412162162162,
+        "band_position": 1.1114018800333958,
+        "prior20_high": 14.58,
+        "support_low_5d": 12.81,
+        "breakout_prior20": true,
+        "reclaimed_mid": false,
+        "pullback_reclaimed": false,
+        "return_5d_pct": 13.35907335907336,
+        "return_20d_pct": 19.934640522875814,
+        "macd_hist_atr": 0.6012956280211528,
+        "two_close_mid_failure": false
+      },
+      "relative_strength": {
+        "market_5d_pct": 10.702638884457063,
+        "industry_5d_pct": 10.763593692324203,
+        "market_20d_pct": 25.107054315979248,
+        "industry_20d_pct": 25.77287581699346
+      },
+      "context": {
+        "regime": "mixed",
+        "reference": "median_of_feature_available_screened_stocks_proxy_not_official_index"
+      },
+      "structure_eligible": true,
+      "rejection_reasons": [],
+      "entry_status": "review_required",
+      "evidence_gaps": [
+        "corporate_action_window_requires_source_review",
+        "exchange_industry_category_may_be_coarse_not_subsector"
+      ],
+      "baseline_v1_eligible": true,
+      "baseline_v1_score": 71.322,
+      "price": 14.68,
+      "noon_return_pct": null,
+      "noon_relative_market_pct": null,
+      "volume_vs_previous_full_morning": null,
+      "ranking_meaning": "lexicographic_shadow_research_priority_not_expected_return_or_probability"
+    }
+  ],
+  "entry_qualified_count": 0,
+  "entry_qualification_note": "Company/event/price-structure review is required; no automatic buy signal.",
+  "activation_status": "blocked_pending_historical_out_of_sample_and_20_session_shadow_review",
+  "gap_counts": {
+    "corporate_action_window_requires_source_review": 5223,
+    "exchange_industry_category_may_be_coarse_not_subsector": 5223,
+    "dated_industry_reference_unavailable": 200,
+    "v2_completed_features_unavailable": 197
+  },
+  "published_at": "2026-12-12T08:56:03.550993+08:00",
+  "record_shards": [
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/000001-000518.json",
+      "count": 100,
+      "sha256": "eea1f9d3ba8ba312cc9e4c6c12e49aa03783472692dd41da41d308a6e6220e1b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/000519-000672.json",
+      "count": 100,
+      "sha256": "9455c200baa293334e7f851935e718d689e863c5a600480aaa352d0a8c8ac139"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/000676-000822.json",
+      "count": 100,
+      "sha256": "ca1b54aaa3a3ddc92bef0c0c655e5e6875c1d953c9ae5375ac2fee0b71778c29"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/000823-000981.json",
+      "count": 100,
+      "sha256": "f26abda7378aabdbab3fa932a700d0859ceadada27559894fc3919ad9f4a2840"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/000983-001338.json",
+      "count": 100,
+      "sha256": "e7c850f6537cbb9ace294fcbb04b98484785ed2438c9a75d1dac518771f6e35a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/001339-002069.json",
+      "count": 100,
+      "sha256": "c87a8f66728d634faceadcf99b31c895d133e8b1f8e8112208e129aff3982a34"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002072-002177.json",
+      "count": 100,
+      "sha256": "0053bd0bfdbea5d1da2f3f0d27cdecaf04a9f4d9078d56bb9586143172fdb5c7"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002178-002282.json",
+      "count": 100,
+      "sha256": "a8914019c5df2b51f033efd0a81be8381eb44170ed46fad61a04b46d5690c5f9"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002283-002388.json",
+      "count": 100,
+      "sha256": "8315a3b8c807a4d4269003ab2a5efad622ca68636f22ded4fbea51ab3d0de22e"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002389-002497.json",
+      "count": 100,
+      "sha256": "38d423dfb159a20ddc6aad400edbcce50dd27d7449a8c624a839fa66370a8c8f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002498-002605.json",
+      "count": 100,
+      "sha256": "ce859b40d9e57112afa121f29e3ae290731bb6e9a50a04f13d7165dd39d32b6b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002606-002716.json",
+      "count": 100,
+      "sha256": "26feedc95c79319e426aebbdc9ad11f8ff1dccb3239c6e74e6a81baf878ad47d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002717-002832.json",
+      "count": 100,
+      "sha256": "5ddd29563ae24cd7a7dd74de9c6bda2e8a34047b9fd3cbd149f71119d5c3a28f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002833-002942.json",
+      "count": 100,
+      "sha256": "b7760a1e5ff475ac0eac768f7f100cb7fe4ca743565f8f2d60e7fc952d3daef1"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/002943-300006.json",
+      "count": 100,
+      "sha256": "91570a765b340fed79be32ee1d4cce86cc95b1960fa4cee27491cc8c90cc7a58"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300007-300119.json",
+      "count": 100,
+      "sha256": "36c1060e7b2387de34f32b2b45a6024ab3d6b1b3829e704f0541217f6d298467"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300120-300225.json",
+      "count": 100,
+      "sha256": "5747bd32eb019e774df31f7b4058f9ee9491d73ca4d7f79ce33aaf9a6a8ae986"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300226-300334.json",
+      "count": 100,
+      "sha256": "39497a08eabc132ed3fa18e118ef6ce3bc0811ce1630e312ef5347bf27b49bfa"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300335-300445.json",
+      "count": 100,
+      "sha256": "db843d9e6b0e4879978dddac408356b215fd26c5003f2f5eb7eaff34af4b5d89"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300446-300549.json",
+      "count": 100,
+      "sha256": "b4a2719e703bf20afb1dab3c1734991a9534c3c3b51af5e89dcf9185353adb39"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300550-300652.json",
+      "count": 100,
+      "sha256": "486e476f3b92a3353105513c36fab01865cd95edd02c1ff701c945463fe99299"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300653-300759.json",
+      "count": 100,
+      "sha256": "152631a5d54cf0fa694d05a7f7ddb9f4615b50f887d7de6bb35d945d30af8dfe"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300760-300862.json",
+      "count": 100,
+      "sha256": "225487c07cbc4a68b9b4ad68ee64ad03f6971410fd84ddef4565cecd7052842f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300863-300968.json",
+      "count": 100,
+      "sha256": "72c1c34dded0f4a9435b4998047c0e49eded66b5ea0d12041f001de47a595a8f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/300969-301075.json",
+      "count": 100,
+      "sha256": "ac5ad7509c989a9cce59edd468a1dced41e5fedb602ab01553a0c44634ffb44c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/301076-301193.json",
+      "count": 100,
+      "sha256": "a5745567ac3e411da6024d03aad5599e74d1c86d56c259645655ce2588d92464"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/301195-301314.json",
+      "count": 100,
+      "sha256": "75328d8255039a67f585a7eacc3118a188f1d52bfe8a3a9c539e07306fc73842"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/301315-301511.json",
+      "count": 100,
+      "sha256": "39e33a786728226fa1f96007be55e3743b6f36a251952f85cf95107c60d2d4f4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/301512-301697.json",
+      "count": 100,
+      "sha256": "895b6e0cbf04f97bc06b4fcf90e7f19d9de025bb242a83fab6c76b6a9905c43b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/301699-600127.json",
+      "count": 100,
+      "sha256": "19eb7a8a4169e48b19a46ef1a1b7da19210aded76c6e2ed58a484b9ecdd2dea2"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600128-600259.json",
+      "count": 100,
+      "sha256": "63f3ae81a8996f2d6292c6f36211edf82a967047268c30de462c588d21cba45d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600261-600392.json",
+      "count": 100,
+      "sha256": "0b967e1de145f1e0d56fc94394a5f1442ed13812c9bc4fb9cbc69c0487fedfd3"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600395-600539.json",
+      "count": 100,
+      "sha256": "abf3a03592c1438b7fdd31e229d0815c3e71cb612a4efab5165287179d27325e"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600540-600664.json",
+      "count": 100,
+      "sha256": "18c528893f90beee01ff403963644a2639cc12b17b1dbd1acd38465e02400bd7"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600665-600784.json",
+      "count": 100,
+      "sha256": "59aa58ae51b94ff25f6cc7ea5ccea382736dd825aa5ec0b18ac48c804b829e3e"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600785-600916.json",
+      "count": 100,
+      "sha256": "d3a1cf6856d3fddbb70df9fa74d92b93c08ad457a95674bb3559cb5052bcdb26"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/600917-601117.json",
+      "count": 100,
+      "sha256": "34faac4078dbc952c661647e753766a7967f9453095d744105470d928aaa91e2"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/601118-601678.json",
+      "count": 100,
+      "sha256": "6c003e884a8de55e5efb5c4041b4b42f5da0c48875327f070886ff44c8ef6c93"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/601686-603022.json",
+      "count": 100,
+      "sha256": "c6705b28bba74804eb18910e246f27eefb26f696d83d4a7a1fb245b52cee8a61"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603023-603137.json",
+      "count": 100,
+      "sha256": "019b4035126cae7cf565abb4249ba1b7126661192488474f62cc9c0f4c850be0"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603138-603273.json",
+      "count": 100,
+      "sha256": "2a39cb3eaf9c5be9842c0206def7c166448e3c6a727087729d24b63fb007c18f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603275-603398.json",
+      "count": 100,
+      "sha256": "2a381da3f8a3dc6f7b9ec33fc75ff0b4a6e0f7c1ae853dcb03837f879d1bd2c7"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603399-603650.json",
+      "count": 100,
+      "sha256": "882372dc20df7cbc1c0b734ae6aa5b178b1928907e0022f3a4d199aa15462fb5"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603655-603833.json",
+      "count": 100,
+      "sha256": "a67c25610774a99f01951a4d538aa99e780fd1c25a4fcc92537f9f0c0475d233"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/603836-605008.json",
+      "count": 100,
+      "sha256": "6ab7a2d7ff09d9ab1d5b8d46dcc621b8bdc13eb29fefd9dcd35241560c98e593"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/605009-605567.json",
+      "count": 100,
+      "sha256": "0e61df45fd12ae45586bc0d33269e53b7b36e82ba433e7359c20ae46ea92321f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/605577-688107.json",
+      "count": 100,
+      "sha256": "d7159d1062ad3247dbf9f294957c2afffa774cb74749c31b9b95933c492f6e85"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688108-688221.json",
+      "count": 100,
+      "sha256": "8d23f7a886f2e0cdb4b277b3c72061ec974dfde98d5bbfa5f869c04a678f2630"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688222-688337.json",
+      "count": 100,
+      "sha256": "3002901397527be0cc0603ca8628c7c82946bd1ed36a9aa9736bdefd8df09e21"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688338-688507.json",
+      "count": 100,
+      "sha256": "5a0cab3a6e51cf8be40fd762124279c935fe65c6903f80bd0fd09f1bb867a994"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688508-688629.json",
+      "count": 100,
+      "sha256": "d372ddc6746c30fc541c06f5a3cca5b5742d45d9c154f99e4e613a66dc503991"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688630-688799.json",
+      "count": 100,
+      "sha256": "953035c87a4cad761fad96d4f1dfe4ad09f3565c521c692a1db62cf6d0b33c30"
+    },
+    {
+      "file": "output/boll/archive/2026-12-11/20261212T085410-close/research_records/688800-688981.json",
+      "count": 23,
+      "sha256": "1a34d39b9c12f3cbb395c9a0e331c97f2fd9440dd1626ae18ea4e64f74b1372b"
+    }
+  ]
+}
