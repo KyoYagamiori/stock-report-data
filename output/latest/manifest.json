@@ -1,33 +1,59 @@
 {
   "calendar": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "is_trading_day": false,
     "latest_completed_trading_day": "2026-12-11",
     "next_trading_day": "2026-12-14",
     "source": "AKShare tool_trade_date_hist_sina"
   },
-  "generated_at": "2026-12-12T14:08:53+08:00",
+  "generated_at": "2026-12-13T12:35:49+08:00",
   "health": {
     "last_attempt": {
       "blocking_reasons": [],
-      "finished_at": "2026-12-12T14:08:53+08:00",
-      "planned_at": "2026-12-12T14:08:00+08:00",
+      "finished_at": "2026-12-13T12:35:49+08:00",
+      "planned_at": "2026-12-13T12:35:00+08:00",
       "published": true,
       "quality_grade": "A",
       "reason": "published",
-      "report_cycle": "2026-12-12-intraday",
-      "report_date": "2026-12-12",
-      "snapshot_id": "20261212-1408-intraday-light-48939709266",
-      "snapshot_type": "intraday",
-      "started_at": "2026-12-12T14:08:52+08:00",
+      "report_cycle": "2026-12-13-noon",
+      "report_date": "2026-12-13",
+      "snapshot_id": "20261213-1235-noon-full-49067044758",
+      "snapshot_type": "noon",
+      "started_at": "2026-12-13T12:35:49+08:00",
       "status": "published"
     },
-    "last_grade_a_at": "2026-12-12T14:08:53+08:00",
+    "last_grade_a_at": "2026-12-13T12:35:49+08:00",
     "last_grade_b_at": "2026-12-11T14:10:01+08:00",
     "latest_run": "output/health/latest_run.json"
   },
   "report_readiness": {
     "early": {
+      "missing_core_fields": [],
+      "missing_optional_fields": [],
+      "quality_grade": null,
+      "quality_profile": null,
+      "reasons": [
+        "stale report cycle 2026-12-12-early; expected 2026-12-13-early"
+      ],
+      "selected_file": null,
+      "selected_snapshot_id": null,
+      "sha256": null,
+      "status": "not_ready"
+    },
+    "evening": {
+      "missing_core_fields": [],
+      "missing_optional_fields": [],
+      "quality_grade": null,
+      "quality_profile": null,
+      "reasons": [
+        "stale report cycle 2026-12-11-evening; expected 2026-12-13-evening"
+      ],
+      "selected_file": null,
+      "selected_snapshot_id": null,
+      "sha256": null,
+      "status": "not_ready"
+    },
+    "noon": {
       "collection_mode": "live_or_latest_completed",
       "missing_core_fields": [],
       "missing_optional_fields": [],
@@ -39,37 +65,11 @@
         "indices coverage 3/3",
         "core coverage 11/11"
       ],
-      "schedule_delay_minutes": 0.63,
-      "selected_file": "output/archive/2026/12/12/early/20261212-0839-early-full-48907060114.json",
-      "selected_snapshot_id": "20261212-0839-early-full-48907060114",
-      "sha256": "9efb2eff99eb53ae42f0f6abb77b607568da07c5864f905e3dd4206d8b5fdb27",
+      "schedule_delay_minutes": 0.82,
+      "selected_file": "output/archive/2026/12/13/noon/20261213-1235-noon-full-49067044758.json",
+      "selected_snapshot_id": "20261213-1235-noon-full-49067044758",
+      "sha256": "3a0fd40b4109040f5ede49862b61fccb5abcd5a52a55211252f70d1ad3ee0c8b",
       "status": "not_applicable"
-    },
-    "evening": {
-      "missing_core_fields": [],
-      "missing_optional_fields": [],
-      "quality_grade": null,
-      "quality_profile": null,
-      "reasons": [
-        "stale report cycle 2026-12-11-evening; expected 2026-12-12-evening"
-      ],
-      "selected_file": null,
-      "selected_snapshot_id": null,
-      "sha256": null,
-      "status": "not_ready"
-    },
-    "noon": {
-      "missing_core_fields": [],
-      "missing_optional_fields": [],
-      "quality_grade": null,
-      "quality_profile": null,
-      "reasons": [
-        "stale report cycle 2026-12-11-noon; expected 2026-12-12-noon"
-      ],
-      "selected_file": null,
-      "selected_snapshot_id": null,
-      "sha256": null,
-      "status": "not_ready"
     }
   },
   "schema_version": "1.6.1",
@@ -194,35 +194,30 @@
       ]
     },
     "noon": {
-      "collection_mode": "historical_point_in_time_recovery",
+      "collection_mode": "live_or_latest_completed",
       "core_effective_count": 11,
-      "effective_field_count": 36,
+      "effective_field_count": 51,
       "latest_alias": "output/latest/noon/report_data_compact.json",
-      "market_asof": "2026-12-11T11:30:00+08:00",
+      "market_asof": null,
       "market_date": "2026-12-11",
       "missing_core_fields": [],
-      "missing_optional_fields": [
-        "total_turnover",
-        "market_breadth",
-        "sectors_top",
-        "sectors_bottom"
-      ],
-      "point_in_time_recovered": true,
-      "published_at": "2026-12-11T11:32:15+08:00",
-      "quality_grade": "B",
-      "quality_profile": "trading_noon",
+      "missing_optional_fields": [],
+      "point_in_time_recovered": false,
+      "published_at": "2026-12-13T12:35:49+08:00",
+      "quality_grade": "A",
+      "quality_profile": "non_trading",
       "quality_reasons": [
-        "quality profile thresholds met for grade B",
+        "quality profile thresholds met for grade A",
         "indices coverage 3/3",
         "core coverage 11/11"
       ],
-      "quote_time_max": "2026-12-11T11:30:00+08:00",
-      "report_cycle": "2026-12-11-noon",
-      "schedule_delay_minutes": 0.15,
+      "quote_time_max": "2026-12-11T15:36:00+08:00",
+      "report_cycle": "2026-12-13-noon",
+      "schedule_delay_minutes": 0.82,
       "schema_version": "1.6.1",
-      "selected_file": "output/archive/2026/12/11/noon/20261211-1131-noon-full-48706258025.json",
-      "selected_snapshot_id": "20261211-1131-noon-full-48706258025",
-      "sha256": "e097cbcebdd8566b0ebc5dab0d469bb17672591ab4bcc7bcaff4bb4fc5ad5c0f",
+      "selected_file": "output/archive/2026/12/13/noon/20261213-1235-noon-full-49067044758.json",
+      "selected_snapshot_id": "20261213-1235-noon-full-49067044758",
+      "sha256": "3a0fd40b4109040f5ede49862b61fccb5abcd5a52a55211252f70d1ad3ee0c8b",
       "snapshot_type": "noon",
       "suitable_reports": [
         "noon"
