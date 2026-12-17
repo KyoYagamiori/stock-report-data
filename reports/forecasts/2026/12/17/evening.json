@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "issued_at": "2026-12-17T21:06:31.000+08:00",
+  "calls": [
+    {
+      "code": "300308",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-18",
+      "quote_asof": "2026-12-17T15:00:00+08:00",
+      "reference_price": 457.99,
+      "relation": "above",
+      "price": 450.5,
+      "etf_context": "supportive",
+      "plan": {
+        "action": "wait",
+        "valid_from": "2026-12-18T09:50:00+08:00",
+        "valid_until": "2026-12-18T11:15:00+08:00",
+        "buy_low": 450.5,
+        "buy_high": 450.69,
+        "entry_rule": "首根10:15结束，完整15分钟低点大于445且不高于450.50，收阳且收在带内，量至少为17日同窗1.2倍。之后仍有带内可成交报价，515880上涨且新易盛、星网锐捷至少一只上涨，无新增风险才考虑开仓。触防守、确认后越带或到期放弃，不加仓。",
+        "entry_checks": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 450.5,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "sector_etf": "515880",
+        "peer_codes": [
+          "300502",
+          "002396"
+        ],
+        "reduce_low": 467.5,
+        "reduce_high": 467.5,
+        "reduce_fraction": 0.3333333333333333,
+        "stop": 445,
+        "exit_rule": "18日09:30至15:00仅可卖仓触445优先退出。按上沿459.23启动只上移保护，触467.50后完整15分钟收回下方减三分之一，3日未推进复核。"
+      }
+    }
+  ]
+}
