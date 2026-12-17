@@ -1,12 +1,13 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-17T19:01:41.283414+08:00",
-  "total_calls": 49,
+  "generated_at": "2026-12-17T21:06:55.264834+08:00",
+  "total_calls": 50,
   "statuses": {
     "hit": 24,
     "miss": 20,
     "publication_unverified_before_close": 3,
-    "data_gap": 2
+    "data_gap": 2,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -59,6 +60,39 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "e32cc22a06044093b6afc767",
+      "code": "300308",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-18",
+      "issued_at": "2026-12-17T21:06:31+08:00",
+      "quote_asof": "2026-12-17T15:00:00+08:00",
+      "phase": "evening",
+      "relation": "above",
+      "price": 450.5,
+      "high": null,
+      "etf_context": "supportive",
+      "reference_price": 457.99,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-18T11:15:00+08:00",
+        "buy_low": 450.5,
+        "buy_high": 450.69,
+        "reduce_low": 467.5,
+        "reduce_high": 467.5,
+        "stop": 445.0,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "首根10:15结束，完整15分钟低点大于445且不高于450.50，收阳且收在带内，量至少为17日同窗1.2倍。之后仍有带内可成交报价，515880上涨且新易盛、星网锐捷至少一只上涨，无新增风险才考虑开仓。触防守、确认后越带或到期放弃，不加仓。",
+        "exit_rule": "18日09:30至15:00仅可卖仓触445优先退出。按上沿459.23启动只上移保护，触467.50后完整15分钟收回下方减三分之一，3日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/17/evening.json",
+      "source_sha256": "43caa48ad0b46724eaee6ff4a1301e79c3f059e68f15c9d669d834899a4349aa",
+      "seen_at": "2026-12-17T21:06:55.264834+08:00"
+    },
     {
       "signal_id": "a5902a285fba9b081a64da0f",
       "code": "600522",
@@ -1149,55 +1183,6 @@
       "outcome": {
         "status": "hit",
         "close": 20.54,
-        "settled_at": "2026-11-26T16:43:04.310164+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "004d3f174a873da8280b69664e8e0e4f481640e2c4dfd14305b09e5a2688640d",
-          "market_date": "2026-11-26",
-          "codes": 5223,
-          "bars": 934791,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-26",
-          "requested_codes": 7,
-          "available_requested_codes": 7,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "e7324289efe67ef699e8dea4",
-      "code": "600809",
-      "roles": [
-        "vcp"
-      ],
-      "check_day": "2026-11-26",
-      "issued_at": "2026-11-26T09:04:53+08:00",
-      "quote_asof": "2026-11-25T15:00:00+08:00",
-      "phase": "early",
-      "relation": "below",
-      "price": 133.08,
-      "high": null,
-      "etf_context": "supportive",
-      "reference_price": 133.0,
-      "plan": {
-        "action": "avoid",
-        "valid_until": "2026-11-30T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": null,
-        "reduce_high": null,
-        "stop": 123.45,
-        "profit_target": null,
-        "reduce_fraction": null,
-        "entry_rule": "VCP观察。待26日15:00核原枢纽133.08、全天量能和延伸上限。昨收未确认，原初始防守距离8.13%。",
-        "exit_rule": ""
-      },
-      "source": "reports/forecasts/2026/11/26/early.json",
-      "source_sha256": "04aa55721f4c4353cff1209484c7894f41269ac207b2e8ef444c1bcc456d71e6",
-      "seen_at": "2026-11-26T09:05:18.333376+08:00",
-      "outcome": {
-        "status": "hit",
-        "close": 131.86,
         "settled_at": "2026-11-26T16:43:04.310164+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
