@@ -1,12 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-16T21:07:16.418994+08:00",
-  "total_calls": 48,
+  "generated_at": "2026-12-17T09:57:06.040025+08:00",
+  "total_calls": 49,
   "statuses": {
     "hit": 24,
     "miss": 20,
     "publication_unverified_before_close": 3,
-    "pending": 1
+    "pending": 2
   },
   "model": {
     "state": "shadow_calibration",
@@ -54,6 +54,38 @@
   "rejected_sources": [],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "a5902a285fba9b081a64da0f",
+      "code": "600522",
+      "roles": [
+        "comprehensive"
+      ],
+      "check_day": "2026-12-17",
+      "issued_at": "2026-12-17T09:56:31+08:00",
+      "quote_asof": "2026-12-16T15:00:00+08:00",
+      "phase": "early",
+      "relation": "above",
+      "price": 22.72,
+      "high": null,
+      "etf_context": "supportive",
+      "reference_price": 22.95,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-17T11:15:00+08:00",
+        "buy_low": 22.72,
+        "buy_high": 22.9,
+        "reduce_low": 24.95,
+        "reduce_high": 24.95,
+        "stop": 22.02,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "完整15分钟低点高于22.02且不高于22.72，收阳且收在带内，同窗量至少为前日1.2倍，之后仍在带内、亨通或长飞较昨收上涨且风险排除再考虑开仓。触防守、确认后越带或到期放弃，暂不加仓。",
+        "exit_rule": "可卖仓触24.95后完整15分钟收回下方减三分之一，触22.02优先退出。保护只上调，3日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/17/early.json",
+      "source_sha256": "43822b6bf2d897e3bbdc1f1813ffd5a58a7cef2462064d110ee648568fe6530c",
+      "seen_at": "2026-12-17T09:57:06.040025+08:00"
+    },
     {
       "signal_id": "29529c8434ef368765b0ee1d",
       "code": "600522",
@@ -1161,55 +1193,6 @@
       "outcome": {
         "status": "hit",
         "close": 131.86,
-        "settled_at": "2026-11-26T16:43:04.310164+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "004d3f174a873da8280b69664e8e0e4f481640e2c4dfd14305b09e5a2688640d",
-          "market_date": "2026-11-26",
-          "codes": 5223,
-          "bars": 934791,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-26",
-          "requested_codes": 7,
-          "available_requested_codes": 7,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "f7bf80413f5b53de67e43480",
-      "code": "603369",
-      "roles": [
-        "vcp"
-      ],
-      "check_day": "2026-11-26",
-      "issued_at": "2026-11-26T09:04:53+08:00",
-      "quote_asof": "2026-11-25T15:00:00+08:00",
-      "phase": "early",
-      "relation": "below",
-      "price": 32.85,
-      "high": null,
-      "etf_context": "supportive",
-      "reference_price": 32.38,
-      "plan": {
-        "action": "avoid",
-        "valid_until": "2026-11-30T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": null,
-        "reduce_high": null,
-        "stop": 31.91,
-        "profit_target": null,
-        "reduce_fraction": null,
-        "entry_rule": "VCP观察。原枢纽36.95，昨收距枢纽较远，昨盘中低31.52刺破结构防守31.91后收回。",
-        "exit_rule": ""
-      },
-      "source": "reports/forecasts/2026/11/26/early.json",
-      "source_sha256": "04aa55721f4c4353cff1209484c7894f41269ac207b2e8ef444c1bcc456d71e6",
-      "seen_at": "2026-11-26T09:05:18.333376+08:00",
-      "outcome": {
-        "status": "hit",
-        "close": 31.85,
         "settled_at": "2026-11-26T16:43:04.310164+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
