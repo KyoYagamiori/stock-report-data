@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "issued_at": "2026-12-17T09:56:31.000+08:00",
+  "calls": [
+    {
+      "code": "600522",
+      "roles": [
+        "comprehensive"
+      ],
+      "check_day": "2026-12-17",
+      "quote_asof": "2026-12-16T15:00:00+08:00",
+      "reference_price": 22.95,
+      "relation": "above",
+      "price": 22.72,
+      "etf_context": "supportive",
+      "plan": {
+        "action": "wait",
+        "valid_from": "2026-12-17T09:50:00+08:00",
+        "valid_until": "2026-12-17T11:15:00+08:00",
+        "buy_low": 22.72,
+        "buy_high": 22.9,
+        "entry_rule": "完整15分钟低点高于22.02且不高于22.72，收阳且收在带内，同窗量至少为前日1.2倍，之后仍在带内、亨通或长飞较昨收上涨且风险排除再考虑开仓。触防守、确认后越带或到期放弃，暂不加仓。",
+        "entry_checks": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 22.72,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "sector_etf": "515880",
+        "peer_codes": [
+          "600487",
+          "601869"
+        ],
+        "reduce_low": 24.95,
+        "reduce_high": 24.95,
+        "reduce_fraction": 0.3333333333333333,
+        "stop": 22.02,
+        "exit_rule": "可卖仓触24.95后完整15分钟收回下方减三分之一，触22.02优先退出。保护只上调，3日未推进复核。"
+      }
+    }
+  ]
+}
