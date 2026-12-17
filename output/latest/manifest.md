@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-17T22:32:00+08:00
+- 更新时间：2026-12-18T02:00:37+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-17
 
@@ -9,15 +9,15 @@
 
 | 报告 | 状态 | 等级 | Snapshot ID | 权威文件 |
 |---|---|---|---|---|
-| early | ready_a | A | 20261217-0525-early-full-49907826494 | output/archive/2026/12/17/early/20261217-0525-early-full-49907826494.json |
-| noon | ready_b | B | 20261217-1135-noon-full-49968747555 | output/archive/2026/12/17/noon/20261217-1135-noon-full-49968747555.json |
-| evening | ready_a | A | 20261217-2232-evening-full-50075857692 | output/archive/2026/12/17/evening/20261217-2232-evening-full-50075857692.json |
+| early | ready_a | A | 20261218-0200-early-full-50119784610 | output/archive/2026/12/18/early/20261218-0200-early-full-50119784610.json |
+| noon | not_ready | 暂无 | 暂无 | 暂无 |
+| evening | not_ready | 暂无 | 暂无 | 暂无 |
 
 ## 权威快照指针
 
 | 类型 | 等级 | 报告周期 | 行情日期 | 最新行情时间 | 不可变文件 | SHA-256 |
 |---|---|---|---|---|---|---|
-| early | A | 2026-12-17-early | 2026-12-16 | 2026-12-16T15:36:00+08:00 | output/archive/2026/12/17/early/20261217-0525-early-full-49907826494.json | `f59a2673bb601343838e065f6cbee78dd87297c6f6c2d00316ed2c908a402ead` |
+| early | A | 2026-12-18-early | 2026-12-17 | 2026-12-17T15:36:00+08:00 | output/archive/2026/12/18/early/20261218-0200-early-full-50119784610.json | `cdbc2127ceafcd44aac25f0b9e4e0b9cf0b1167c0833526b4761359914542830` |
 | noon | B | 2026-12-17-noon | 2026-12-17 | 2026-12-17T11:30:00+08:00 | output/archive/2026/12/17/noon/20261217-1135-noon-full-49968747555.json | `c98551df8e8cb5b37cee594872a99181b02d9b5633e14a6e2fbf27fca947ebf2` |
 | close | A | 2026-12-17-close | 2026-12-17 | 2026-12-17T15:36:00+08:00 | output/archive/2026/12/17/close/20261217-1908-close-full-50038017521.json | `10cf41634fde1d32cc4f5c225e58f1af9687a3c214c21e44d6dcfb3e79b3511e` |
 | evening | A | 2026-12-17-evening | 2026-12-17 | 2026-12-17T15:36:00+08:00 | output/archive/2026/12/17/evening/20261217-2232-evening-full-50075857692.json | `9f3afd043ee49c24b052111e224e40ebe290f91c5a1546ad84b22d231909eb4f` |
