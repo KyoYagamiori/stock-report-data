@@ -21,7 +21,7 @@ on:
         options: [discovery, opening]
         default: discovery
   workflow_run:
-    workflows: ["Shanghai Shenzhen BOLL screen", "Independent noon market ingestion", "Stock report data pipeline v1.6.1"]
+    workflows: ["Shanghai Shenzhen BOLL screen", "Independent noon market ingestion", "Stock report data pipeline v1.6.1", "Maintain public report index"]
     types: [completed]
     branches: [main]
   schedule:
@@ -37,7 +37,8 @@ jobs:
   discover:
     if: >-
       (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success'
-      && github.event.workflow_run.name != 'Stock report data pipeline v1.6.1'))
+      && github.event.workflow_run.name != 'Stock report data pipeline v1.6.1'
+      && github.event.workflow_run.name != 'Maintain public report index'))
       && inputs.stage != 'opening'
       && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'opening:'))
     concurrency:
@@ -111,6 +112,11 @@ jobs:
   opening:
     if: >-
       github.event.schedule == '30,35,40,45 1 * * 1-5'
+      || github.event.schedule == '0-25/5,50,55 1 * * 1-5'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Maintain public report index'
+      && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule'))
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Independent noon market ingestion'
+      && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'schedule'))
       || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule'
       && ((github.event.workflow_run.name == 'Stock report data pipeline v1.6.1'
       && github.event.workflow_run.conclusion == 'success')
@@ -123,7 +129,7 @@ jobs:
       group: opening-quotes-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     env:
       TZ: Asia/Shanghai
     steps:
@@ -144,14 +150,37 @@ jobs:
             /output/boll/archive/*/entry-plans-*/plans.json
             /output/opening/
       - name: Collect exact 09:45 bars with matched previous-session bars
+        id: bars
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [[ "$EVENT_NAME" == "schedule" || "$EVENT_NAME" == "workflow_run" ]]; then
-            python3 -m market_screen.opening --scheduled
-          else
-            python3 -m market_screen.opening --replay
-          fi
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, time
+          from pathlib import Path
+          from time import sleep
+          from market_screen.opening import CUTOFF, EARLY_REPORT_AT, PREPARE_AT, TZ, resolve_dates, run
+
+          root = Path.cwd()
+          now = datetime.now(TZ)
+          automatic = os.environ["EVENT_NAME"] in ("schedule", "workflow_run")
+          # A pre-market runner can arrive before the collector's own 08:55 gate.
+          if automatic and time(8, 5) <= now.time() < PREPARE_AT:
+              if resolve_dates(root, datetime.combine(now.date(), CUTOFF, TZ), "intraday")["is_trading_day"]:
+                  sleep((datetime.combine(now.date(), PREPARE_AT, TZ) - now).total_seconds() + 1)
+          # Delayed jobs must still recover the exact first bar, even after 10:20.
+          # The collector protects any previously published live version.
+          late = not automatic or datetime.now(TZ).time() > EARLY_REPORT_AT
+          result = run(root, scheduled=not late, replay=late)
+          print(json.dumps(result, ensure_ascii=False))
+          if result.get("status") == "outside_collection_window":
+              print("::notice::Before the opening collection window. No coverage claimed.")
+          if result.get("state") == "partial":
+              print("::warning::Partial opening coverage. See the archived gaps.")
+          if result.get("state") == "missing":
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("missing=true", file=out)
+          PY
       - name: Publish the opening snapshot and its digest
         shell: bash
         run: |
@@ -165,4 +194,9 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
             git pull --rebase origin main
           done
+          exit 1
+      - name: Flag empty opening snapshots after preserving gap evidence
+        if: steps.bars.outputs.missing == 'true'
+        run: |
+          echo "::error::No exact 09:45 bars were available for the trading day."
           exit 1
