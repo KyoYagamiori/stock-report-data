@@ -1,12 +1,13 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-21T19:57:02.413238+08:00",
-  "total_calls": 51,
+  "generated_at": "2026-12-21T21:07:34.076136+08:00",
+  "total_calls": 52,
   "statuses": {
     "hit": 27,
     "miss": 20,
     "publication_unverified_before_close": 3,
-    "data_gap": 1
+    "data_gap": 1,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -64,6 +65,39 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "8fafe41453be99d7ca374656",
+      "code": "603019",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-22",
+      "issued_at": "2026-12-21T21:06:49+08:00",
+      "quote_asof": "2026-12-21T15:00:00+08:00",
+      "phase": "evening",
+      "relation": "above",
+      "price": 79.89,
+      "high": null,
+      "etf_context": "mixed",
+      "reference_price": 80.89,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-22T11:15:00+08:00",
+        "buy_low": 80.33,
+        "buy_high": 80.37,
+        "reduce_low": 81.33,
+        "reduce_high": 82.2,
+        "stop": 79.89,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "09:50至11:15，首根合规线10:15结束。以昨收和今日低点定80.33至80.37元。完整15分钟低点高于79.89且不高于80.33，收阳并收在带内，量达21日同窗1.2倍。确认后仍有带内可成交报价，510300、浪潮、紫光分别高于4.065、47.35、24.51，关联交易等公告核清且无新增风险才考虑开仓。先触防守、确认后越带、缺量或到期放弃。至今日高82.20，按往返成本0.4%估算净空间为风险的1.88至2.03倍，优先下沿。 不加仓。",
+        "exit_rule": "已有可卖仓22日交易时段不加仓，触79.89优先退出。按80.37元参考，1R为0.48，81.09启动保护，原保护与含费保本取高，只上移。冲至81.33至82.20后15分钟收回81.33下，参考减三分之一，保留其余观察突破。三日未推进复核。22日新买最早23日卖，跳空可能穿越保护位。"
+      },
+      "source": "reports/forecasts/2026/12/21/evening.json",
+      "source_sha256": "e88027812cd88017efa1ab45de258bcdee46c382199733e3fb603c43a856487b",
+      "seen_at": "2026-12-21T21:07:34.076136+08:00"
+    },
     {
       "signal_id": "4ed3dc4adef521cd9fea9fab",
       "code": "002371",
@@ -1173,55 +1207,6 @@
       "outcome": {
         "status": "hit",
         "close": 12.74,
-        "settled_at": "2026-11-26T16:43:04.310164+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "004d3f174a873da8280b69664e8e0e4f481640e2c4dfd14305b09e5a2688640d",
-          "market_date": "2026-11-26",
-          "codes": 5223,
-          "bars": 934791,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-26",
-          "requested_codes": 7,
-          "available_requested_codes": 7,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "b9b6522c4200c157fef16f6b",
-      "code": "600600",
-      "roles": [
-        "comprehensive"
-      ],
-      "check_day": "2026-11-26",
-      "issued_at": "2026-11-26T09:04:53+08:00",
-      "quote_asof": "2026-11-25T15:00:00+08:00",
-      "phase": "early",
-      "relation": "between",
-      "price": 54.91,
-      "high": 56.1,
-      "etf_context": "supportive",
-      "reference_price": 55.42,
-      "plan": {
-        "action": "wait",
-        "valid_until": "2026-11-26T15:00:00+08:00",
-        "buy_low": 54.86,
-        "buy_high": 54.97,
-        "reduce_low": 55.7,
-        "reduce_high": 55.8,
-        "stop": 54.55,
-        "profit_target": 55.8,
-        "reduce_fraction": 0.3333333333333333,
-        "entry_rule": "26日09:45–11:15，先回踩54.75–55.00守54.55；随后完成15分钟收≥55.10、量≥上日同时段1.2倍、512690跑赢510300；仅二次回踩54.86–54.97复核入场。超价、失守或过窗放弃。",
-        "exit_rule": "已有可卖仓触55.70–55.80后首根完成15分钟收<55.70减1/3，收<54.55退出；完成15分钟收≥55.65，保护上移至54.97。守保护且无减仓信号续持。"
-      },
-      "source": "reports/forecasts/2026/11/26/early.json",
-      "source_sha256": "04aa55721f4c4353cff1209484c7894f41269ac207b2e8ef444c1bcc456d71e6",
-      "seen_at": "2026-11-26T09:05:18.333376+08:00",
-      "outcome": {
-        "status": "hit",
-        "close": 55.37,
         "settled_at": "2026-11-26T16:43:04.310164+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
