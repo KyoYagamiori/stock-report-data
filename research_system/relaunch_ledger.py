@@ -5,10 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime
 from hashlib import sha256
+from http.client import HTTPException
 import gzip
 import json
 from pathlib import Path
 from statistics import median
+from time import monotonic, sleep
 
 from pipeline.calendar import resolve_calendar
 
@@ -166,8 +168,32 @@ def fetch_bars(code, asof, offline_root=None):
             raise ValueError("history symbol mismatch")
         bars = parse_bars(payload, asof)
         return bars, payload["name"], None if bars and bars[-1].day == asof else "no_current_close"
-    except (OSError, KeyError, TypeError, ValueError):
+    except (OSError, HTTPException, KeyError, TypeError, ValueError):
         return [], None, "history_unavailable"
+
+
+def fetch_batch(work, target, offline_root=None):
+    """Retry only failed requests. Keep all original dates, results and symbol order."""
+    # The workflow allows nine minutes including checkout and publication.
+    deadline = monotonic() + 360
+    results = {}
+    pending = list(work)
+
+    def fetch(code):
+        if offline_root is None and monotonic() >= deadline:
+            return [], None, "history_unavailable"
+        return fetch_bars(code, target, offline_root)
+
+    for delay in (0, 5, 15, 30):
+        if not pending or (delay and (offline_root is not None or monotonic() + delay >= deadline)):
+            break
+        if delay:
+            print(f"Retrying {len(pending)} unavailable histories for {target} after {delay}s")
+            sleep(delay)
+        with ThreadPoolExecutor(max_workers=4 if delay else 8) as pool:
+            results.update(zip(pending, pool.map(fetch, pending)))
+        pending = [code for code in pending if results[code][2] == "history_unavailable"]
+    return [results[code] for code in work]
 
 
 def count_rows(rows):
@@ -219,64 +245,63 @@ def compute(root, target, clock, offline_root=None):
     work = [code for code in active if state["through"].get(code) != target]
     if same_day and not work:
         return False
+    fetched = fetch_batch(work, target, offline_root)
     now = datetime.now(CHINA).isoformat(timespec="microseconds")
     failures = dict(today.get("quote_gaps", {}))
     prior_days = clock.days[clock.position[target] - 10:clock.position[target]]
     trigger_gaps = dict(today.get("trigger_gaps", {}))
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = pool.map(lambda code: fetch_bars(code, target, offline_root), work)
-        for code, (bars, name, error) in zip(work, results):
-            if error:
-                failures[code] = error
+    for code, (bars, name, error) in zip(work, fetched):
+        if error:
+            failures[code] = error
+        else:
+            failures.pop(code, None)
+            if len(bars) < 121 or [row.day for row in bars[-11:-1]] != prior_days:
+                trigger_gaps[code] = "missing_pretrigger_bars"
             else:
-                failures.pop(code, None)
-                if len(bars) < 121 or [row.day for row in bars[-11:-1]] != prior_days:
-                    trigger_gaps[code] = "missing_pretrigger_bars"
-                else:
-                    trigger_gaps.pop(code, None)
-            stock = {**by_code[code], "name": name or by_code[code]["name"]}
-            known = events_by_code[code]
-            registered = {event["launch"] for event in known}
-            previous_t = max((clock.position[d] for d in registered), default=-HORIZON-1)
-            frontier = state["through"].get(code, BASE_DATE)
-            if not error and target > frontier:
-                highs = list(advance_known_highs(bars))
-                for i in range(120, len(bars)):
-                    day = bars[i].day
-                    if day <= frontier or day in registered or day not in clock.position:
-                        continue
-                    event = launch_row(stock, bars, i, clock, previous_t, highs, now)
-                    if event:
-                        event["label_status"] = PENDING
-                        known.append(event)
-                        state["events"].append(event)
-                        today["new_events"].append(event)
-                        previous_t = clock.position[day]
-            lookup = {row.day: row for row in bars}
-            for event in known:
-                key = result_key(event)
-                previous = state["outcomes"].get(key, event)
-                initial_gap = event.get("label_status") == GAP and event["launch"] <= BASE_DATE
-                if previous["label_status"] == MATURE or initial_gap:
+                trigger_gaps.pop(code, None)
+        stock = {**by_code[code], "name": name or by_code[code]["name"]}
+        known = events_by_code[code]
+        registered = {event["launch"] for event in known}
+        previous_t = max((clock.position[d] for d in registered), default=-HORIZON-1)
+        frontier = state["through"].get(code, BASE_DATE)
+        if not error and target > frontier:
+            highs = list(advance_known_highs(bars))
+            for i in range(120, len(bars)):
+                day = bars[i].day
+                if day <= frontier or day in registered or day not in clock.position:
                     continue
-                resolved = outcome(lookup, clock, target, event, stock["board"].endswith("主板"))
-                if resolved["label_status"] != previous["label_status"]:
-                    receipt = {**resolved, "code": code, "name": stock["name"], "launch": event["launch"],
-                               "outcome_published_at": now, "outcome_checked_on": target}
-                    state["outcomes"][key] = receipt
-                    today["updated_outcomes"][key] = receipt
-            if error:
+                event = launch_row(stock, bars, i, clock, previous_t, highs, now)
+                if event:
+                    event["label_status"] = PENDING
+                    known.append(event)
+                    state["events"].append(event)
+                    today["new_events"].append(event)
+                    previous_t = clock.position[day]
+        lookup = {row.day: row for row in bars}
+        for event in known:
+            key = result_key(event)
+            previous = state["outcomes"].get(key, event)
+            initial_gap = event.get("label_status") == GAP and event["launch"] <= BASE_DATE
+            if previous["label_status"] == MATURE or initial_gap:
                 continue
-            state["through"][code] = target
-            watch = watch_row(stock, bars)
-            previous = state["watch"].get(code)
-            if watch:
-                state["watch"][code] = watch
-                if previous is None:
-                    today["watch_added"][code] = watch
-            elif previous is not None:
-                state["watch"].pop(code)
-                today["watch_removed"][code] = {**previous, "condition_lost_on": target}
+            resolved = outcome(lookup, clock, target, event, stock["board"].endswith("主板"))
+            if resolved["label_status"] != previous["label_status"]:
+                receipt = {**resolved, "code": code, "name": stock["name"], "launch": event["launch"],
+                           "outcome_published_at": now, "outcome_checked_on": target}
+                state["outcomes"][key] = receipt
+                today["updated_outcomes"][key] = receipt
+        if error:
+            continue
+        state["through"][code] = target
+        watch = watch_row(stock, bars)
+        previous = state["watch"].get(code)
+        if watch:
+            state["watch"][code] = watch
+            if previous is None:
+                today["watch_added"][code] = watch
+        elif previous is not None:
+            state["watch"].pop(code)
+            today["watch_removed"][code] = {**previous, "condition_lost_on": target}
 
     all_events = baseline["events"] + state["events"]
     merged = [{**event, **state["outcomes"].get(result_key(event), {})} for event in all_events]
