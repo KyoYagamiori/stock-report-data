@@ -31,18 +31,20 @@ def hydrate_inputs(root, phase="noon"):
     dates = resolve_dates(root, noon_clock if phase in {"noon", "replay"} else now, "noon" if phase in {"noon", "replay"} else "early")
     path = root / "output/boll/latest/manifest.json"
     manifest = json.loads(path.read_text()) if path.exists() else {}
-    patterns = set()
-    for key in ("latest_screen", "latest_complete_screen"):
+    from .daily_index import daily_pointers
+    patterns = {archive_directory(p["selected_file"]) for p in daily_pointers(root, dates["market_date"], now, manifest)}
+    for key in ("latest_screen", "latest_complete_screen", "last_attempt"):
         pointer = manifest.get(key, {})
         if pointer.get("market_date") == dates["market_date"]:
             patterns.add(archive_directory(pointer["selected_file"]))
     for key, field, date_key in (("latest_universe", "universe_file", "report_date"),
                                  ("latest_noon_overlay", "selected_file", "market_date")):
         pointer = manifest.get(key, {})
-        if pointer.get(date_key) == dates["report_date"]:
+        if (pointer.get(date_key) == dates["report_date"] or
+                (key == "latest_universe" and pointer.get(date_key) == dates["market_date"])):
             patterns.add(archive_directory(pointer[field]))
     report_manifest = root / "output/latest/manifest.json"
-    if report_manifest.exists():
+    if report_manifest.exists() and phase in {"noon", "replay"}:
         data = json.loads(report_manifest.read_text())
         for pointer in data.get("snapshots", {}).values():
             if pointer and pointer.get("selected_file"):
@@ -57,6 +59,10 @@ def hydrate_inputs(root, phase="noon"):
             directory = root / pattern.lstrip("/")
             screen_path = directory / "screen.json"
             if not screen_path.exists():
+                continue
+            if phase in {"close", "catch_up"}:
+                # A broken old shard must not block recovery. The daily gate
+                # verifies all bytes, then retries collection on failure.
                 continue
             screen = json.loads(screen_path.read_text())
             for ref in screen.get("record_shards", []):
@@ -155,6 +161,16 @@ def resolve_conflicts(root, paths):
             merged = merge_boll_manifest(json.loads(stage(2, path)), json.loads(stage(3, path)))
         elif path == "output/latest/manifest.json":
             merged = merge_report_manifest(json.loads(stage(2, path)), json.loads(stage(3, path)))
+        elif path == "output/boll/latest/daily_update.json":
+            versions = [json.loads(stage(i, path)) for i in (2, 3)]
+            merged = max(versions, key=lambda p: (p["expected_market_date"], bool(p.get("accepted")),
+                                                  p["checked_at"]))
+        elif path.startswith("output/boll/latest/daily/by_date/") and path.endswith(".json"):
+            from .daily_index import merge_versions
+            versions = [json.loads(stage(i, path)) for i in (2, 3)]
+            if any(v["market_date"] != target.stem for v in versions):
+                raise ValueError("daily_index_date_mismatch")
+            merged = merge_versions(target.stem, *(p for v in versions for p in v["versions"]))
         elif path == "output/boll/latest/noon_update.json":
             versions = [json.loads(stage(i, path)) for i in (2, 3)]
             merged = max(versions, key=lambda p: (p.get("report_date", ""), bool(p.get("accepted")), p.get("checked_at", "")))

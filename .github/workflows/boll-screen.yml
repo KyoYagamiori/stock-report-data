@@ -19,8 +19,15 @@ on:
         default: auto
         type: choice
         options: [auto, early, noon, close, intraday]
+  # Independent scheduled jobs have different queue delays. Only their trusted
+  # main-branch schedule completions can wake the same serialized collector.
+  workflow_run:
+    workflows: ["Maintain public report index", "Stock report data pipeline v1.6.1"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "20 0 * * 1-5"
+    - cron: "13 7 * * 1-5"
     # Daily full-close acceptance, including a no-new-session check on holidays.
     - cron: "45 7 * * *"
     # Before the 21:00 report, retry only if the latest session is incomplete.
@@ -29,30 +36,70 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: stock-boll-screen-main
-  cancel-in-progress: false
-
 jobs:
   screen:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'schedule' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (contains(github.event.workflow_run.updated_at, 'T07:') ||
+        contains(github.event.workflow_run.updated_at, 'T08:') ||
+        contains(github.event.workflow_run.updated_at, 'T10:') ||
+        contains(github.event.workflow_run.updated_at, 'T11:') ||
+        contains(github.event.workflow_run.updated_at, 'T12:')))
+    concurrency:
+      group: stock-boll-screen-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
       TZ: Asia/Shanghai
       INPUT_PHASE: ${{ inputs.phase }}
       EVENT_SCHEDULE: ${{ github.event.schedule }}
+      EVENT_NAME: ${{ github.event_name }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /market_screen/
+            /pipeline/
+            /report_support/
+            /research_system/
+            /tests/
+            /config/
+            /schemas/
+            /scripts/
+            /requirements.txt
+            /reports/forecasts/
+            /output/cache/trade_calendar.json
+            /output/latest/
+            /output/boll/latest/
+            /output/boll/bootstrap/
+            /output/boll/state/universe.json
+            /output/boll/state/universe_meta.json
+            /output/boll/archive/*/*/entry_plans.json
+            /output/boll/archive/*/entry-plans-*/plans.json
+            /output/boll/archive/*/entry-review-close-*/review.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install pinned dependencies for noon report publication
+      - name: Pin this attempt to the latest completed session
+        id: cycle
+        shell: bash
+        run: |
+          phase=$(python -m market_screen.daily --resolve-cycle)
+          echo "phase=$phase" >> "$GITHUB_OUTPUT"
+          echo "Resolved cycle $phase at $(date --iso-8601=seconds)"
+      - name: Install pinned dependencies for screen contracts and noon publication
+        if: steps.cycle.outputs.phase != 'validate_only' || github.event_name != 'workflow_run'
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Restore completed history and official lists
+        if: steps.cycle.outputs.phase != 'validate_only'
         id: history_cache
         uses: actions/cache/restore@v4
         with:
@@ -63,27 +110,11 @@ jobs:
           restore-keys: |
             boll-unadjusted-v1-
       - name: Verify screen contracts
+        if: steps.cycle.outputs.phase != 'validate_only' || github.event_name != 'workflow_run'
         run: python -m unittest discover -s tests -p "test_boll_*.py"
-      - name: Resolve cycle
-        id: cycle
-        shell: bash
-        run: |
-          phase="${INPUT_PHASE:-auto}"
-          case "$EVENT_SCHEDULE" in
-            "20 0 * * 1-5") phase=early ;;
-            "45 7 * * *"|"17 10 * * *") phase=close ;;
-          esac
-          if [[ "$phase" == "auto" ]]; then
-            phase=$(python -c 'from pathlib import Path; from datetime import datetime; from market_screen.runner import TZ, resolve_dates; print(resolve_dates(Path("."), datetime.now(TZ), "auto")["phase"])')
-          fi
-          if [[ "$phase" == "noon" ]]; then
-            clock=$(date +%H%M)
-            if (( 10#$clock < 1130 || 10#$clock >= 1220 )); then
-              echo "::notice::Outside noon collection window: validate code only and preserve the existing data audit."
-              phase=validate_only
-            fi
-          fi
-          echo "phase=$phase" >> "$GITHUB_OUTPUT"
+      - name: Load only the required immutable evidence
+        if: steps.cycle.outputs.phase != 'validate_only'
+        run: python -m market_screen.workflow_io hydrate --phase "${{ steps.cycle.outputs.phase }}"
       - name: Check original entry windows at the 15:00 close
         if: steps.cycle.outputs.phase == 'close'
         continue-on-error: true
@@ -101,8 +132,10 @@ jobs:
         shell: bash
         run: |
           phase="${{ steps.cycle.outputs.phase }}"
-          if [[ "$phase" == "close" ]]; then
-            python -m market_screen.daily --max-seconds 2400
+          if [[ "$phase" == "close" || "$phase" == "catch_up" ]]; then
+            python -m market_screen.daily --catch-up --max-seconds 2400
+          elif [[ "$phase" == "early" ]]; then
+            python -m market_screen.daily --catch-up --refresh-early --max-seconds 2400
           elif [[ "$phase" == "noon" ]]; then
             python -m market_screen.noon --max-seconds 600
           else
@@ -131,5 +164,5 @@ jobs:
       - name: Surface unresolved coverage
         if: always() && steps.collect.outcome == 'failure'
         run: |
-          echo "::error::Full-market or noon report acceptance failed; evidence and retry cache were preserved. See output/boll/latest/manifest.json and noon_update.json."
+          echo "::error::Full-market acceptance failed. Check output/boll/latest/daily_update.json, manifest.json and noon_update.json."
           exit 1

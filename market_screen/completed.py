@@ -26,7 +26,9 @@ and original quote bytes must hash-match before the archived status is reused.
     replacements = {}
     try:
         manifest = json.loads((root / "output/boll/latest/manifest.json").read_text())
-        pointer = manifest["latest_complete_screen"]
+        from .daily_index import daily_pointers
+        refs = daily_pointers(root, target, moment, manifest)
+        pointer = refs[0] if refs else manifest["latest_complete_screen"]
         if pointer.get("market_date") != target:
             return records
         path = (root / pointer["selected_file"]).resolve()

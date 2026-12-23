@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import tempfile
+import json
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +28,21 @@ class FakeAkshare:
 
 
 class CalendarTests(unittest.TestCase):
+    def test_extend_near_expiry_and_preserve_valid_cache_if_refresh_would_shorten_it(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            path = root / "output/cache/trade_calendar.json"
+            path.parent.mkdir(parents=True)
+            old = {"source": "verified fixture", "trade_dates": ["2026-07-15", "2026-07-16", "2026-07-17"]}
+            path.write_text(json.dumps(old))
+            moment = datetime(2026, 7, 16, 16, tzinfo=TIMEZONE)
+            self.assertTrue(resolve_calendar(moment, root, FakeAkshare).valid)
+            self.assertEqual("2026-07-20", json.loads(path.read_text())["trade_dates"][-1])
+            old["trade_dates"].append("2026-07-21")
+            path.write_text(json.dumps(old))
+            self.assertTrue(resolve_calendar(moment, root, FakeAkshare).valid)
+            self.assertEqual(old, json.loads(path.read_text()))
+
     def test_preopen_latest_completed_day_is_previous_session(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             moment = datetime(2026, 7, 16, 8, 40, tzinfo=TIMEZONE)

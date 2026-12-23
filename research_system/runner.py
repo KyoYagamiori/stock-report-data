@@ -27,8 +27,13 @@ def hydrate(root):
     """Sparse checkout only the referenced versions and small research state."""
     from market_screen.workflow_io import archive_directory
     manifest = json.loads((root / "output/boll/latest/manifest.json").read_text())
-    patterns = {archive_directory(p["selected_file"]) for key in ("latest_screen", "latest_complete_screen", "latest_noon_overlay")
+    from market_screen.daily_index import daily_pointers
+    from market_screen.runner import resolve_dates
+    now = datetime.now(TZ)
+    target = resolve_dates(root, now, "auto")["market_date"]
+    patterns = {archive_directory(p["selected_file"]) for key in ("latest_noon_overlay",)
                 if (p := manifest.get(key, {})).get("selected_file")}
+    patterns.update(archive_directory(p["selected_file"]) for p in daily_pointers(root, target, now, manifest))
     sparse = subprocess.run(["git", "config", "--bool", "core.sparseCheckout"], cwd=root, capture_output=True, text=True)
     if sparse.stdout.strip() == "true" and patterns:
         subprocess.run(["git", "sparse-checkout", "add", "--stdin"], input="\n".join(sorted(patterns)) + "\n", cwd=root, text=True, check=True)
@@ -36,23 +41,16 @@ def hydrate(root):
 
 
 def load_current(root, now):
-    manifest = json.loads((root / "output/boll/latest/manifest.json").read_text())
-    pointer = manifest.get("latest_complete_screen") or manifest.get("latest_screen", {})
+    from market_screen.daily import accepted_screen
+    from market_screen.runner import resolve_dates
+    target = resolve_dates(root, now, "auto")["market_date"]
+    verified = {}
+    daily = accepted_screen(root, target, now, records_out=verified)
+    if not daily["accepted"]:
+        raise ValueError("research_daily_unavailable:" + target + ":" + str(daily["reasons"]))
+    pointer = daily["daily_pointer"]
     screen, path = hashed(root, pointer)
-    if stamp(screen["published_at"]) > now or not screen.get("technical_screen_complete") or screen.get("unresolved_count") != 0:
-        raise ValueError("research_requires_published_complete_producer_screen")
-    records, seen = [], set()
-    for ref in screen["record_shards"]:
-        part, _ = hashed(root, ref)
-        if len(part["records"]) != ref["count"]:
-            raise ValueError("research_record_count_mismatch")
-        for row in part["records"]:
-            if row["code"] in seen or row.get("market_date") != screen["market_date"]:
-                raise ValueError("duplicate_or_wrong_date_research_record")
-            seen.add(row["code"])
-            records.append(row)
-    if len(records) != screen["universe_count"]:
-        raise ValueError("research_universe_count_mismatch")
+    records = list(verified.values())
     shadow_ref = screen.get("research_shadow")
     shadow = hashed(root, shadow_ref)[0] if shadow_ref else None
     if shadow and (shadow.get("market_date") != screen["market_date"] or shadow.get("evaluated_count") != len(records)):

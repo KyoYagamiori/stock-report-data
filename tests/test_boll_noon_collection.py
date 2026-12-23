@@ -71,13 +71,13 @@ class IndependentNoonTests(unittest.TestCase):
         return quotes
 
     def publish_baseline(self, no_trade=None):
-        directory = self.root / "output/boll/archive" / TARGET / "baseline"
+        directory = self.root / "output/boll/archive" / TARGET / ("baseline-no-trade" if no_trade else "baseline")
         directory.mkdir(parents=True, exist_ok=True)
         quotes = self.quotes(self.universe, directory, day=TARGET, no_trade=no_trade)
         records = [runner.assemble_record(s, history(), TARGET, self.config, self.sessions, quotes[s["code"]]) for s in self.universe]
         dates = {"market_date": TARGET, "report_date": TARGET, "phase": "close", "is_trading_day": True, "expected_sessions": self.sessions}
         self.baseline = runner.publish(self.root, directory, records, self.universe, self.metadata(TARGET), dates, quotes, {},
-            TARGET + "T15:30:00+08:00", 1, self.config, moment=NOW.replace(day=14, hour=16))
+            TARGET + "T15:30:00+08:00", 1, self.config, moment=NOW.replace(day=14, hour=17 if no_trade else 16))
 
     def collector(self, stamps=None, no_trade=None):
         def collect(universe, directory, **kwargs):
@@ -203,7 +203,8 @@ class IndependentNoonTests(unittest.TestCase):
     def test_missing_previous_session_never_borrows_an_older_complete_date(self):
         path = self.root / "output/boll/latest/manifest.json"
         manifest = json.loads(path.read_text())
-        for key in ("latest_screen", "latest_complete_screen"):
+        (self.root / f"output/boll/latest/daily/by_date/{TARGET}.json").unlink()
+        for key in ("latest_screen", "latest_complete_screen", "latest_completed_daily_screen", "last_attempt"):
             manifest[key]["market_date"] = "2026-10-13"
         write_json(path, manifest)
         self.execute()
@@ -234,7 +235,10 @@ class IndependentNoonTests(unittest.TestCase):
         write_json(screen_path, screen)
         manifest_path = self.root / "output/boll/latest/manifest.json"
         manifest = json.loads(manifest_path.read_text())
-        for key in ("latest_screen", "latest_complete_screen"):
+        (self.root / f"output/boll/latest/daily/by_date/{TARGET}.json").unlink()
+        manifest.pop("latest_completed_daily_screen")
+        for key in ("latest_screen", "latest_complete_screen", "last_attempt"):
+            manifest[key].update(technical_screen_complete=False, unresolved_count=1)
             manifest[key]["sha256"] = hashlib.sha256(screen_path.read_bytes()).hexdigest()
         write_json(manifest_path, manifest)
         fetcher = Mock(return_value=history())

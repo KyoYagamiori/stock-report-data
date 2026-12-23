@@ -25,8 +25,9 @@ def calendar_dates(root):
     if not path.exists():
         raise ValueError("verified_trade_calendar_missing")
     data = json.loads(path.read_text())
-    dates = sorted(set(data["trade_dates"]))
-    if not dates or not data.get("source") or "fallback" in data["source"]:
+    dates = sorted({date.fromisoformat(day).isoformat() for day in data["trade_dates"]})
+    source = data.get("source")
+    if not dates or not isinstance(source, str) or not source.strip() or "fallback" in source.casefold():
         raise ValueError("verified_trade_calendar_missing")
     return dates, data["source"]
 
@@ -207,7 +208,8 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
                         key=lambda r: (-r["ranking"]["score"], r["code"]))[:config["candidate_count"]]
     all_codes_match = {r["code"] for r in records} == {r["code"] for r in universe} and len(records) == len(universe)
     universe_fresh = bool(universe_meta.get("fresh"))
-    universe_current = membership_current(universe_meta, dates["report_date"])
+    membership_date = dates.get("membership_date", dates["report_date"])
+    universe_current = membership_current(universe_meta, membership_date)
     complete = (all_codes_match and not unresolved and universe_current
                 and all(evidence["status"] == "archived" for evidence in universe_evidence.values()))
     relative = lambda path: path.relative_to(root).as_posix()
@@ -230,7 +232,7 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
         "point_in_time_recovered": dates["market_date"] < started_at[:10],
         "universe_count": len(universe), "exchange_counts": dict(Counter(s["exchange"] for s in universe)),
         "universe_fresh": universe_fresh, "universe_provenance": universe_meta,
-        "universe_current": universe_current,
+        "universe_current": universe_current, "membership_date": membership_date,
         "universe_source_evidence": universe_evidence,
         "universe_file": relative(run_dir / "universe.json"), "universe_sha256": universe_sha256,
         "status_counts": dict(counts), "unresolved_count": len(unresolved), "unresolved_codes": unresolved,
@@ -297,9 +299,9 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"schema_version": "1.0"}
     from .membership import SOURCE_KEYS
     dated_meta = {**universe_meta, "fresh": False}
-    if (membership_current(dated_meta, dates["report_date"]) and SOURCE_KEYS.issubset(universe_evidence)
+    if (membership_current(dated_meta, membership_date) and SOURCE_KEYS.issubset(universe_evidence)
             and all(universe_evidence[key]["status"] == "archived" for key in SOURCE_KEYS)):
-        universe_pointer = {"report_date": dates["report_date"], "published_at": summary["published_at"],
+        universe_pointer = {"report_date": membership_date, "published_at": summary["published_at"],
             "universe_file": summary["universe_file"], "universe_sha256": universe_sha256,
             "universe_count": len(universe), "accepted": True}
         prior_universe = manifest.get("latest_universe", {})
@@ -320,7 +322,10 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
         manifest["latest_complete_screen"] = selected
     if (complete and phase in {"early", "close"}
             and datetime.fromisoformat(summary["published_at"]) >= datetime.fromisoformat(summary["market_cutoff"])):
+        from .daily_index import remember
         prior_daily = manifest.get("latest_completed_daily_screen", {})
+        remember(root, prior_daily)
+        remember(root, selected)
         if (selected["market_date"], selected["published_at"]) > (
                 prior_daily.get("market_date", ""), prior_daily.get("published_at", "")):
             manifest["latest_completed_daily_screen"] = selected
@@ -345,7 +350,7 @@ def publish(root, run_dir, records, universe, universe_meta, dates, quotes, quot
 
 
 def run(root, *, phase="auto", market_date=None, max_seconds=2400, workers=None, import_history=None,
-        refresh_universe=True, skip_quotes=False, moment=None, cached_only=False):
+        refresh_universe=True, skip_quotes=False, moment=None, cached_only=False, prefer_session_universe=False):
     moment = (moment or datetime.now(TZ)).astimezone(TZ)
     started, started_at = clock.monotonic(), moment.isoformat()
     dates = resolve_dates(root, moment, phase, market_date)
@@ -357,7 +362,24 @@ def run(root, *, phase="auto", market_date=None, max_seconds=2400, workers=None,
     run_dir.mkdir(parents=True)
     # This is today's investment universe using the last completed day's bars,
     # not a backtest of historical membership. New listings remain explicit rows.
-    universe, universe_meta = load_universe(root, dates["report_date"], refresh=refresh_universe, timeout=config["request_timeout_seconds"])
+    from .membership import read_frozen_universe
+    frozen = None
+    if prefer_session_universe:
+        try:
+            frozen = read_frozen_universe(root, dates["market_date"], moment)
+        except (OSError, KeyError, TypeError, ValueError):
+            pass  # Try the normal, explicitly dated report-day list below.
+    if frozen:
+        universe, universe_meta = frozen
+        dates["membership_date"] = dates["market_date"]
+    else:
+        universe, universe_meta = load_universe(root, dates["report_date"], refresh=refresh_universe,
+                                                timeout=config["request_timeout_seconds"])
+        if refresh_universe and not membership_current(universe_meta, dates["report_date"]):
+            try:
+                universe, universe_meta = read_frozen_universe(root, dates["report_date"], moment)
+            except (OSError, KeyError, TypeError, ValueError):
+                pass  # The unverified list remains explicitly incomplete.
     validate_universe(universe)
     cache_root = root / "output/boll/state/history"
     cache_root.mkdir(parents=True, exist_ok=True)

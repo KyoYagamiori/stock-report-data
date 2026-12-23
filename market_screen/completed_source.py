@@ -103,44 +103,68 @@ def retain_completed_no_trade(root, directory, records, target, moment):
     return out
 
 
+def verified_records(root, screen, path, target, moment):
+    """Check actual instrument dates, not just the market_date on the summary."""
+    universe, _ = read_hashed(root, {"file": screen["universe_file"], "sha256": screen["universe_sha256"]}, path.parent)
+    from .universe import validate_universe
+    validate_universe(universe["records"], screen["universe_count"])
+    expected = {r["code"] for r in universe["records"]}
+    if len(expected) != screen["universe_count"] or len(expected) != len(universe["records"]):
+        raise ValueError("completed_store_universe_count_invalid")
+    records = {}
+    for ref in screen["record_shards"]:
+        shard, _ = read_hashed(root, ref, path.parent / "records")
+        if shard.get("market_date") != target or len(shard["records"]) != ref["count"]:
+            raise ValueError("completed_store_shard_count_invalid")
+        for row in shard["records"]:
+            if row.get("code") not in expected or row["code"] in records or row.get("market_date") != target:
+                raise ValueError("completed_store_duplicate_identity_or_date")
+            indicators = row.get("indicators") or {}
+            if row["status"] == "screened" and (indicators.get("bar_date") != target
+                    or indicators.get("history_current") is False
+                    or ("last_bar" in indicators and indicators["last_bar"].get("day") != target)):
+                raise ValueError("completed_store_wrong_bar_date")
+            if row.get("reasons") == ["no_trades_on_target_session"]:
+                verify_no_trade(root, path.parent, row, target, moment)
+            records[row["code"]] = row
+    if (set(records) != expected or dict(Counter(r["status"] for r in records.values())) != screen["status_counts"]):
+        raise ValueError("completed_store_accounting_invalid")
+    return records
+
+
 def load_completed_records(root, target, moment):
-    """Hash every shard once. Partial exact-date stores remain explicitly partial."""
+    """Reuse the exact validated version. Repair a partial store only for this session."""
+    from .daily_index import read_object
     root = Path(root).resolve()
-    gate = accepted_screen(root, target, moment)
-    try:
-        manifest = json.loads((root / "output/boll/latest/manifest.json").read_text())
-        pointers = [manifest.get(key, {}) for key in ("latest_complete_screen", "latest_screen")]
-        pointer = next((p for p in pointers if p.get("selected_file") and p.get("selected_file") == gate.get("screen_file")), None)
-        if pointer is None:
-            pointer = next((p for p in reversed(pointers) if p.get("market_date") == target), None)
-        if pointer is None:
-            raise ValueError("completed_store_missing_for_market_date:" + target)
-        screen, path = read_hashed(root, {"file": pointer["selected_file"], "sha256": pointer["sha256"]}, root / "output/boll/archive")
-        stamp = datetime.fromisoformat(screen["published_at"])
-        if (screen.get("market_date") != target or stamp.tzinfo is None or stamp > moment
-                or screen.get("parameters") != PARAMETERS):
-            raise ValueError("completed_store_date_parameters_or_publication_invalid")
-        universe, _ = read_hashed(root, {"file": screen["universe_file"], "sha256": screen["universe_sha256"]}, path.parent)
-        expected = {r["code"] for r in universe["records"]}
-        if len(expected) != screen["universe_count"] or len(expected) != len(universe["records"]):
-            raise ValueError("completed_store_universe_count_invalid")
-        records = {}
-        for ref in screen["record_shards"]:
-            shard, _ = read_hashed(root, ref, path.parent / "records")
-            if len(shard["records"]) != ref["count"]:
-                raise ValueError("completed_store_shard_count_invalid")
-            for row in shard["records"]:
-                if row.get("code") not in expected or row["code"] in records or row.get("market_date") != target:
-                    raise ValueError("completed_store_duplicate_identity_or_date")
-                records[row["code"]] = row
-        if (set(records) != expected or dict(Counter(r["status"] for r in records.values())) != screen["status_counts"]):
-            raise ValueError("completed_store_accounting_invalid")
-        return records, {"accepted": gate["accepted"], "screen_file": pointer["selected_file"],
-            "sha256": pointer["sha256"], "run_id": screen["run_id"], "market_date": target,
-            "published_at": screen["published_at"], "record_shards_verified": len(screen["record_shards"]),
-            "reasons": gate.get("reasons", [])}, path.parent
-    except (OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
-        return {}, {"accepted": False, "market_date": target, "reasons": [str(exc)]}, None
+    records = {}
+    gate = accepted_screen(root, target, moment, records_out=records)
+    if gate["accepted"]:
+        return records, {k: gate[k] for k in ("accepted", "screen_file", "sha256", "run_id", "market_date",
+                                               "published_at", "record_shards_verified", "reasons")}, (
+            root / gate["screen_file"]).parent
+    manifest = read_object(root / "output/boll/latest/manifest.json")
+    for key in ("last_attempt", "latest_screen", "latest_complete_screen"):
+        pointer = manifest.get(key) or {}
+        if pointer.get("market_date") != target or pointer.get("phase") not in ("early", "close"):
+            continue
+        try:
+            screen, path = read_hashed(root, {"file": pointer["selected_file"], "sha256": pointer["sha256"]},
+                                       root / "output/boll/archive" / target)
+            stamp = datetime.fromisoformat(screen["published_at"])
+            if (screen.get("market_date") != target or stamp.tzinfo is None or stamp > moment
+                    or screen.get("phase") != pointer["phase"] or screen.get("parameters") != PARAMETERS
+                    or screen.get("market_cutoff") != target + "T15:00:00+08:00"
+                    or stamp < datetime.fromisoformat(screen["market_cutoff"])
+                    or screen.get("technical_screen_complete") is not False):
+                continue
+            records = verified_records(root, screen, path, target, moment)
+            return records, {"accepted": False, "screen_file": pointer["selected_file"],
+                "sha256": pointer["sha256"], "run_id": screen["run_id"], "market_date": target,
+                "published_at": screen["published_at"], "record_shards_verified": len(screen["record_shards"]),
+                "reasons": gate["reasons"]}, path.parent
+        except (OSError, ValueError, KeyError, TypeError, StopIteration) as exc:
+            gate["reasons"].append(str(exc))
+    return {}, {**gate, "market_date": target}, None
 
 
 def reuse_daily_records(root, universe, dates, config, moment, *, max_seconds=120, fetcher=None):

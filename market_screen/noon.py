@@ -42,7 +42,7 @@ def accepted_noon(root: Path, moment: datetime) -> dict:
     today, target = dates["report_date"], dates["market_date"]
     result = {"accepted": False, "report_date": today, "expected_market_date": target,
               "valid_quotes": None, "no_trade_quotes": None, "missing_quotes": None}
-    baseline = accepted_screen(root, target, moment)
+    baseline = accepted_screen(root, target, moment, noon=True)
     result["daily_baseline"] = baseline
     try:
         manifest = json.loads((root / "output/boll/latest/manifest.json").read_text())

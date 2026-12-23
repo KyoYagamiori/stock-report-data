@@ -34,7 +34,8 @@ class DailyScreenPending(ValueError):
 def load_calendar(root, now):
     value = json.loads((root / "output/cache/trade_calendar.json").read_bytes())
     dates = value["trade_dates"]
-    if (dates != sorted(set(dates)) or not value.get("source") or "fallback" in value["source"]
+    if (not dates or dates != sorted(set(dates)) or not isinstance(value.get("source"), str)
+            or not value["source"].strip() or "fallback" in value["source"].casefold()
             or not dates[0] <= now.date().isoformat() < dates[-1]):
         raise ValueError("daily_model_calendar_unverified")
     return dates
@@ -83,7 +84,7 @@ def ensure_models(root, config, now):
 
 def completed_market_date(calendar, now):
     return next((day for day in reversed(calendar)
-                 if datetime.fromisoformat(day + "T15:00:00+08:00") <= now), None)
+                 if datetime.fromisoformat(day + "T15:10:00+08:00") <= now), None)
 
 
 def screen_pointers(root, target, now):
@@ -94,6 +95,8 @@ def screen_pointers(root, target, now):
         manifest = {}
     if not isinstance(manifest, dict):
         raise ValueError("daily_model_daily_screen_manifest_invalid")
+    from market_screen.daily_index import daily_pointers
+    yield from daily_pointers(root, target, now, manifest)
     for key in ("latest_completed_daily_screen", "latest_complete_screen", "latest_screen"):
         pointer = manifest.get(key)
         if (isinstance(pointer, dict) and pointer.get("market_date", target) == target

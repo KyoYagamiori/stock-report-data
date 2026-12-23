@@ -39,18 +39,21 @@ class CalendarInfo:
 def resolve_calendar(moment: datetime, root: Path, ak_module: Any = ak) -> CalendarInfo:
     local_moment = moment.astimezone(TIMEZONE)
     dates, source, warning = _load_trade_dates(root)
-    if dates and not min(dates) <= local_moment.date() < max(dates):
+    today = local_moment.date()
+    if not source.strip() or "fallback" in source.casefold():
         dates = set()
-        warning = "交易日历缓存超出覆盖范围，必须刷新。"
-    if not dates and ak_module is not None:
-        dates, warning = _fetch_trade_dates(ak_module)
-        if dates:
+    # Refresh before year-end. A truncated/error response must not erase a usable calendar.
+    if ak_module is not None and (not dates or today <= min(dates) or max(dates) <= today + timedelta(days=10)):
+        updated, warning = _fetch_trade_dates(ak_module)
+        if (updated and min(updated) < today < max(updated)
+                and (not dates or today <= min(dates) or max(updated) > max(dates))
+                and all(d in updated for d in dates if today - timedelta(days=30) <= d <= today)):
+            dates = updated
             source = "AKShare tool_trade_date_hist_sina"
             _write_trade_dates(root, dates, source)
-    if not dates or not min(dates) <= local_moment.date() < max(dates):
+    if not dates or not min(dates) < today < max(dates):
         return _weekday_fallback(local_moment, warning or "交易日历未覆盖目标日期。")
 
-    today = local_moment.date()
     is_trading = today in dates
     completed_cutoff = time(15, 10)
     completed_candidates = [item for item in dates if item < today]
@@ -96,7 +99,8 @@ def _load_trade_dates(root: Path) -> tuple[set[date], str, str | None]:
         dates = {date.fromisoformat(item) for item in payload.get("trade_dates", [])}
     except Exception as exc:
         return set(), "invalid-cache", f"交易日历缓存解析失败：{str(exc)[:300]}"
-    return dates, str(payload.get("source", "cached-calendar")), None
+    source = payload.get("source")
+    return dates, source if isinstance(source, str) else "", None
 
 
 def _write_trade_dates(root: Path, dates: set[date], source: str) -> None:
