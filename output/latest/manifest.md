@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-23T13:57:52+08:00
+- 更新时间：2026-12-23T14:36:09+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-22
 
@@ -21,6 +21,6 @@
 | noon | B | 2026-12-23-noon | 2026-12-23 | 2026-12-23T11:30:00+08:00 | output/archive/2026/12/23/noon/20261223-1131-noon-full-51238229540.json | `1952c991c2e09e9fb42722a36b7882ad778112988b07b364b2e474ee8e37fbdf` |
 | close | A | 2026-12-22-close | 2026-12-22 | 2026-12-22T15:36:00+08:00 | output/archive/2026/12/22/close/20261222-1953-close-full-51049641485.json | `44e5bbe129038096857abb0f778e1e16c6e86a9a1a342bf1742d929804407579` |
 | evening | A | 2026-12-22-evening | 2026-12-22 | 2026-12-22T15:36:00+08:00 | output/archive/2026/12/22/evening/20261222-2310-evening-full-51090804068.json | `da207c0a5f64c3f5860a90ef0b2587861bcc9d578f6d252c91e56aa315c859c4` |
-| intraday | B | 2026-12-23-intraday | 2026-12-23 | 2026-12-23T13:57:49+08:00 | output/archive/2026/12/23/intraday/20261223-1357-intraday-light-51260372340.json | `23bf2833eb2b13a06091c275a9012664f41db0d6c30aa1d507e9db1c1467c485` |
+| intraday | B | 2026-12-23-intraday | 2026-12-23 | 2026-12-23T14:36:05+08:00 | output/archive/2026/12/23/intraday/20261223-1436-intraday-light-51266746051.json | `7d05714fc7491b87ae2dbb0b5e085e3f57d99282ac5d935c90b4661a82329d11` |
 
 > 机器读取应以 Manifest 中的不可变 JSON 文件和 SHA-256 为准；`latest` 仅供人工查看与旧入口兼容。
