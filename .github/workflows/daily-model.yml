@@ -90,24 +90,35 @@ jobs:
           base=$(git rev-parse HEAD)
           inputs=(config research_system market_screen pipeline report_support requirements-research.txt
                   reports/forecasts output/cache/trade_calendar.json output/boll output/history_pilot/experiments
-                  output/research/daily_model ':(glob)output/research/latest/daily_model*.json')
-          for attempt in 1 2 3; do
+                  output/research/daily_model ':(glob)output/research/latest/daily_model*.json'
+                  ':(exclude,glob)output/boll/archive/*/entry-review-*/**'
+                  ':(exclude,glob)output/boll/latest/entry_review/**')
+          rebuilds=0
+          published=false
+          for attempt in 1 2 3 4 5 6 7; do
             git add --sparse output/research/daily_model output/research/latest/daily_model*.json
             if ! git diff --cached --quiet; then
               git commit -m "research: freeze daily model trial predictions and own-data feedback"
             fi
-            if [ "$(git rev-parse HEAD)" = "$base" ]; then break; fi
-            if git push origin HEAD:main; then break; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            git fetch --depth=1 origin main
-            if git diff --quiet "$base" origin/main -- "${inputs[@]}"; then
-              git rebase --onto origin/main "$base"
-              base=$(git rev-parse origin/main)
+            # Synchronize before sending. Concurrent review receipts do not
+            # change model inputs or the first registered prediction time.
+            git fetch --no-tags --depth=1 origin main
+            latest=$(git rev-parse FETCH_HEAD)
+            if git diff --quiet "$base" "$latest" -- "${inputs[@]}"; then
+              if [ "$(git rev-parse HEAD)" = "$base" ]; then published=true; break; fi
+              if [ "$base" != "$latest" ]; then
+                git rebase --onto "$latest" "$base"
+                base=$latest
+              fi
+              if git push origin HEAD:main; then published=true; break; fi
+              if [ "$attempt" -lt 7 ]; then sleep "$((attempt * 2))"; fi
               continue
             fi
-            # Rebuild only when input or prediction evidence changed.
-            git reset --hard origin/main
-            base=$(git rev-parse HEAD)
+            # Never apply a stale score over a newer daily version or ledger.
+            if [ "$rebuilds" -ge 2 ] || [ "$attempt" -eq 7 ]; then break; fi
+            rebuilds=$((rebuilds + 1))
+            git switch --detach "$latest"
+            base=$latest
             python -m research_system.daily_model hydrate
             if ! python -m research_system.daily_model_report_feedback; then
               echo '::warning::Forecast feedback could not be refreshed.'
@@ -123,6 +134,10 @@ jobs:
               *) exit "$trial_status" ;;
             esac
           done
+          if [ "$published" != true ]; then
+            echo "::error::Daily model publication exhausted its bounded retries. The previous reader remains unchanged."
+            exit 1
+          fi
           echo "trial_failed=$trial_failed" >> "$GITHUB_OUTPUT"
       - name: Surface actual trial failures
         if: steps.publish.outputs.trial_failed == 'true'
