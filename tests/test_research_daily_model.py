@@ -12,7 +12,7 @@ from unittest.mock import patch
 from market_screen.history import canonical_bytes, write_json
 from market_screen.vcp import FEATURES as VCP_FEATURES
 from research_system.daily_model import (FEATURES, VERSION, candidates, ensure_models, immutable,
-    load_calendar, load_queue, register, reused_reader, run, score_current_rows, score_rows,
+    index_reader, load_calendar, load_queue, reader_for_report, register, reused_reader, run, score_current_rows, score_rows,
     verify_predictions, validate_completed_screen)
 from research_system.daily_model_data import (checked, feedback, load_bars, next_entry, price_outcome,
     settle, summarize)
@@ -55,6 +55,60 @@ class DailyModelTests(unittest.TestCase):
         self.assertEqual(original, state)
         self.assertEqual(.2, modified["original_scores"]["lightgbm"])
         self.assertEqual("2026-11-18", modified["original_prediction"]["entry_date"])
+
+    def test_daily_readers_preserve_first_publication_after_refresh_and_rollover(self):
+        target = "2026-11-16"
+        path = self.root / "output/research/latest/daily_model_manifest.json"
+        gate = {"accepted": True, "market_date": target, "expected_market_date": target,
+                "screen_file": "output/boll/archive/2026-11-16/first/screen.json", "phase": "close",
+                "sha256": "a" * 64, "published_at": target + "T23:26:00+08:00",
+                "available_by": "2026-11-17T09:45:00+08:00"}
+
+        def publish(name, stamp, digest=gate["sha256"]):
+            meta = {"market_date": target, "published_at": stamp, "phase": "completed_daily_model"}
+            data = {**meta, "own_data": {"market_date": target}, "source": {
+                "screen_file": gate["screen_file"], "screen_sha256": digest,
+                "published_at": gate["published_at"], "producer_phase": gate["phase"]}}
+            ref = immutable(self.root, self.root / "output/research/daily_model/readers" / (name+".json"), data)
+            return {**ref, **meta}
+
+        first = publish("am", "2026-11-17T03:40:00+08:00")
+        noon = publish("noon", "2026-11-17T12:40:00+08:00")
+        late = publish("pm", "2026-11-17T14:23:00+08:00")
+        wrong = publish("wrong", "2026-11-17T09:43:00+08:00", "b"*64)
+        manifest = {"latest": first, "daily": {target: first}}
+        write_json(path, manifest)
+        self.assertEqual(first, reader_for_report(self.root, gate))
+        for change in ({"accepted": False}, {"phase": "noon"}, {"expected_market_date": "2026-11-15"},
+                       {"available_by": "2026-11-17T03:39:59+08:00"}, {"available_by": "2026-11-17T09:45:00"},
+                       {"published_at": "bad"}, {"screen_file": "other.json"}):
+            with self.subTest(change=change):
+                self.assertIsNone(reader_for_report(self.root, {**gate, **change}))
+        write_json(path, {"latest": first, "daily": {target: {"versions": None}}})
+        self.assertEqual(first, reader_for_report(self.root, gate))
+        for p in (late, wrong, noon, first, late):
+            index_reader(manifest, p)
+        self.assertEqual(late, manifest["latest"])
+        self.assertEqual(late["file"], manifest["daily"][target]["file"])
+        self.assertEqual([late, noon, wrong, first], manifest["daily"][target]["versions"])
+        with self.assertRaisesRegex(ValueError, "conflicting_daily_model_version"):
+            index_reader(manifest, {**late, "sha256": "1"*64})
+        next_day = {**late, "market_date": "2026-11-17", "file": "next.json",
+                    "published_at": "2026-11-17T18:00:00+08:00"}
+        index_reader(manifest, next_day)
+        index_reader(manifest, first)
+        self.assertEqual(manifest["latest"], next_day)
+        write_json(path, manifest)
+        self.assertEqual(first, reader_for_report(self.root, gate))
+        self.assertIsNone(reader_for_report(self.root, {**gate, "accepted": False}))
+        self.assertIsNone(reader_for_report(self.root, {**gate, "phase": "noon"}))
+        self.assertIsNone(reader_for_report(self.root, {**gate, "available_by": target+"T21:00:00+08:00"}))
+        noon_gate = {**gate, "available_by": noon["published_at"]}
+        self.assertEqual(noon, reader_for_report(self.root, noon_gate))
+        (self.root / noon["file"]).write_bytes(b"{}")
+        self.assertEqual(first, reader_for_report(self.root, noon_gate))
+        (self.root / first["file"]).write_bytes(b"{}")
+        self.assertIsNone(reader_for_report(self.root, noon_gate))
 
     def test_new_model_version_creates_separate_predictions_without_replacing_old(self):
         row = sample()

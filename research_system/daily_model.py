@@ -329,6 +329,82 @@ def publish_failure(root, exc, now, *, status="blocked", **details):
     return write_changed_latest(latest, result, "checked_at", after=after)
 
 
+def index_reader(manifest, pointer):
+    """Keep the legacy daily[day].file while preserving earlier as-of choices."""
+    day = pointer["market_date"]
+    daily = manifest["daily"]
+    current = daily.get(day, {})
+    entries = [*current.get("versions", []), current, manifest.get("latest"), pointer]
+    by_file = {}
+    for item in entries:
+        if not item or item.get("market_date") != day:
+            continue
+        ref = {k: v for k, v in item.items() if k != "versions"}
+        if (ref["phase"] != "completed_daily_model"
+                or datetime.fromisoformat(ref["published_at"]).tzinfo is None):
+            raise ValueError("invalid_daily_model_version")
+        old = by_file.setdefault(ref["file"], ref)
+        if old != ref:
+            raise ValueError("conflicting_daily_model_version")
+    versions = sorted(by_file.values(),
+                      key=lambda x: (datetime.fromisoformat(x["published_at"]), x["file"]), reverse=True)
+    daily[day] = {**versions[0], "versions": versions}
+    manifest["daily"] = dict(sorted(daily.items())[-10:])
+    newest = manifest["daily"][max(manifest["daily"])]
+    manifest["latest"] = {k: v for k, v in newest.items() if k != "versions"}
+
+
+def reader_for_report(root, gate):
+    """Select a frozen reader for an accepted market_screen.daily.report_daily result."""
+    if (not isinstance(gate, dict) or gate.get("accepted") is not True
+            or gate.get("phase") not in ("close", "early")):
+        return None
+    root = Path(root).resolve()
+    path = root / "output/research/latest/daily_model_manifest.json"
+    try:
+        day = gate["expected_market_date"]
+        cutoff = datetime.fromisoformat(gate["available_by"])
+        published = datetime.fromisoformat(gate["published_at"])
+        close = datetime.fromisoformat(day + "T15:00:00+08:00")
+        if gate["market_date"] != day or not close <= published <= cutoff:
+            return None
+        manifest = json.loads(path.read_bytes())
+        daily = manifest.get("daily")
+        current = daily.get(day) if isinstance(daily, dict) else None
+        versions = current.get("versions") if isinstance(current, dict) else None
+        refs = [manifest.get("latest"), current]
+        if isinstance(versions, list):
+            refs.extend(versions)
+    except (AttributeError, *DATA_ERRORS):
+        return None
+    valid = {}
+    for ref in refs:
+        try:
+            if ref["market_date"] != day or ref["phase"] != "completed_daily_model":
+                continue
+            stamp = datetime.fromisoformat(ref["published_at"])
+            if (published <= stamp <= cutoff and isinstance(ref["file"], str)
+                    and isinstance(ref["sha256"], str)):
+                valid[(stamp, ref["file"], ref["sha256"])] = ref
+        except DATA_ERRORS:
+            continue
+    for key in sorted(valid, reverse=True):
+        ref = valid[key]
+        try:
+            reader = json.loads(checked(root, ref, "output/research/daily_model/readers"))
+            source = reader["source"]
+            if (all(reader[k] == ref[k] for k in ("market_date", "phase", "published_at"))
+                    and reader["own_data"]["market_date"] == day
+                    and source["screen_file"] == gate["screen_file"]
+                    and source["screen_sha256"] == gate["sha256"]
+                    and source["published_at"] == gate["published_at"]
+                    and source["producer_phase"] == gate["phase"]):
+                return {k: v for k, v in ref.items() if k != "versions"}
+        except DATA_ERRORS:
+            continue
+    return None
+
+
 def reused_reader(root, path, receipt):
     try:
         prior = json.loads(path.read_bytes())["latest"]
@@ -441,9 +517,7 @@ def run(root, now=None):
     ref = immutable(root, root / "output/research/daily_model/readers" / (run_id + ".json"), receipt)
     pointer = {**ref, "market_date": receipt["market_date"], "published_at": receipt["published_at"], "phase": receipt["phase"]}
     manifest = json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {"schema_version": "1.0", "daily": {}}
-    manifest["latest"] = pointer
-    manifest["daily"][receipt["market_date"]] = pointer
-    manifest["daily"] = dict(sorted(manifest["daily"].items())[-10:])
+    index_reader(manifest, pointer)
     write_json(manifest_path, manifest)
     write_json(root / "output/research/latest/daily_model_status.json", {k: v for k, v in receipt.items() if k != "shortlist"})
     return {"status": "running", **pointer, "scored_codes": len(rows), "new_predictions": len(new),
