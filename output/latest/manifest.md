@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-24T19:27:11+08:00
+- 更新时间：2026-12-24T19:48:13+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-24
 
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|---|
 | early | A | 2026-12-24-early | 2026-12-23 | 2026-12-23T15:35:57+08:00 | output/archive/2026/12/24/early/20261224-0320-early-full-51416412002.json | `c7f5ab6c7b48eedeb5b4a58d5c039518b4f17ad119cba43afb046c8ca503486b` |
 | noon | B | 2026-12-24-noon | 2026-12-24 | 2026-12-24T11:30:00+08:00 | output/archive/2026/12/24/noon/20261224-1132-noon-full-51501061485.json | `24fbe4a5bf11ee4935f9bdc78cbceb214f6e10151ce2782465db9a6507ceb249` |
-| close | A | 2026-12-24-close | 2026-12-24 | 2026-12-24T15:35:57+08:00 | output/archive/2026/12/24/close/20261224-1854-close-full-51569320689.json | `c56cf6b4679c224d998ea503f55657d979aea1dc8d2ce1cb038d0fd07bce13a2` |
+| close | A | 2026-12-24-close | 2026-12-24 | 2026-12-24T15:35:57+08:00 | output/archive/2026/12/24/close/20261224-1947-close-full-51577746173.json | `29f810a07056a81f1c3612c88d8ddba40e651b7d7f8e8b54e84004862c4b8e6a` |
 | evening | A | 2026-12-23-evening | 2026-12-23 | 2026-12-23T15:35:57+08:00 | output/archive/2026/12/23/evening/20261223-2302-evening-full-51362480670.json | `c5a038530cfbc5797be8808dd354480a51da5586338a9db588b054d1d6b9dd06` |
 | intraday | B | 2026-12-24-intraday | 2026-12-24 | 2026-12-24T14:47:51+08:00 | output/archive/2026/12/24/intraday/20261224-1447-intraday-light-51529013081.json | `dbfe74c1ca227cc4e27d84aebe364dc492e6baf25fc11fb90ed561a9d732cdcb` |
 
