@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T15:46:01.075411+08:00",
+  "generated_at": "2026-12-25T15:48:33.964924+08:00",
   "experiment_id": "boll_multisetup_v2_20261103",
   "mode": "shadow",
   "production_strategy": "boll_v1",
@@ -296,7 +296,7 @@
     ]
   },
   "episode_count": 846,
-  "feature_sessions": 16,
+  "feature_sessions": 17,
   "required_shadow_sessions": 20,
   "activation_status": "blocked_pending_qualified_history_benchmarks_and_manual_review",
   "readiness": {
@@ -308,11 +308,42 @@
     "production_activation": false,
     "pilot_model": "trained_pilot_only"
   },
-  "screen_source": null,
-  "research_shadow": null,
-  "data_errors": [
-    "research_daily_unavailable:2026-12-25:['completed_store_missing_for_market_date:2026-12-25']"
-  ],
+  "screen_source": {
+    "market_date": "2026-12-25",
+    "phase": "close",
+    "run_id": "20261225T154548-close",
+    "selected_file": "output/boll/archive/2026-12-25/20261225T154548-close/screen.json",
+    "candidate_file": "output/boll/archive/2026-12-25/20261225T154548-close/candidates.json",
+    "sha256": "1aa79e5a8f4334c7bcd4eb65e7eb4c89240a93cfaacd4547d367af64253f2aae",
+    "technical_screen_complete": true,
+    "unresolved_count": 0,
+    "published_at": "2026-12-25T15:47:07.566696+08:00",
+    "report_date": "2026-12-25",
+    "universe_count": 5224,
+    "status_counts": {
+      "screened": 4982,
+      "excluded": 242
+    },
+    "universe_current": true
+  },
+  "research_shadow": {
+    "selected_file": "output/boll/archive/2026-12-25/20261225T154548-close/research_shadow.json",
+    "sha256": "6be96c004399b27c3420444769c72f583576e1dd06b294775e09b8bf9ffbf195",
+    "reader_file": "output/boll/archive/2026-12-25/20261225T154548-close/research_queue.json",
+    "reader_sha256": "39fe49b69a4591bda8b493509076a67a041a98a558b923821b6ada909d3751b2",
+    "mode": "shadow",
+    "feature_version": "boll_context_atr_v2",
+    "evaluated_count": 5224,
+    "feature_available_count": 4982,
+    "pool_counts": {
+      "squeeze_breakout": 20,
+      "trend_pullback": 20,
+      "trend_repair": 20
+    },
+    "entry_qualified_count": 0,
+    "activation_status": "blocked_pending_historical_out_of_sample_and_20_session_shadow_review"
+  },
+  "data_errors": [],
   "noon_baseline": {
     "status": "recorded",
     "market_date": "2026-12-24",
@@ -597,20 +628,20 @@
       "version": "daily_forward_trial_20261117_v1",
       "mode": "visible_daily_report_trial",
       "model_status": "trained_and_running_daily_trial",
-      "generated_at": "2026-12-25T15:02:12.731770+08:00",
-      "market_date": "2026-12-24",
+      "generated_at": "2026-12-25T15:48:12.376524+08:00",
+      "market_date": "2026-12-25",
       "coverage": {
-        "source_early_pool_codes": 30,
-        "scored_codes": 16,
+        "source_early_pool_codes": 47,
+        "scored_codes": 33,
         "rejections": {
           "outside_historical_mainboard_scope": 14
         },
-        "source_daily_universe": 5223,
+        "source_daily_universe": 5224,
         "full_market_model_scoring": false,
         "scope": "existing_early_candidate_pools_mainboard_only"
       },
-      "new_predictions": 0,
-      "unique_prediction_count": 699,
+      "new_predictions": 33,
+      "unique_prediction_count": 732,
       "matured_feedback_rows": 587,
       "formal_production_promotion": false,
       "intraday_model_status": "not_trained_no_intraday_prediction_claim",
