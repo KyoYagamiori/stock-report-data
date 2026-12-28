@@ -1,11 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-23T16:49:16.737892+08:00",
-  "total_calls": 57,
+  "generated_at": "2026-12-28T12:46:58.112684+08:00",
+  "total_calls": 58,
   "statuses": {
     "hit": 32,
     "miss": 22,
-    "publication_unverified_before_close": 3
+    "publication_unverified_before_close": 3,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -72,6 +73,38 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "c7fe647952e7b949bf106e85",
+      "code": "688586",
+      "roles": [
+        "technical"
+      ],
+      "check_day": "2026-12-28",
+      "issued_at": "2026-12-28T12:46:26+08:00",
+      "quote_asof": "2026-12-28T11:30:00+08:00",
+      "phase": "noon",
+      "relation": "below",
+      "price": 11.03,
+      "high": null,
+      "etf_context": "mixed",
+      "reference_price": 10.8,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-28T15:00:00+08:00",
+        "buy_low": null,
+        "buy_high": null,
+        "reduce_low": 11.25,
+        "reduce_high": 11.4,
+        "stop": 10.65,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "上午09:50至11:15原案到期未触发，下午不开仓、不加仓。军工ETF涨0.54%，510300跌0.13%。",
+        "exit_rule": "仅已有可卖仓，触及10.65评估退出。参考10.85，11.15起保护只升。11.25试减三分之一，未减且放量冲11.40后15分钟收回其下才考虑减三分之一，不叠加。"
+      },
+      "source": "reports/forecasts/2026/12/28/noon.json",
+      "source_sha256": "0b569c0593f04f49933e6b4393ada7734f5079c06e1db1a4ce43406657bdde42",
+      "seen_at": "2026-12-28T12:46:58.112684+08:00"
+    },
     {
       "signal_id": "cc5dbd4c5a155dd902d17ecc",
       "code": "003816",
@@ -1200,55 +1233,6 @@
       "outcome": {
         "status": "miss",
         "close": 21.02,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "77e5c463461d23355dfb4ff7",
-      "code": "600011",
-      "roles": [
-        "vcp"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-26T21:08:50+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "evening",
-      "relation": "below",
-      "price": 7.82,
-      "high": null,
-      "etf_context": "unknown",
-      "reference_price": 7.78,
-      "plan": {
-        "action": "avoid",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": null,
-        "reduce_high": null,
-        "stop": 7.48,
-        "profit_target": null,
-        "reduce_fraction": null,
-        "entry_rule": "观察，待完成日线核8.06元枢纽、放量及延伸。",
-        "exit_rule": ""
-      },
-      "source": "reports/forecasts/2026/11/26/evening.json",
-      "source_sha256": "56c1081334adf185704af82952d48c65d5fcff8ca47c1da09f218fdd1f8238e4",
-      "seen_at": "2026-11-26T21:09:15.601738+08:00",
-      "outcome": {
-        "status": "hit",
-        "close": 7.76,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
