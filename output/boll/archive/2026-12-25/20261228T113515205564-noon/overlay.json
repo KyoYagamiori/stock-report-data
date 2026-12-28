@@ -1,0 +1,1079 @@
+{
+  "market_date": "2026-12-28",
+  "phase": "noon",
+  "daily_baseline_date": "2026-12-25",
+  "valid_quotes": 5213,
+  "no_trade_quotes": 10,
+  "universe_count": 5224,
+  "full_market_overlay_complete": false,
+  "daily_boll_overlays": 5025,
+  "coverage_note": "Quote coverage counts all official codes, separately from whether a daily BOLL overlay is available.",
+  "source": {
+    "source": "independent_noon_gap_merge",
+    "reused_verified_quotes": 5223,
+    "primary_requested_codes": [
+      "603858"
+    ],
+    "prior_proof_errors": [],
+    "membership_reuse_errors": [],
+    "minute_repairs": [
+      {
+        "code": "603858",
+        "provider": "eastmoney",
+        "source_url": "https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=1.603858&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf11%2Cf12%2Cf13&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57%2Cf58&ndays=5&iscr=0&iscca=0",
+        "accepted": false,
+        "error": "RemoteDisconnected:Remote end closed connection without response"
+      },
+      {
+        "code": "603858",
+        "provider": "sina",
+        "source_url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh603858&scale=1&ma=no&datalen=1970",
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/sina_minute_603858_ec7f71b7ccd44dd9a3890b818ad0bf09.raw",
+        "raw_sha256": "b9b714ed1d2dcd198c67b8fbc6441243696ae856141cdf9c72eac647d1df9ef9",
+        "retrieved_at": "2026-12-28T11:35:19.297530+08:00",
+        "bytes": 262066,
+        "accepted": false,
+        "error": "ValueError:complete_0931_to_1130_minutes_required"
+      }
+    ],
+    "primary_collection": {
+      "source": "Sina hq.sinajs.cn",
+      "started_at": "2026-12-28T11:35:16.133883+08:00",
+      "completed_at": "2026-12-28T11:35:16.924567+08:00",
+      "requested_count": 1,
+      "returned_count": 1,
+      "status_counts": {
+        "valid": 1,
+        "no_trades": 0,
+        "invalid": 0,
+        "missing": 0
+      },
+      "batch_size": 100,
+      "batch_count": 1,
+      "workers": 6,
+      "timeout_seconds": 8,
+      "max_attempts": 2,
+      "shared_max_seconds": 368.07861928100004,
+      "failed_batches": 0,
+      "errors": [],
+      "batches": [
+        {
+          "batch": 0,
+          "requested_count": 1,
+          "returned_count": 1,
+          "failed": false,
+          "source_url": "https://hq.sinajs.cn/list=sh603858",
+          "attempts": [
+            {
+              "attempt": 1,
+              "source_url": "https://hq.sinajs.cn/list=sh603858",
+              "retrieved_at": "2026-12-28T11:35:16.923834+08:00",
+              "http_status": 200,
+              "raw_file": "/home/runner/work/stock-report-data/stock-report-data/output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/sina_20261228T113516133897_a023b870_batch_0000_attempt_1.raw",
+              "raw_sha256": "0a9d7d1b86afc57da92ca4794bf1dbed7259bcf0c83de791148a473efecdb852",
+              "bytes": 249,
+              "error": null
+            }
+          ]
+        }
+      ],
+      "units": {
+        "volume": "shares",
+        "amount": "CNY",
+        "price": "CNY per share, unadjusted"
+      },
+      "time_policy": "Provider date/time retained; validate exact target date and report phase separately.",
+      "activity_policy": "Cumulative quote volume; no same-time volume strength or suspension inference."
+    },
+    "unattempted_gap_codes": []
+  },
+  "candidate_overlays": [
+    {
+      "code": "000429",
+      "name": "粤高速Ａ",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "000429",
+        "name": "粤高速Ａ",
+        "open": 14.32,
+        "prev_close": 14.4,
+        "close": 14.32,
+        "high": 14.5,
+        "low": 14.28,
+        "volume": 2994100.0,
+        "amount": 43051147.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz000001,sz000002,sz000006,sz000007,sz000008,sz000009,sz000010,sz000011,sz000012,sz000014,sz000017,sz000019,sz000020,sz000021,sz000025,sz000026,sz000027,sz000028,sz000029,sz000030,sz000031,sz000032,sz000034,sz000035,sz000036,sz000037,sz000039,sz000042,sz000045,sz000048,sz000049,sz000050,sz000055,sz000056,sz000058,sz000059,sz000060,sz000061,sz000062,sz000063,sz000065,sz000066,sz000068,sz000069,sz000070,sz000078,sz000088,sz000089,sz000090,sz000096,sz000099,sz000100,sz000151,sz000153,sz000155,sz000156,sz000157,sz000158,sz000159,sz000166,sz000301,sz000333,sz000338,sz000400,sz000401,sz000402,sz000403,sz000404,sz000407,sz000408,sz000409,sz000410,sz000411,sz000415,sz000417,sz000419,sz000420,sz000421,sz000422,sz000423,sz000425,sz000426,sz000428,sz000429,sz000430,sz000488,sz000498,sz000501,sz000503,sz000504,sz000505,sz000506,sz000507,sz000509,sz000510,sz000513,sz000514,sz000516,sz000517,sz000518",
+        "raw_sha256": "ec80c36475ebba17fb076d94f9c66b95e09731351a8c04ef82f69e3c1cc9eab7",
+        "retrieved_at": "2026-12-28T11:33:48.135939+08:00",
+        "status": "valid",
+        "symbol": "sz000429",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_ec80c36475ebba17fb076d94f9c66b95e09731351a8c04ef82f69e3c1cc9eab7.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_ec80c36475ebba17fb076d94f9c66b95e09731351a8c04ef82f69e3c1cc9eab7.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -0.5555555555555536,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "000582",
+      "name": "北部湾港",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "000582",
+        "name": "北部湾港",
+        "open": 8.38,
+        "prev_close": 8.42,
+        "close": 8.5,
+        "high": 8.59,
+        "low": 8.34,
+        "volume": 26947269.0,
+        "amount": 228403639.58,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz000519,sz000520,sz000521,sz000523,sz000524,sz000525,sz000526,sz000528,sz000529,sz000530,sz000531,sz000532,sz000533,sz000534,sz000536,sz000537,sz000538,sz000539,sz000541,sz000543,sz000544,sz000545,sz000546,sz000547,sz000548,sz000550,sz000551,sz000552,sz000553,sz000554,sz000555,sz000557,sz000558,sz000559,sz000560,sz000561,sz000563,sz000564,sz000565,sz000566,sz000567,sz000568,sz000570,sz000571,sz000572,sz000573,sz000576,sz000581,sz000582,sz000586,sz000589,sz000590,sz000591,sz000592,sz000593,sz000595,sz000596,sz000597,sz000598,sz000599,sz000600,sz000601,sz000603,sz000605,sz000607,sz000608,sz000609,sz000610,sz000612,sz000615,sz000617,sz000619,sz000620,sz000623,sz000625,sz000626,sz000628,sz000629,sz000630,sz000631,sz000632,sz000633,sz000635,sz000636,sz000637,sz000639,sz000650,sz000651,sz000652,sz000655,sz000656,sz000657,sz000659,sz000661,sz000663,sz000665,sz000668,sz000669,sz000670,sz000672",
+        "raw_sha256": "ad559885fd4590a29bbd58fd4db3f566ae8e138c19d525220129a5568d718cb2",
+        "retrieved_at": "2026-12-28T11:33:48.117443+08:00",
+        "status": "valid",
+        "symbol": "sz000582",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_ad559885fd4590a29bbd58fd4db3f566ae8e138c19d525220129a5568d718cb2.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_ad559885fd4590a29bbd58fd4db3f566ae8e138c19d525220129a5568d718cb2.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 0.9501187648456089,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "002058",
+      "name": "紫竹高科",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "002058",
+        "name": "紫竹高科",
+        "open": 21.8,
+        "prev_close": 22.55,
+        "close": 23.7,
+        "high": 24.81,
+        "low": 21.7,
+        "volume": 20490835.0,
+        "amount": 489578401.71,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz001339,sz001356,sz001358,sz001359,sz001360,sz001365,sz001366,sz001367,sz001368,sz001369,sz001373,sz001376,sz001378,sz001379,sz001380,sz001381,sz001382,sz001386,sz001387,sz001388,sz001389,sz001390,sz001391,sz001393,sz001395,sz001396,sz001399,sz001400,sz001696,sz001872,sz001896,sz001914,sz001965,sz001979,sz002001,sz002003,sz002004,sz002005,sz002006,sz002007,sz002008,sz002009,sz002010,sz002011,sz002012,sz002014,sz002015,sz002016,sz002017,sz002019,sz002020,sz002021,sz002022,sz002023,sz002024,sz002025,sz002026,sz002027,sz002028,sz002029,sz002030,sz002031,sz002032,sz002033,sz002034,sz002035,sz002036,sz002037,sz002038,sz002039,sz002040,sz002041,sz002042,sz002043,sz002044,sz002045,sz002046,sz002047,sz002048,sz002049,sz002050,sz002051,sz002052,sz002053,sz002054,sz002055,sz002056,sz002057,sz002058,sz002059,sz002060,sz002061,sz002062,sz002063,sz002064,sz002065,sz002066,sz002067,sz002068,sz002069",
+        "raw_sha256": "26943e6f6bd7c449336068d19003c2593270453619510fede70cd5217d61f59f",
+        "retrieved_at": "2026-12-28T11:33:48.117179+08:00",
+        "status": "valid",
+        "symbol": "sz002058",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_26943e6f6bd7c449336068d19003c2593270453619510fede70cd5217d61f59f.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_26943e6f6bd7c449336068d19003c2593270453619510fede70cd5217d61f59f.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 5.09977827050998,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "002142",
+      "name": "宁波银行",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "002142",
+        "name": "宁波银行",
+        "open": 36.0,
+        "prev_close": 35.69,
+        "close": 35.41,
+        "high": 36.06,
+        "low": 35.25,
+        "volume": 12709800.0,
+        "amount": 450902399.26,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz002072,sz002073,sz002074,sz002075,sz002076,sz002077,sz002078,sz002079,sz002080,sz002081,sz002082,sz002083,sz002084,sz002085,sz002086,sz002088,sz002090,sz002091,sz002092,sz002093,sz002094,sz002095,sz002096,sz002097,sz002098,sz002099,sz002100,sz002101,sz002102,sz002103,sz002104,sz002105,sz002106,sz002107,sz002108,sz002109,sz002110,sz002111,sz002112,sz002114,sz002115,sz002116,sz002117,sz002119,sz002120,sz002121,sz002122,sz002123,sz002124,sz002125,sz002126,sz002127,sz002128,sz002129,sz002130,sz002131,sz002132,sz002133,sz002134,sz002135,sz002136,sz002137,sz002138,sz002139,sz002140,sz002141,sz002142,sz002144,sz002145,sz002146,sz002148,sz002149,sz002150,sz002151,sz002152,sz002153,sz002154,sz002155,sz002156,sz002157,sz002158,sz002159,sz002160,sz002161,sz002162,sz002163,sz002164,sz002165,sz002166,sz002167,sz002168,sz002169,sz002170,sz002171,sz002172,sz002173,sz002174,sz002175,sz002176,sz002177",
+        "raw_sha256": "f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40",
+        "retrieved_at": "2026-12-28T11:33:48.852866+08:00",
+        "status": "valid",
+        "symbol": "sz002142",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -0.7845334827682904,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "002177",
+      "name": "御银股份",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "002177",
+        "name": "御银股份",
+        "open": 4.98,
+        "prev_close": 4.98,
+        "close": 4.79,
+        "high": 5.01,
+        "low": 4.76,
+        "volume": 38162852.0,
+        "amount": 185614948.12,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz002072,sz002073,sz002074,sz002075,sz002076,sz002077,sz002078,sz002079,sz002080,sz002081,sz002082,sz002083,sz002084,sz002085,sz002086,sz002088,sz002090,sz002091,sz002092,sz002093,sz002094,sz002095,sz002096,sz002097,sz002098,sz002099,sz002100,sz002101,sz002102,sz002103,sz002104,sz002105,sz002106,sz002107,sz002108,sz002109,sz002110,sz002111,sz002112,sz002114,sz002115,sz002116,sz002117,sz002119,sz002120,sz002121,sz002122,sz002123,sz002124,sz002125,sz002126,sz002127,sz002128,sz002129,sz002130,sz002131,sz002132,sz002133,sz002134,sz002135,sz002136,sz002137,sz002138,sz002139,sz002140,sz002141,sz002142,sz002144,sz002145,sz002146,sz002148,sz002149,sz002150,sz002151,sz002152,sz002153,sz002154,sz002155,sz002156,sz002157,sz002158,sz002159,sz002160,sz002161,sz002162,sz002163,sz002164,sz002165,sz002166,sz002167,sz002168,sz002169,sz002170,sz002171,sz002172,sz002173,sz002174,sz002175,sz002176,sz002177",
+        "raw_sha256": "f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40",
+        "retrieved_at": "2026-12-28T11:33:48.852866+08:00",
+        "status": "valid",
+        "symbol": "sz002177",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_f2f50779ef75568c71981ef89fbc1ae0cb25cec4205ce39d3fc35a98a6e9dd40.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -3.81526104417671,
+      "daily_boll_position": "below_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "002245",
+      "name": "蔚蓝锂芯",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "002245",
+        "name": "蔚蓝锂芯",
+        "open": 10.9,
+        "prev_close": 10.9,
+        "close": 11.28,
+        "high": 11.52,
+        "low": 10.9,
+        "volume": 158507591.0,
+        "amount": 1787559145.86,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz002178,sz002179,sz002180,sz002181,sz002182,sz002183,sz002184,sz002185,sz002186,sz002187,sz002188,sz002189,sz002190,sz002191,sz002192,sz002193,sz002194,sz002195,sz002196,sz002197,sz002198,sz002199,sz002200,sz002201,sz002202,sz002203,sz002204,sz002205,sz002206,sz002207,sz002208,sz002209,sz002210,sz002211,sz002212,sz002213,sz002214,sz002215,sz002216,sz002217,sz002218,sz002219,sz002221,sz002222,sz002223,sz002224,sz002225,sz002226,sz002227,sz002228,sz002229,sz002230,sz002232,sz002233,sz002234,sz002235,sz002236,sz002237,sz002238,sz002239,sz002240,sz002241,sz002242,sz002243,sz002244,sz002245,sz002246,sz002247,sz002248,sz002249,sz002250,sz002251,sz002252,sz002253,sz002254,sz002255,sz002256,sz002258,sz002259,sz002261,sz002262,sz002263,sz002264,sz002265,sz002266,sz002267,sz002268,sz002269,sz002270,sz002271,sz002272,sz002273,sz002274,sz002275,sz002276,sz002277,sz002278,sz002279,sz002281,sz002282",
+        "raw_sha256": "5bf06821785c622815a228438a4e0a5cb94acc8201f06734ae046a234b2076d7",
+        "retrieved_at": "2026-12-28T11:33:48.842706+08:00",
+        "status": "valid",
+        "symbol": "sz002245",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_5bf06821785c622815a228438a4e0a5cb94acc8201f06734ae046a234b2076d7.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_5bf06821785c622815a228438a4e0a5cb94acc8201f06734ae046a234b2076d7.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 3.4862385321100753,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "300490",
+      "name": "华自科技",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "300490",
+        "name": "华自科技",
+        "open": 8.71,
+        "prev_close": 8.93,
+        "close": 9.14,
+        "high": 9.25,
+        "low": 8.68,
+        "volume": 36093208.0,
+        "amount": 323541314.36,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz300447,sz300448,sz300449,sz300450,sz300451,sz300452,sz300453,sz300454,sz300455,sz300456,sz300457,sz300458,sz300459,sz300460,sz300461,sz300462,sz300463,sz300464,sz300465,sz300466,sz300467,sz300468,sz300469,sz300470,sz300471,sz300472,sz300473,sz300474,sz300475,sz300476,sz300477,sz300478,sz300479,sz300480,sz300481,sz300482,sz300483,sz300484,sz300485,sz300486,sz300487,sz300488,sz300489,sz300490,sz300491,sz300492,sz300493,sz300494,sz300496,sz300497,sz300498,sz300499,sz300500,sz300501,sz300502,sz300503,sz300504,sz300505,sz300506,sz300507,sz300508,sz300509,sz300510,sz300511,sz300512,sz300513,sz300514,sz300515,sz300516,sz300517,sz300518,sz300519,sz300520,sz300521,sz300522,sz300523,sz300525,sz300527,sz300528,sz300529,sz300530,sz300531,sz300532,sz300533,sz300534,sz300535,sz300536,sz300537,sz300538,sz300539,sz300540,sz300541,sz300542,sz300543,sz300545,sz300546,sz300547,sz300548,sz300549,sz300550",
+        "raw_sha256": "b08cceb391be6b0a853264ca4751de0bb3447b1224a2be9482bc4267f7c9d486",
+        "retrieved_at": "2026-12-28T11:33:50.290401+08:00",
+        "status": "valid",
+        "symbol": "sz300490",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_b08cceb391be6b0a853264ca4751de0bb3447b1224a2be9482bc4267f7c9d486.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_b08cceb391be6b0a853264ca4751de0bb3447b1224a2be9482bc4267f7c9d486.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 2.3516237402015694,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "300773",
+      "name": "拉卡拉",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "300773",
+        "name": "拉卡拉",
+        "open": 13.68,
+        "prev_close": 13.77,
+        "close": 13.46,
+        "high": 13.83,
+        "low": 13.39,
+        "volume": 21940624.0,
+        "amount": 297529303.65,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz300761,sz300762,sz300763,sz300765,sz300766,sz300767,sz300768,sz300769,sz300770,sz300771,sz300772,sz300773,sz300774,sz300775,sz300776,sz300777,sz300778,sz300779,sz300780,sz300781,sz300782,sz300783,sz300784,sz300785,sz300786,sz300787,sz300788,sz300789,sz300790,sz300791,sz300792,sz300793,sz300795,sz300796,sz300797,sz300798,sz300800,sz300801,sz300802,sz300803,sz300804,sz300805,sz300806,sz300807,sz300808,sz300809,sz300810,sz300811,sz300812,sz300813,sz300814,sz300815,sz300816,sz300817,sz300818,sz300819,sz300820,sz300821,sz300822,sz300823,sz300824,sz300825,sz300826,sz300827,sz300828,sz300829,sz300830,sz300831,sz300832,sz300833,sz300834,sz300835,sz300836,sz300837,sz300838,sz300839,sz300840,sz300841,sz300842,sz300843,sz300844,sz300845,sz300846,sz300847,sz300848,sz300849,sz300850,sz300851,sz300852,sz300853,sz300854,sz300855,sz300856,sz300857,sz300858,sz300859,sz300860,sz300861,sz300862,sz300863",
+        "raw_sha256": "23f7ba4312af90e6e4ccb61cfcc18c48fccbe0e6ef25ef286f95703908ba0fcb",
+        "retrieved_at": "2026-12-28T11:33:50.296048+08:00",
+        "status": "valid",
+        "symbol": "sz300773",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_23f7ba4312af90e6e4ccb61cfcc18c48fccbe0e6ef25ef286f95703908ba0fcb.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_23f7ba4312af90e6e4ccb61cfcc18c48fccbe0e6ef25ef286f95703908ba0fcb.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -2.251270878721845,
+      "daily_boll_position": "below_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "301292",
+      "name": "海科新源",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "301292",
+        "name": "海科新源",
+        "open": 38.49,
+        "prev_close": 39.18,
+        "close": 40.16,
+        "high": 42.24,
+        "low": 38.49,
+        "volume": 13421281.0,
+        "amount": 547484014.57,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz301196,sz301197,sz301198,sz301199,sz301200,sz301201,sz301202,sz301203,sz301205,sz301206,sz301207,sz301208,sz301209,sz301210,sz301211,sz301212,sz301213,sz301215,sz301216,sz301217,sz301218,sz301219,sz301220,sz301221,sz301222,sz301223,sz301225,sz301226,sz301227,sz301228,sz301229,sz301230,sz301231,sz301232,sz301233,sz301234,sz301235,sz301236,sz301237,sz301238,sz301239,sz301246,sz301248,sz301251,sz301252,sz301255,sz301256,sz301257,sz301258,sz301259,sz301260,sz301261,sz301262,sz301263,sz301265,sz301266,sz301267,sz301268,sz301269,sz301270,sz301272,sz301273,sz301275,sz301276,sz301277,sz301278,sz301279,sz301280,sz301281,sz301282,sz301283,sz301285,sz301286,sz301287,sz301288,sz301289,sz301290,sz301291,sz301292,sz301293,sz301295,sz301296,sz301297,sz301298,sz301299,sz301300,sz301301,sz301302,sz301303,sz301305,sz301306,sz301307,sz301308,sz301309,sz301310,sz301311,sz301312,sz301313,sz301314,sz301315",
+        "raw_sha256": "c31245325459b51efd0323b1952e603b85b3a4c87aad19f455139c6c8b50f35d",
+        "retrieved_at": "2026-12-28T11:33:51.015569+08:00",
+        "status": "valid",
+        "symbol": "sz301292",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_c31245325459b51efd0323b1952e603b85b3a4c87aad19f455139c6c8b50f35d.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_c31245325459b51efd0323b1952e603b85b3a4c87aad19f455139c6c8b50f35d.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 2.5012761613067758,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "301599",
+      "name": "理奇智能",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "301599",
+        "name": "理奇智能",
+        "open": 27.75,
+        "prev_close": 28.22,
+        "close": 28.18,
+        "high": 28.58,
+        "low": 27.4,
+        "volume": 6910511.0,
+        "amount": 193877761.56,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz301513,sz301515,sz301516,sz301517,sz301518,sz301519,sz301520,sz301522,sz301525,sz301526,sz301528,sz301529,sz301531,sz301533,sz301535,sz301536,sz301538,sz301539,sz301548,sz301550,sz301551,sz301552,sz301555,sz301556,sz301557,sz301558,sz301559,sz301560,sz301563,sz301565,sz301566,sz301567,sz301568,sz301569,sz301571,sz301575,sz301577,sz301578,sz301580,sz301581,sz301583,sz301584,sz301585,sz301586,sz301587,sz301588,sz301589,sz301590,sz301591,sz301592,sz301595,sz301596,sz301598,sz301599,sz301600,sz301601,sz301602,sz301603,sz301606,sz301607,sz301608,sz301609,sz301611,sz301613,sz301616,sz301617,sz301618,sz301622,sz301626,sz301628,sz301629,sz301630,sz301631,sz301632,sz301633,sz301636,sz301638,sz301639,sz301655,sz301656,sz301658,sz301660,sz301661,sz301662,sz301665,sz301666,sz301667,sz301668,sz301669,sz301677,sz301678,sz301680,sz301682,sz301683,sz301686,sz301687,sz301688,sz301689,sz301696,sz301697",
+        "raw_sha256": "1f844452b3deeeb8ad26e3a90efd2dc0f8903169158290670fc533f17a0b55a6",
+        "retrieved_at": "2026-12-28T11:33:51.020886+08:00",
+        "status": "valid",
+        "symbol": "sz301599",
+        "field_count": 33,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_1f844452b3deeeb8ad26e3a90efd2dc0f8903169158290670fc533f17a0b55a6.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_1f844452b3deeeb8ad26e3a90efd2dc0f8903169158290670fc533f17a0b55a6.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -0.14174344436569397,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "600098",
+      "name": "广州发展",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "600098",
+        "name": "广州发展",
+        "open": 6.83,
+        "prev_close": 6.86,
+        "close": 6.87,
+        "high": 6.96,
+        "low": 6.83,
+        "volume": 9399707.0,
+        "amount": 64951906.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sz301699,sz301707,sz301716,sz301717,sz301718,sz302132,sh600000,sh600004,sh600006,sh600007,sh600008,sh600009,sh600010,sh600011,sh600012,sh600015,sh600016,sh600017,sh600018,sh600019,sh600020,sh600021,sh600022,sh600023,sh600025,sh600026,sh600027,sh600028,sh600029,sh600030,sh600031,sh600032,sh600033,sh600035,sh600036,sh600037,sh600038,sh600039,sh600048,sh600050,sh600051,sh600052,sh600053,sh600054,sh600055,sh600056,sh600057,sh600058,sh600059,sh600060,sh600061,sh600062,sh600063,sh600064,sh600066,sh600067,sh600071,sh600072,sh600073,sh600075,sh600076,sh600078,sh600079,sh600080,sh600081,sh600082,sh600084,sh600085,sh600088,sh600089,sh600094,sh600095,sh600096,sh600097,sh600098,sh600099,sh600100,sh600101,sh600103,sh600104,sh600105,sh600106,sh600107,sh600108,sh600109,sh600110,sh600111,sh600113,sh600114,sh600115,sh600116,sh600117,sh600118,sh600119,sh600120,sh600121,sh600123,sh600125,sh600126,sh600127",
+        "raw_sha256": "b43aa551b2fa223fa587ac0f9b0584ed76df279fa86597f2b298d4ca871dd54d",
+        "retrieved_at": "2026-12-28T11:33:51.020578+08:00",
+        "status": "valid",
+        "symbol": "sh600098",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_b43aa551b2fa223fa587ac0f9b0584ed76df279fa86597f2b298d4ca871dd54d.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_b43aa551b2fa223fa587ac0f9b0584ed76df279fa86597f2b298d4ca871dd54d.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 0.1457725947521915,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "600392",
+      "name": "盛和资源",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "600392",
+        "name": "盛和资源",
+        "open": 15.3,
+        "prev_close": 15.65,
+        "close": 16.22,
+        "high": 16.85,
+        "low": 15.12,
+        "volume": 161492469.0,
+        "amount": 2617159608.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh600261,sh600262,sh600265,sh600266,sh600267,sh600268,sh600269,sh600271,sh600272,sh600273,sh600276,sh600278,sh600279,sh600280,sh600281,sh600282,sh600283,sh600284,sh600285,sh600287,sh600288,sh600289,sh600292,sh600293,sh600295,sh600298,sh600299,sh600300,sh600301,sh600302,sh600303,sh600305,sh600307,sh600308,sh600309,sh600310,sh600312,sh600313,sh600315,sh600316,sh600318,sh600319,sh600320,sh600322,sh600323,sh600325,sh600326,sh600327,sh600328,sh600329,sh600330,sh600331,sh600332,sh600333,sh600335,sh600336,sh600337,sh600338,sh600339,sh600340,sh600343,sh600345,sh600346,sh600348,sh600350,sh600351,sh600352,sh600353,sh600354,sh600356,sh600358,sh600359,sh600360,sh600361,sh600362,sh600363,sh600365,sh600366,sh600367,sh600368,sh600369,sh600370,sh600371,sh600372,sh600373,sh600375,sh600376,sh600377,sh600378,sh600379,sh600380,sh600381,sh600382,sh600383,sh600386,sh600388,sh600389,sh600390,sh600391,sh600392",
+        "raw_sha256": "2c27cfab8ba28cd083cf6383584a16ff78f548855433c7c123e2966540cf813f",
+        "retrieved_at": "2026-12-28T11:33:51.730699+08:00",
+        "status": "valid",
+        "symbol": "sh600392",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_2c27cfab8ba28cd083cf6383584a16ff78f548855433c7c123e2966540cf813f.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_2c27cfab8ba28cd083cf6383584a16ff78f548855433c7c123e2966540cf813f.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 3.642172523961662,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "600562",
+      "name": "国睿科技",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "600562",
+        "name": "国睿科技",
+        "open": 22.7,
+        "prev_close": 23.04,
+        "close": 23.09,
+        "high": 23.54,
+        "low": 22.65,
+        "volume": 4955500.0,
+        "amount": 113949176.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh600540,sh600543,sh600545,sh600546,sh600547,sh600548,sh600549,sh600550,sh600551,sh600552,sh600556,sh600557,sh600558,sh600559,sh600560,sh600561,sh600562,sh600563,sh600566,sh600567,sh600568,sh600569,sh600570,sh600571,sh600572,sh600573,sh600575,sh600576,sh600577,sh600578,sh600579,sh600580,sh600581,sh600582,sh600583,sh600584,sh600585,sh600586,sh600587,sh600588,sh600589,sh600590,sh600592,sh600593,sh600594,sh600595,sh600596,sh600597,sh600598,sh600600,sh600601,sh600602,sh600603,sh600604,sh600605,sh600606,sh600609,sh600610,sh600611,sh600612,sh600613,sh600615,sh600616,sh600617,sh600618,sh600619,sh600620,sh600621,sh600622,sh600623,sh600624,sh600626,sh600628,sh600629,sh600630,sh600633,sh600635,sh600637,sh600638,sh600639,sh600640,sh600641,sh600642,sh600643,sh600644,sh600645,sh600648,sh600649,sh600650,sh600651,sh600653,sh600654,sh600655,sh600657,sh600658,sh600660,sh600661,sh600662,sh600663,sh600664",
+        "raw_sha256": "e562f72eca8ec2799de91e649ad9ae24af9d2f0f5b4102b24fdc94da22162081",
+        "retrieved_at": "2026-12-28T11:33:51.738605+08:00",
+        "status": "valid",
+        "symbol": "sh600562",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_e562f72eca8ec2799de91e649ad9ae24af9d2f0f5b4102b24fdc94da22162081.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_e562f72eca8ec2799de91e649ad9ae24af9d2f0f5b4102b24fdc94da22162081.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 0.21701388888888395,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "600714",
+      "name": "金瑞矿业",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "600714",
+        "name": "金瑞矿业",
+        "open": 12.28,
+        "prev_close": 12.81,
+        "close": 12.74,
+        "high": 13.36,
+        "low": 12.28,
+        "volume": 26624624.0,
+        "amount": 345706390.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh600665,sh600666,sh600667,sh600668,sh600671,sh600673,sh600674,sh600675,sh600676,sh600678,sh600679,sh600681,sh600682,sh600683,sh600684,sh600685,sh600686,sh600688,sh600689,sh600690,sh600691,sh600692,sh600693,sh600694,sh600697,sh600698,sh600699,sh600702,sh600703,sh600704,sh600706,sh600707,sh600708,sh600710,sh600711,sh600712,sh600713,sh600714,sh600715,sh600716,sh600717,sh600718,sh600719,sh600720,sh600721,sh600722,sh600724,sh600725,sh600726,sh600727,sh600728,sh600729,sh600730,sh600731,sh600732,sh600733,sh600734,sh600735,sh600736,sh600737,sh600738,sh600739,sh600740,sh600741,sh600742,sh600743,sh600744,sh600745,sh600746,sh600748,sh600749,sh600750,sh600751,sh600753,sh600754,sh600755,sh600756,sh600757,sh600758,sh600759,sh600760,sh600761,sh600763,sh600764,sh600765,sh600768,sh600769,sh600770,sh600771,sh600773,sh600774,sh600775,sh600776,sh600777,sh600778,sh600779,sh600780,sh600782,sh600783,sh600784",
+        "raw_sha256": "0e12afe02d2aaaddc1aa95e16b8782dd3bb1c90b83ff2b13f4d2311bb6bdb076",
+        "retrieved_at": "2026-12-28T11:33:51.742472+08:00",
+        "status": "valid",
+        "symbol": "sh600714",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_0e12afe02d2aaaddc1aa95e16b8782dd3bb1c90b83ff2b13f4d2311bb6bdb076.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_0e12afe02d2aaaddc1aa95e16b8782dd3bb1c90b83ff2b13f4d2311bb6bdb076.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -0.5464480874316946,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "601528",
+      "name": "瑞丰银行",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "601528",
+        "name": "瑞丰银行",
+        "open": 5.48,
+        "prev_close": 5.5,
+        "close": 5.45,
+        "high": 5.55,
+        "low": 5.45,
+        "volume": 7925300.0,
+        "amount": 43540651.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh601118,sh601121,sh601123,sh601126,sh601127,sh601128,sh601133,sh601136,sh601137,sh601138,sh601139,sh601155,sh601156,sh601158,sh601162,sh601163,sh601166,sh601168,sh601169,sh601177,sh601179,sh601186,sh601187,sh601188,sh601199,sh601200,sh601208,sh601211,sh601212,sh601216,sh601218,sh601222,sh601225,sh601226,sh601228,sh601229,sh601231,sh601233,sh601236,sh601238,sh601279,sh601288,sh601298,sh601311,sh601318,sh601319,sh601326,sh601328,sh601330,sh601333,sh601336,sh601339,sh601360,sh601366,sh601368,sh601369,sh601375,sh601377,sh601388,sh601390,sh601398,sh601399,sh601456,sh601500,sh601512,sh601515,sh601518,sh601519,sh601528,sh601555,sh601566,sh601567,sh601568,sh601577,sh601579,sh601588,sh601595,sh601598,sh601599,sh601600,sh601601,sh601606,sh601607,sh601608,sh601609,sh601611,sh601615,sh601616,sh601618,sh601619,sh601628,sh601633,sh601636,sh601658,sh601665,sh601666,sh601668,sh601669,sh601677,sh601678",
+        "raw_sha256": "f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6",
+        "retrieved_at": "2026-12-28T11:33:52.436961+08:00",
+        "status": "valid",
+        "symbol": "sh601528",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -0.9090909090909038,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "601665",
+      "name": "齐鲁银行",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "601665",
+        "name": "齐鲁银行",
+        "open": 7.06,
+        "prev_close": 7.02,
+        "close": 6.94,
+        "high": 7.07,
+        "low": 6.94,
+        "volume": 24091500.0,
+        "amount": 168346042.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh601118,sh601121,sh601123,sh601126,sh601127,sh601128,sh601133,sh601136,sh601137,sh601138,sh601139,sh601155,sh601156,sh601158,sh601162,sh601163,sh601166,sh601168,sh601169,sh601177,sh601179,sh601186,sh601187,sh601188,sh601199,sh601200,sh601208,sh601211,sh601212,sh601216,sh601218,sh601222,sh601225,sh601226,sh601228,sh601229,sh601231,sh601233,sh601236,sh601238,sh601279,sh601288,sh601298,sh601311,sh601318,sh601319,sh601326,sh601328,sh601330,sh601333,sh601336,sh601339,sh601360,sh601366,sh601368,sh601369,sh601375,sh601377,sh601388,sh601390,sh601398,sh601399,sh601456,sh601500,sh601512,sh601515,sh601518,sh601519,sh601528,sh601555,sh601566,sh601567,sh601568,sh601577,sh601579,sh601588,sh601595,sh601598,sh601599,sh601600,sh601601,sh601606,sh601607,sh601608,sh601609,sh601611,sh601615,sh601616,sh601618,sh601619,sh601628,sh601633,sh601636,sh601658,sh601665,sh601666,sh601668,sh601669,sh601677,sh601678",
+        "raw_sha256": "f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6",
+        "retrieved_at": "2026-12-28T11:33:52.436961+08:00",
+        "status": "valid",
+        "symbol": "sh601665",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_f00668a40bde99381cc3b93648ed4cbdc5b5226b959a095eed9099f6a0c6bfe6.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": -1.1396011396011319,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "601825",
+      "name": "沪农商行",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "601825",
+        "name": "沪农商行",
+        "open": 9.9,
+        "prev_close": 9.94,
+        "close": 10.03,
+        "high": 10.05,
+        "low": 9.88,
+        "volume": 10435179.0,
+        "amount": 104037762.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh601686,sh601688,sh601689,sh601696,sh601698,sh601699,sh601700,sh601702,sh601717,sh601718,sh601727,sh601728,sh601766,sh601777,sh601778,sh601788,sh601789,sh601798,sh601799,sh601800,sh601801,sh601808,sh601811,sh601816,sh601818,sh601825,sh601827,sh601828,sh601838,sh601857,sh601858,sh601860,sh601865,sh601866,sh601868,sh601869,sh601872,sh601877,sh601878,sh601880,sh601881,sh601882,sh601886,sh601888,sh601890,sh601898,sh601899,sh601900,sh601901,sh601908,sh601916,sh601918,sh601919,sh601921,sh601928,sh601929,sh601933,sh601939,sh601949,sh601952,sh601956,sh601958,sh601963,sh601965,sh601966,sh601968,sh601969,sh601975,sh601985,sh601988,sh601990,sh601991,sh601992,sh601995,sh601996,sh601997,sh601998,sh601999,sh603000,sh603001,sh603002,sh603004,sh603005,sh603006,sh603007,sh603008,sh603009,sh603010,sh603011,sh603012,sh603013,sh603014,sh603015,sh603016,sh603017,sh603018,sh603019,sh603020,sh603021,sh603022",
+        "raw_sha256": "a179e385ca8ee8893d6e6bcf254516b697437c94b4f69a9c18653952d6be65c5",
+        "retrieved_at": "2026-12-28T11:33:52.456040+08:00",
+        "status": "valid",
+        "symbol": "sh601825",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_a179e385ca8ee8893d6e6bcf254516b697437c94b4f69a9c18653952d6be65c5.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_a179e385ca8ee8893d6e6bcf254516b697437c94b4f69a9c18653952d6be65c5.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 0.9054325955734299,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "603123",
+      "name": "翠微股份",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "603123",
+        "name": "翠微股份",
+        "open": 8.73,
+        "prev_close": 8.58,
+        "close": 8.59,
+        "high": 8.99,
+        "low": 8.54,
+        "volume": 32556891.0,
+        "amount": 286712267.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh603023,sh603025,sh603026,sh603027,sh603028,sh603029,sh603030,sh603031,sh603032,sh603033,sh603035,sh603036,sh603037,sh603038,sh603039,sh603040,sh603041,sh603042,sh603043,sh603045,sh603048,sh603049,sh603050,sh603051,sh603052,sh603053,sh603055,sh603057,sh603058,sh603059,sh603060,sh603061,sh603062,sh603063,sh603065,sh603066,sh603067,sh603068,sh603069,sh603070,sh603071,sh603072,sh603073,sh603075,sh603076,sh603077,sh603078,sh603079,sh603080,sh603081,sh603082,sh603083,sh603085,sh603086,sh603087,sh603088,sh603089,sh603090,sh603091,sh603092,sh603093,sh603095,sh603096,sh603097,sh603098,sh603099,sh603100,sh603101,sh603102,sh603103,sh603105,sh603106,sh603107,sh603108,sh603109,sh603110,sh603111,sh603112,sh603113,sh603115,sh603116,sh603117,sh603118,sh603119,sh603120,sh603121,sh603122,sh603123,sh603124,sh603125,sh603126,sh603127,sh603128,sh603129,sh603130,sh603131,sh603132,sh603135,sh603136,sh603137",
+        "raw_sha256": "541198ccaf7f00ff5373374ceb9f09f3b29c57fe0bfd27705b6aae893f2c0202",
+        "retrieved_at": "2026-12-28T11:33:52.455868+08:00",
+        "status": "valid",
+        "symbol": "sh603123",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_541198ccaf7f00ff5373374ceb9f09f3b29c57fe0bfd27705b6aae893f2c0202.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_541198ccaf7f00ff5373374ceb9f09f3b29c57fe0bfd27705b6aae893f2c0202.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 0.11655011655011815,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "603200",
+      "name": "上海洗霸",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "603200",
+        "name": "上海洗霸",
+        "open": 46.35,
+        "prev_close": 46.32,
+        "close": 47.42,
+        "high": 48.48,
+        "low": 45.71,
+        "volume": 12821400.0,
+        "amount": 604879535.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh603138,sh603139,sh603150,sh603151,sh603153,sh603155,sh603156,sh603158,sh603159,sh603160,sh603161,sh603162,sh603163,sh603165,sh603166,sh603167,sh603168,sh603169,sh603170,sh603171,sh603172,sh603173,sh603175,sh603176,sh603177,sh603178,sh603179,sh603180,sh603181,sh603182,sh603183,sh603185,sh603186,sh603187,sh603188,sh603189,sh603190,sh603191,sh603192,sh603193,sh603194,sh603195,sh603196,sh603197,sh603198,sh603199,sh603200,sh603201,sh603202,sh603203,sh603205,sh603206,sh603207,sh603208,sh603209,sh603210,sh603211,sh603212,sh603213,sh603214,sh603215,sh603216,sh603217,sh603218,sh603219,sh603220,sh603221,sh603222,sh603223,sh603225,sh603226,sh603227,sh603228,sh603229,sh603230,sh603231,sh603232,sh603233,sh603235,sh603236,sh603237,sh603238,sh603239,sh603248,sh603255,sh603256,sh603257,sh603258,sh603259,sh603260,sh603261,sh603262,sh603266,sh603267,sh603268,sh603269,sh603270,sh603271,sh603272,sh603273",
+        "raw_sha256": "08fcdb05bfc4856b77de66d33ed8e3d2cabe9d0c19612b8e0210d1e01b41c349",
+        "retrieved_at": "2026-12-28T11:33:52.462288+08:00",
+        "status": "valid",
+        "symbol": "sh603200",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_08fcdb05bfc4856b77de66d33ed8e3d2cabe9d0c19612b8e0210d1e01b41c349.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_08fcdb05bfc4856b77de66d33ed8e3d2cabe9d0c19612b8e0210d1e01b41c349.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 2.3747841105353995,
+      "daily_boll_position": "above_upper",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    },
+    {
+      "code": "688518",
+      "name": "联赢激光",
+      "completed_daily_asof": "2026-12-25",
+      "quote": {
+        "code": "688518",
+        "name": "联赢激光",
+        "open": 22.08,
+        "prev_close": 22.2,
+        "close": 22.5,
+        "high": 22.7,
+        "low": 21.84,
+        "volume": 11652411.0,
+        "amount": 259836372.0,
+        "date": "2026-12-28",
+        "time": "11:30:00",
+        "source_url": "https://hq.sinajs.cn/list=sh688508,sh688509,sh688510,sh688511,sh688512,sh688513,sh688515,sh688516,sh688517,sh688518,sh688519,sh688520,sh688521,sh688522,sh688523,sh688525,sh688526,sh688528,sh688529,sh688530,sh688531,sh688533,sh688535,sh688536,sh688538,sh688539,sh688543,sh688545,sh688548,sh688549,sh688550,sh688551,sh688552,sh688553,sh688556,sh688557,sh688558,sh688559,sh688560,sh688561,sh688562,sh688563,sh688565,sh688566,sh688567,sh688568,sh688569,sh688570,sh688571,sh688573,sh688575,sh688576,sh688577,sh688578,sh688579,sh688580,sh688581,sh688582,sh688583,sh688584,sh688585,sh688586,sh688588,sh688589,sh688590,sh688591,sh688592,sh688593,sh688595,sh688596,sh688597,sh688598,sh688599,sh688600,sh688601,sh688602,sh688603,sh688605,sh688606,sh688607,sh688608,sh688609,sh688610,sh688611,sh688612,sh688613,sh688615,sh688616,sh688617,sh688618,sh688619,sh688620,sh688621,sh688622,sh688623,sh688625,sh688626,sh688627,sh688628,sh688629",
+        "raw_sha256": "8e5550b11c66f57d2862050fd96dd592848831180531e039bf26614a405d9410",
+        "retrieved_at": "2026-12-28T11:33:53.873219+08:00",
+        "status": "valid",
+        "symbol": "sh688518",
+        "field_count": 34,
+        "provider_status": "00",
+        "parse_errors": [],
+        "raw_file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quote_sources/retained_8e5550b11c66f57d2862050fd96dd592848831180531e039bf26614a405d9410.raw",
+        "original_raw_file": "output/boll/archive/2026-12-25/20261228T113340969153-noon/quote_sources/retained_8e5550b11c66f57d2862050fd96dd592848831180531e039bf26614a405d9410.raw"
+      },
+      "is_completed_daily_indicator": false,
+      "quote_status": "valid",
+      "errors": [],
+      "status": "valid",
+      "return_vs_source_previous_close_pct": 1.3513513513513598,
+      "daily_boll_position": "above_middle",
+      "corporate_action_basis_changed": false,
+      "note": "Intraday price overlay on completed daily BOLL; not a completed daily indicator. Volume is absolute, not compared to prior full day."
+    }
+  ],
+  "quote_shards": [
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/000001-000518.json",
+      "count": 100,
+      "sha256": "b9836a47e7aade1bc90b1566dea9b82bd6cb41c68e0b31bbdde25df35832e8d0"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/000519-000672.json",
+      "count": 100,
+      "sha256": "47fa233c2f0c052e884356021c93734e12b728a3947710791e54fd9af7d33bf8"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/000676-000822.json",
+      "count": 100,
+      "sha256": "7f727220219581041ad75cac9194f52958e54b2128db58d27f0c1d59d323021d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/000823-000981.json",
+      "count": 100,
+      "sha256": "d4e8c34eb7e18fafcfbfb3d2c4da4a3a2722c3c8faace7e09c30a7f1cac9bd67"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/000983-001338.json",
+      "count": 100,
+      "sha256": "f34284a41d0a02e4e1ef3d901af7f4b7e982f3bcdfd8d8594c8af3b1b2c9420c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/001339-002069.json",
+      "count": 100,
+      "sha256": "b51cf5662f41f8ca77698ee4df8e35961b77351ca24e9d8cd02015e21098d38a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002072-002177.json",
+      "count": 100,
+      "sha256": "2c45cf08a434d8ea1070d99f0a588fa421e87ffc1b79ff9286a88f6bcfb9297c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002178-002282.json",
+      "count": 100,
+      "sha256": "552c514e06214518341c886b63cc3f476e59af2f80418c95eafcd432cae1e64a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002283-002388.json",
+      "count": 100,
+      "sha256": "841faf125b66f7a80e3852455442e1ef058b61bae6ca08d79895d343df64965d"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002389-002497.json",
+      "count": 100,
+      "sha256": "b25d662e12465f976f7d9c2acb385cc8ea7fea37b61d4b7ff2ded6f6c040c191"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002498-002605.json",
+      "count": 100,
+      "sha256": "ebf81e5ed80129af976e62eb7c33ea39083eba30e4a2e3581e679a35d1d8269f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002606-002716.json",
+      "count": 100,
+      "sha256": "fe2cd599bb2eb2e91385f2359f011a47d40121fa9d6c32a94218e3a1727694c1"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002718-002833.json",
+      "count": 100,
+      "sha256": "cf2d258aea708ed7b8fa3126faadcad693eeb9457bc497a7202d4058b8471053"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002835-002943.json",
+      "count": 100,
+      "sha256": "ae2768ce2fc2119de9d29fe18846f0862adfe931d1f54bc1ea86d281b0a58cf1"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/002945-300007.json",
+      "count": 100,
+      "sha256": "d9a6c3d47a364edfe4827e1c6e35d5f9952a41b15ad891a78946d570694e0c4c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300008-300120.json",
+      "count": 100,
+      "sha256": "57c21edc2d4e234438ff68293f84cd63b578c73c98fbdb052e62a1f56cfbe0a9"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300121-300226.json",
+      "count": 100,
+      "sha256": "4eb02f19a8af22da9b877bf661a93e4f02639a6cb116fc8ddec132a32a93621a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300227-300335.json",
+      "count": 100,
+      "sha256": "cd5a5cab12e2c464030dad3445e965f8eddfa1f69c0ababde548a9de04277816"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300337-300446.json",
+      "count": 100,
+      "sha256": "890b821b998ca70cfea0d5e67a5fc6777157e809bbb459b3e9e419b73a171963"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300447-300550.json",
+      "count": 100,
+      "sha256": "43071b43855f6e462cfb6f083235a05ead7cb24ab68520fbfbdf1c9ff006d826"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300551-300653.json",
+      "count": 100,
+      "sha256": "07d58b9c282b3a477ae9e648c481e7d196b25027f5f87e44fcc329270cde5afa"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300654-300760.json",
+      "count": 100,
+      "sha256": "a35cf74f30cec6f4a7a65282cfd06ba3d368cbe43a8d56f81066fd9e6e98f8eb"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300761-300863.json",
+      "count": 100,
+      "sha256": "6daadcb39c6e65370470e5b3fe24fea7609d6508ead5d8fbfd3f0ddea9255ac5"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300864-300969.json",
+      "count": 100,
+      "sha256": "163480ad0f30165aa28cc9a0d0a69b85fd074db3a2aaa5af19cbc6890c4f795f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/300970-301076.json",
+      "count": 100,
+      "sha256": "8b6de391585e3603fdbe4286a5d0a0a7f2b63240634289b208c1b51ec15cf187"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/301077-301195.json",
+      "count": 100,
+      "sha256": "c1116d7ba46c764a5788ed2f2e6b62f5e82e6fc530c07d89b6f960ce4e62271c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/301196-301315.json",
+      "count": 100,
+      "sha256": "517939194213d052f0d463cee5b6943d84a5bf64a97bee1513747d582d78608c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/301316-301512.json",
+      "count": 100,
+      "sha256": "45a6492c0d155f5e850b24e80b23127ef9ac5be6730eda9a4e6887b0f6f6f6b4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/301513-301697.json",
+      "count": 100,
+      "sha256": "f4454dbad2edc291a89714fe996354797dfbc099dbda85af5ffa13515e30bb46"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/301699-600127.json",
+      "count": 100,
+      "sha256": "1ac31add3404cae07d3a28c488e827d18dcf9a32d3c6670fd801190b5f554c55"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600128-600259.json",
+      "count": 100,
+      "sha256": "e239c61db070bc71c37cba895e0ed141d48700dced12db3d3265cbbb6fe8f01a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600261-600392.json",
+      "count": 100,
+      "sha256": "9f97ca8e42686ac57f3b3f0f643ee9abb9bdb92fecd5cd3153cf4de17eafb407"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600395-600539.json",
+      "count": 100,
+      "sha256": "67502a6cb47cb4b1b3b97731cd35fc2bb57e3e70fdab26b67c531687aa7716ae"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600540-600664.json",
+      "count": 100,
+      "sha256": "8887400f884d251c1d382531f4f57614409e14defcac2f40ecb793cf49360387"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600665-600784.json",
+      "count": 100,
+      "sha256": "0b5435c81d22634512e0702ad99a11806f39cf368780b11740159008e87b6cda"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600785-600916.json",
+      "count": 100,
+      "sha256": "c3fe119a8d5ccad6d3ca7acccc3c6f70675fc2ba32a4430a502b0725706bc31a"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/600917-601117.json",
+      "count": 100,
+      "sha256": "5ca0a6be9397dd7c9f1a45f0822bb268a7cbc5a4c8e8f6af5f2dc863e9d6c447"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/601118-601678.json",
+      "count": 100,
+      "sha256": "da9fa35492000acdc9c2b8467061ec4c06bad61057d9712146344d25f7d9b7dd"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/601686-603022.json",
+      "count": 100,
+      "sha256": "10108fea3dbd062295f98054b80191ee82cdcd6be909a0de100aca01a2c2edeb"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603023-603137.json",
+      "count": 100,
+      "sha256": "08e26f616eeb98245b8a0788c719ad6a850438e2d1423cc7f4f5d99158554169"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603138-603273.json",
+      "count": 100,
+      "sha256": "31ed17f45fba813b9ecdeafc1b9278bfdc742e0d3e9d08244bf7498597f1e3b3"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603275-603398.json",
+      "count": 100,
+      "sha256": "30c88525284d07199a747ffa2d8b461f28e8561753ea0d88db8043b0c0d8c70c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603399-603650.json",
+      "count": 100,
+      "sha256": "43c5653d55fe2f21c1271f79ae99ac8a2e4344142912b5c48986622b7cd4d19c"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603655-603833.json",
+      "count": 100,
+      "sha256": "1445665f94da5b2b69b266f0b5823455859d5dc681dd92a1e883c360752bee31"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/603836-605008.json",
+      "count": 100,
+      "sha256": "fa53dabb180301489a99f969611b4bcc4f1f847c258c200255c35791ae48dd0b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/605009-605567.json",
+      "count": 100,
+      "sha256": "45e5f03d749f02e0cba7147cb2c50c1b0f5034a1c8c42e5f90a8cce8d7212e69"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/605577-688107.json",
+      "count": 100,
+      "sha256": "f59d42085a674379f617738065d1a4614a2928be5436accfa3a18ef57f128541"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688108-688221.json",
+      "count": 100,
+      "sha256": "903522cb637f0de1dd38fa05d18111b81eca13bf0c46f9405d342c5a5e40ec82"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688222-688337.json",
+      "count": 100,
+      "sha256": "51386e56129b0558bd675d0ed3c3bcafb38ce90efbf355ecf82bcbe45d10c6c0"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688338-688507.json",
+      "count": 100,
+      "sha256": "424ba177e449e9f12860c888e1de1c6672dc3ac72e3d9fd6656a00d4a29ae24b"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688508-688629.json",
+      "count": 100,
+      "sha256": "1086e4b79e9504404603423d8dd42b779b47b3fc67f43aa23c447f659fcf979f"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688630-688799.json",
+      "count": 100,
+      "sha256": "f5040941477e104fbc389b4d57538c0cab97fe6ef1351be118139eaa541bf1b4"
+    },
+    {
+      "file": "output/boll/archive/2026-12-25/20261228T113515205564-noon/quotes/688800-688981.json",
+      "count": 24,
+      "sha256": "6355434e3870cb2a1ff681b3478e1179d39732676eb3f0040dc4874b4de45aaa"
+    }
+  ]
+}
