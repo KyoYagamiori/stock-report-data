@@ -1,17 +1,16 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-28T15:01:45.788789+08:00",
+  "generated_at": "2026-12-28T15:32:55.873592+08:00",
   "total_calls": 58,
   "statuses": {
-    "hit": 32,
+    "hit": 33,
     "miss": 22,
-    "publication_unverified_before_close": 3,
-    "data_gap": 1
+    "publication_unverified_before_close": 3
   },
   "model": {
     "state": "shadow_calibration",
-    "rows": 36,
-    "dates": 12,
+    "rows": 37,
+    "dates": 13,
     "groups": {
       "above:mixed": {
         "dates": 3,
@@ -27,6 +26,11 @@
         "dates": 2,
         "rows": 2,
         "smoothed_close_call_score": 0.75
+      },
+      "below:mixed": {
+        "dates": 1,
+        "rows": 1,
+        "smoothed_close_call_score": 0.6666666666666666
       },
       "below:supportive": {
         "dates": 1,
@@ -103,7 +107,24 @@
       },
       "source": "reports/forecasts/2026/12/28/noon.json",
       "source_sha256": "0b569c0593f04f49933e6b4393ada7734f5079c06e1db1a4ce43406657bdde42",
-      "seen_at": "2026-12-28T12:46:58.112684+08:00"
+      "seen_at": "2026-12-28T12:46:58.112684+08:00",
+      "outcome": {
+        "status": "hit",
+        "close": 10.81,
+        "settled_at": "2026-12-28T15:32:55.873592+08:00",
+        "source": {
+          "file": "output/boll/bootstrap/history.jsonl.gz",
+          "sha256": "c8ab7a2e2f261e1021d0a1243589a0fdc063aa0e0b18b9ec55a8462874361183",
+          "market_date": "2026-12-28",
+          "codes": 5224,
+          "bars": 935517,
+          "earliest_bar": "2025-11-24",
+          "latest_bar": "2026-12-28",
+          "requested_codes": 1,
+          "available_requested_codes": 1,
+          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
+        }
+      }
     },
     {
       "signal_id": "cc5dbd4c5a155dd902d17ecc",
