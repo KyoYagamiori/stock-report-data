@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-28T15:28:57+08:00
+- 更新时间：2026-12-28T20:21:04+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-28
 
@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | early | ready_a | A | 20261228-0216-early-full-52150527264 | output/archive/2026/12/28/early/20261228-0216-early-full-52150527264.json |
 | noon | ready_b | B | 20261228-1134-noon-full-52217658576 | output/archive/2026/12/28/noon/20261228-1134-noon-full-52217658576.json |
-| evening | not_ready | 暂无 | 暂无 | 暂无 |
+| evening | ready_a | A | 20261228-2021-evening-full-52292945582 | output/archive/2026/12/28/evening/20261228-2021-evening-full-52292945582.json |
 
 ## 权威快照指针
 
@@ -20,7 +20,7 @@
 | early | A | 2026-12-28-early | 2026-12-25 | 2026-12-25T15:36:00+08:00 | output/archive/2026/12/28/early/20261228-0216-early-full-52150527264.json | `6fbffcc77e012cac6de26f79027a20177f08ba832089c8b96c9b3ee42fb58d95` |
 | noon | B | 2026-12-28-noon | 2026-12-28 | 2026-12-28T11:30:00+08:00 | output/archive/2026/12/28/noon/20261228-1134-noon-full-52217658576.json | `87eec524d4c41249b868457f6cf6ff2084b0885f5faab8ae352f36b56a1ed4d0` |
 | close | A | 2026-12-28-close | 2026-12-28 | 2026-12-28T15:28:15+08:00 | output/archive/2026/12/28/close/20261228-1528-close-full-52247383502.json | `7c893c1eea07f89e2a962e7ee55644faad096d44af2eae6526713128f3b047a6` |
-| evening | A | 2026-12-25-evening | 2026-12-25 | 2026-12-25T15:36:00+08:00 | output/archive/2026/12/25/evening/20261225-2258-evening-full-51802835135.json | `baa2763c25b11c5acec17b85070aa8d32d398fff88b888d28fbcbd0c50c3812c` |
+| evening | A | 2026-12-28-evening | 2026-12-28 | 2026-12-28T15:28:15+08:00 | output/archive/2026/12/28/evening/20261228-2021-evening-full-52292945582.json | `f0dd8b157dd917354983a175480777def3e76111807b2a665080e4e38c4632dc` |
 | intraday | B | 2026-12-28-intraday | 2026-12-28 | 2026-12-28T14:18:09+08:00 | output/archive/2026/12/28/intraday/20261228-1418-intraday-light-52237714715.json | `e68acafb8099d1382bdf0b7957bbce5983216748c6c953de14982d1aa36375fc` |
 
 > 机器读取应以 Manifest 中的不可变 JSON 文件和 SHA-256 为准；`latest` 仅供人工查看与旧入口兼容。
