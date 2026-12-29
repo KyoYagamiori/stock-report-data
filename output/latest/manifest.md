@@ -1,7 +1,7 @@
 # 股票行情快照 Manifest
 
 - Schema：1.6.1
-- 更新时间：2026-12-30T04:05:54+08:00
+- 更新时间：2026-12-30T04:30:09+08:00
 - 交易日状态：交易日
 - 最近已完成交易日：2026-12-29
 
@@ -9,7 +9,7 @@
 
 | 报告 | 状态 | 等级 | Snapshot ID | 权威文件 |
 |---|---|---|---|---|
-| early | ready_b | B | 20261230-0405-early-full-52602294382 | output/archive/2026/12/30/early/20261230-0405-early-full-52602294382.json |
+| early | ready_b | B | 20261230-0430-early-full-52606419181 | output/archive/2026/12/30/early/20261230-0430-early-full-52606419181.json |
 | noon | not_ready | 暂无 | 暂无 | 暂无 |
 | evening | not_ready | 暂无 | 暂无 | 暂无 |
 
@@ -17,7 +17,7 @@
 
 | 类型 | 等级 | 报告周期 | 行情日期 | 最新行情时间 | 不可变文件 | SHA-256 |
 |---|---|---|---|---|---|---|
-| early | B | 2026-12-30-early | 2026-12-29 | 2026-12-29T15:36:00+08:00 | output/archive/2026/12/30/early/20261230-0405-early-full-52602294382.json | `664c4cdcd632099afbd40d860d4db5ca92c05db1a5056d57549125ff0da31570` |
+| early | B | 2026-12-30-early | 2026-12-29 | 2026-12-29T15:36:00+08:00 | output/archive/2026/12/30/early/20261230-0430-early-full-52606419181.json | `662cebcc6c90a213a169fab2c2a3e158ceecb0e4553dac667fc1ba84bf698520` |
 | noon | B | 2026-12-29-noon | 2026-12-29 | 2026-12-29T11:30:00+08:00 | output/archive/2026/12/29/noon/20261229-1135-noon-full-52511242436.json | `190e6e43338e88049b3019d39c502825d94ab15c59dc1a90115fbca857857f2e` |
 | close | B | 2026-12-29-close | 2026-12-29 | 2026-12-29T15:36:00+08:00 | output/archive/2026/12/29/close/20261229-1934-close-full-52511242436.json | `1326773b7a0ed207000dc19a8113ef60bd466cdda5cf0c5b9567e9cb5f49972f` |
 | evening | B | 2026-12-29-evening | 2026-12-29 | 2026-12-29T15:36:00+08:00 | output/archive/2026/12/29/evening/20261229-2356-evening-full-52556902807.json | `0c0eb3873b5f2791f297ddd6460b843bbc7d9926fa57ac5799a08f0685162ec9` |
