@@ -1,11 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-29T15:29:35.286693+08:00",
-  "total_calls": 59,
+  "generated_at": "2026-12-29T21:07:08.007857+08:00",
+  "total_calls": 60,
   "statuses": {
     "hit": 34,
     "miss": 22,
-    "publication_unverified_before_close": 3
+    "publication_unverified_before_close": 3,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -82,6 +83,38 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "68095e2cdde0b9912869a89e",
+      "code": "002627",
+      "roles": [
+        "technical"
+      ],
+      "check_day": "2026-12-30",
+      "issued_at": "2026-12-29T21:06:39+08:00",
+      "quote_asof": "2026-12-29T15:00:00+08:00",
+      "phase": "evening",
+      "relation": "below",
+      "price": 6.84,
+      "high": null,
+      "etf_context": "mixed",
+      "reference_price": 6.76,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-30T11:15:00+08:00",
+        "buy_low": 6.72,
+        "buy_high": 6.82,
+        "reduce_low": 7.34,
+        "reduce_high": 7.44,
+        "stop": 6.56,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "首个完全在窗内的15分钟回踩收阳，原带内，同窗量至少1.2倍，旅游ETF与峨眉山A、曲江文旅同步转强，公告权益核清，确认后仍有原带内可成交价格。先触6.56或缺证、过窗放弃，不加仓。",
+        "exit_rule": "可卖仓触6.56评估退出，7.21起保护只升，7.34至7.44遇阻且完成15分钟收回7.34以下减1/3，三日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/29/evening.json",
+      "source_sha256": "2bb79efb9ee619fc66df54694056733207234dcc49673209421c7fe5550cf5f8",
+      "seen_at": "2026-12-29T21:07:08.007857+08:00"
+    },
     {
       "signal_id": "8d148633913248a8b3ebf365",
       "code": "002270",
@@ -1210,55 +1243,6 @@
       "outcome": {
         "status": "hit",
         "close": 12.9,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "69466294f6c42c324e539504",
-      "code": "600988",
-      "roles": [
-        "comprehensive"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-26T21:08:50+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "evening",
-      "relation": "between",
-      "price": 34.9,
-      "high": 36.4,
-      "etf_context": "mixed",
-      "reference_price": 35.3,
-      "plan": {
-        "action": "wait",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": 36.2,
-        "reduce_high": 36.4,
-        "stop": 34.15,
-        "profit_target": null,
-        "reduce_fraction": 0.3333333333333333,
-        "entry_rule": "26日买窗到期。27日先等完成15分钟收回36.40元、黄金股ETF与同业同步走强，届时再评，新买区空缺。",
-        "exit_rule": "27日已有可卖仓触36.20–36.40元后首根完成15分钟收<36.20元减1/3，完成15分钟收<34.15元退出。完成15分钟收≥36.40元后保护上移至35.60元，守线且无减仓信号续持。"
-      },
-      "source": "reports/forecasts/2026/11/26/evening.json",
-      "source_sha256": "56c1081334adf185704af82952d48c65d5fcff8ca47c1da09f218fdd1f8238e4",
-      "seen_at": "2026-11-26T21:09:15.601738+08:00",
-      "outcome": {
-        "status": "miss",
-        "close": 37.6,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
