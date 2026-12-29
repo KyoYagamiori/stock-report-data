@@ -1,11 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-28T15:32:55.873592+08:00",
-  "total_calls": 58,
+  "generated_at": "2026-12-29T09:57:52.252894+08:00",
+  "total_calls": 59,
   "statuses": {
     "hit": 33,
     "miss": 22,
-    "publication_unverified_before_close": 3
+    "publication_unverified_before_close": 3,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -77,6 +78,38 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "8d148633913248a8b3ebf365",
+      "code": "002270",
+      "roles": [
+        "technical"
+      ],
+      "check_day": "2026-12-29",
+      "issued_at": "2026-12-29T09:57:19+08:00",
+      "quote_asof": "2026-12-28T15:00:00+08:00",
+      "phase": "early",
+      "relation": "below",
+      "price": 20.36,
+      "high": null,
+      "etf_context": "weak",
+      "reference_price": 20.18,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-29T11:15:00+08:00",
+        "buy_low": 20.15,
+        "buy_high": 20.2,
+        "reduce_low": 20.94,
+        "reduce_high": 21.19,
+        "stop": 19.83,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "承接28日晚原案。先核保护位，完整15分钟回踩收阳、同窗量1.2倍、同业转强、公告权益核清，确认后仍有带内报价，缺证放弃，不加仓。",
+        "exit_rule": "仅可卖仓触保护评估退出，20.76起保护只升，减仓区遇阻15分钟收回下沿以下试减1/3。"
+      },
+      "source": "reports/forecasts/2026/12/29/early.json",
+      "source_sha256": "2245167bed322cf0f23593d95ab325991b8942ca87debef1bd50211ec49e4788",
+      "seen_at": "2026-12-29T09:57:52.252894+08:00"
+    },
     {
       "signal_id": "c7fe647952e7b949bf106e85",
       "code": "688586",
@@ -1205,55 +1238,6 @@
       "outcome": {
         "status": "miss",
         "close": 37.6,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "aca529c1d880d8071ea07961",
-      "code": "601838",
-      "roles": [
-        "technical"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-26T21:08:50+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "evening",
-      "relation": "between",
-      "price": 21.03,
-      "high": 21.35,
-      "etf_context": "supportive",
-      "reference_price": 21.3,
-      "plan": {
-        "action": "wait",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": 20.99,
-        "buy_high": 21.02,
-        "reduce_low": 21.25,
-        "reduce_high": 21.3,
-        "stop": 20.88,
-        "profit_target": 21.3,
-        "reduce_fraction": 0.3333333333333333,
-        "entry_rule": "27日09:45–11:15先回踩20.99–21.07元且守20.88元，之后完成15分钟收≥21.08元、量≥前日同段1.2倍，512800跑赢510300，才看二次回踩20.99–21.02元。超价、破20.88元或过窗放弃。",
-        "exit_rule": "已有可卖仓触21.25–21.30元后首根完成15分钟收<21.25元减1/3，完成15分钟收<20.88元退出。完成15分钟收≥21.30元后保护上移至21.02元，守线且无减仓信号续持。"
-      },
-      "source": "reports/forecasts/2026/11/26/evening.json",
-      "source_sha256": "56c1081334adf185704af82952d48c65d5fcff8ca47c1da09f218fdd1f8238e4",
-      "seen_at": "2026-11-26T21:09:15.601738+08:00",
-      "outcome": {
-        "status": "miss",
-        "close": 21.02,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
