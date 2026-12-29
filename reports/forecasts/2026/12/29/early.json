@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "issued_at": "2026-12-29T09:57:19.000+08:00",
+  "calls": [
+    {
+      "code": "002270",
+      "roles": [
+        "technical"
+      ],
+      "check_day": "2026-12-29",
+      "quote_asof": "2026-12-28T15:00:00+08:00",
+      "reference_price": 20.18,
+      "relation": "below",
+      "price": 20.36,
+      "etf_context": "weak",
+      "plan": {
+        "action": "wait",
+        "valid_from": "2026-12-29T09:50:00+08:00",
+        "valid_until": "2026-12-29T11:15:00+08:00",
+        "buy_low": 20.15,
+        "buy_high": 20.2,
+        "entry_checks": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 20.15,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "entry_rule": "承接28日晚原案。先核保护位，完整15分钟回踩收阳、同窗量1.2倍、同业转强、公告权益核清，确认后仍有带内报价，缺证放弃，不加仓。",
+        "stop": 19.83,
+        "reduce_low": 20.94,
+        "reduce_high": 21.19,
+        "reduce_fraction": 0.3333333333333333,
+        "exit_rule": "仅可卖仓触保护评估退出，20.76起保护只升，减仓区遇阻15分钟收回下沿以下试减1/3。"
+      }
+    }
+  ]
+}
