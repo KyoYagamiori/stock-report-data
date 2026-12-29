@@ -1,51 +1,33 @@
 {
   "calendar": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "is_trading_day": true,
     "latest_completed_trading_day": "2026-12-29",
-    "next_trading_day": "2026-12-30",
+    "next_trading_day": "2026-12-31",
     "source": "AKShare tool_trade_date_hist_sina"
   },
-  "generated_at": "2026-12-29T23:56:02+08:00",
+  "generated_at": "2026-12-30T04:05:54+08:00",
   "health": {
     "last_attempt": {
       "blocking_reasons": [],
-      "finished_at": "2026-12-29T23:56:02+08:00",
-      "planned_at": "2026-12-29T23:56:00+08:00",
+      "finished_at": "2026-12-30T04:05:54+08:00",
+      "planned_at": "2026-12-30T04:05:00+08:00",
       "published": true,
       "quality_grade": "B",
       "reason": "published",
-      "report_cycle": "2026-12-29-evening",
-      "report_date": "2026-12-29",
-      "snapshot_id": "20261229-2356-evening-full-52556902807",
-      "snapshot_type": "evening",
-      "started_at": "2026-12-29T23:56:02+08:00",
+      "report_cycle": "2026-12-30-early",
+      "report_date": "2026-12-30",
+      "snapshot_id": "20261230-0405-early-full-52602294382",
+      "snapshot_type": "early",
+      "started_at": "2026-12-30T04:05:54+08:00",
       "status": "published"
     },
     "last_grade_a_at": "2026-12-29T06:59:51+08:00",
-    "last_grade_b_at": "2026-12-29T23:56:02+08:00",
+    "last_grade_b_at": "2026-12-30T04:05:54+08:00",
     "latest_run": "output/health/latest_run.json"
   },
   "report_readiness": {
     "early": {
-      "collection_mode": "live_or_latest_completed",
-      "missing_core_fields": [],
-      "missing_optional_fields": [],
-      "point_in_time_recovered": false,
-      "quality_grade": "A",
-      "quality_profile": "trading_preopen",
-      "reasons": [
-        "quality profile thresholds met for grade A",
-        "indices coverage 3/3",
-        "core coverage 11/11"
-      ],
-      "schedule_delay_minutes": 0.85,
-      "selected_file": "output/archive/2026/12/29/early/20261229-0659-early-full-52403370095.json",
-      "selected_snapshot_id": "20261229-0659-early-full-52403370095",
-      "sha256": "16139a8887753c1b12fe23d40b38ebb0f5ca8a11dadc045cfbdd4e39b2abf838",
-      "status": "ready_a"
-    },
-    "evening": {
       "collection_mode": "live_or_latest_completed",
       "missing_core_fields": [],
       "missing_optional_fields": [
@@ -54,39 +36,43 @@
       ],
       "point_in_time_recovered": false,
       "quality_grade": "B",
-      "quality_profile": "trading_evening",
-      "reasons": [
-        "verified same-day B-grade close snapshot"
-      ],
-      "schedule_delay_minutes": 0.03,
-      "selected_file": "output/archive/2026/12/29/evening/20261229-2356-evening-full-52556902807.json",
-      "selected_snapshot_id": "20261229-2356-evening-full-52556902807",
-      "sha256": "0c0eb3873b5f2791f297ddd6460b843bbc7d9926fa57ac5799a08f0685162ec9",
-      "status": "ready_b"
-    },
-    "noon": {
-      "collection_mode": "historical_point_in_time_recovery",
-      "missing_core_fields": [],
-      "missing_optional_fields": [
-        "002396:quote",
-        "total_turnover",
-        "market_breadth",
-        "sectors_top",
-        "sectors_bottom"
-      ],
-      "point_in_time_recovered": true,
-      "quality_grade": "B",
-      "quality_profile": "trading_noon",
+      "quality_profile": "trading_preopen",
       "reasons": [
         "quality profile thresholds met for grade B",
-        "indices coverage 2/3",
+        "indices coverage 3/3",
         "core coverage 11/11"
       ],
-      "schedule_delay_minutes": 481.05,
-      "selected_file": "output/archive/2026/12/29/noon/20261229-1135-noon-full-52511242436.json",
-      "selected_snapshot_id": "20261229-1135-noon-full-52511242436",
-      "sha256": "190e6e43338e88049b3019d39c502825d94ab15c59dc1a90115fbca857857f2e",
+      "schedule_delay_minutes": 0.9,
+      "selected_file": "output/archive/2026/12/30/early/20261230-0405-early-full-52602294382.json",
+      "selected_snapshot_id": "20261230-0405-early-full-52602294382",
+      "sha256": "664c4cdcd632099afbd40d860d4db5ca92c05db1a5056d57549125ff0da31570",
       "status": "ready_b"
+    },
+    "evening": {
+      "missing_core_fields": [],
+      "missing_optional_fields": [],
+      "quality_grade": null,
+      "quality_profile": null,
+      "reasons": [
+        "stale report cycle 2026-12-29-evening; expected 2026-12-30-evening"
+      ],
+      "selected_file": null,
+      "selected_snapshot_id": null,
+      "sha256": null,
+      "status": "not_ready"
+    },
+    "noon": {
+      "missing_core_fields": [],
+      "missing_optional_fields": [],
+      "quality_grade": null,
+      "quality_profile": null,
+      "reasons": [
+        "stale report cycle 2026-12-29-noon; expected 2026-12-30-noon"
+      ],
+      "selected_file": null,
+      "selected_snapshot_id": null,
+      "sha256": null,
+      "status": "not_ready"
     }
   },
   "schema_version": "1.6.1",
@@ -127,28 +113,31 @@
     "early": {
       "collection_mode": "live_or_latest_completed",
       "core_effective_count": 11,
-      "effective_field_count": 51,
+      "effective_field_count": 46,
       "latest_alias": "output/latest/early/report_data_compact.json",
       "market_asof": null,
-      "market_date": "2026-12-28",
+      "market_date": "2026-12-29",
       "missing_core_fields": [],
-      "missing_optional_fields": [],
+      "missing_optional_fields": [
+        "total_turnover",
+        "market_breadth"
+      ],
       "point_in_time_recovered": false,
-      "published_at": "2026-12-29T06:59:51+08:00",
-      "quality_grade": "A",
+      "published_at": "2026-12-30T04:05:54+08:00",
+      "quality_grade": "B",
       "quality_profile": "trading_preopen",
       "quality_reasons": [
-        "quality profile thresholds met for grade A",
+        "quality profile thresholds met for grade B",
         "indices coverage 3/3",
         "core coverage 11/11"
       ],
-      "quote_time_max": "2026-12-28T15:28:15+08:00",
-      "report_cycle": "2026-12-29-early",
-      "schedule_delay_minutes": 0.85,
+      "quote_time_max": "2026-12-29T15:36:00+08:00",
+      "report_cycle": "2026-12-30-early",
+      "schedule_delay_minutes": 0.9,
       "schema_version": "1.6.1",
-      "selected_file": "output/archive/2026/12/29/early/20261229-0659-early-full-52403370095.json",
-      "selected_snapshot_id": "20261229-0659-early-full-52403370095",
-      "sha256": "16139a8887753c1b12fe23d40b38ebb0f5ca8a11dadc045cfbdd4e39b2abf838",
+      "selected_file": "output/archive/2026/12/30/early/20261230-0405-early-full-52602294382.json",
+      "selected_snapshot_id": "20261230-0405-early-full-52602294382",
+      "sha256": "664c4cdcd632099afbd40d860d4db5ca92c05db1a5056d57549125ff0da31570",
       "snapshot_type": "early",
       "suitable_reports": [
         "early"
