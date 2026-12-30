@@ -1,11 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-30T15:56:13.914627+08:00",
-  "total_calls": 60,
+  "generated_at": "2026-12-30T21:07:18.332178+08:00",
+  "total_calls": 61,
   "statuses": {
     "hit": 35,
     "miss": 22,
-    "publication_unverified_before_close": 3
+    "publication_unverified_before_close": 3,
+    "pending": 1
   },
   "model": {
     "state": "shadow_calibration",
@@ -86,6 +87,39 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "70d0b98586c631fd0d28aa36",
+      "code": "301638",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-31",
+      "issued_at": "2026-12-30T21:06:48+08:00",
+      "quote_asof": "2026-12-30T15:00:00+08:00",
+      "phase": "evening",
+      "relation": "below",
+      "price": 19.46,
+      "high": null,
+      "etf_context": "weak",
+      "reference_price": 19.02,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "buy_low": 18.76,
+        "buy_high": 19.22,
+        "reduce_low": 20.54,
+        "reduce_high": 21.0,
+        "stop": 18.56,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "首个完整在窗内的15分钟线最早10:15，低点高于18.56且不高于18.76，收阳回18.76至19.22，量达上一交易日同窗1.2倍，电网设备ETF和两同业同窗均收阳，公告权益核清，确认后仍在原带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+        "exit_rule": "已有可卖仓触18.56评估退出，20.21起保护只升。20.54至21遇阻且15分钟收在20.54下试减1/3，三日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/30/evening.json",
+      "source_sha256": "a93878469b30aaa029dfbbace4e8fa74003e921350f80d2a8b8ff50489156b37",
+      "seen_at": "2026-12-30T21:07:18.332178+08:00"
+    },
     {
       "signal_id": "68095e2cdde0b9912869a89e",
       "code": "002627",
@@ -1214,55 +1248,6 @@
       "outcome": {
         "status": "miss",
         "close": 21.02,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "2fa8a077b91cb16f8dd3482f",
-      "code": "002043",
-      "roles": [
-        "vcp"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-27T09:03:34+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "early",
-      "relation": "below",
-      "price": 12.97,
-      "high": null,
-      "etf_context": "unknown",
-      "reference_price": 12.74,
-      "plan": {
-        "action": "avoid",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": null,
-        "reduce_high": null,
-        "stop": 12.15,
-        "profit_target": null,
-        "reduce_fraction": null,
-        "entry_rule": "仅观察。26日15:00枢纽13.65元，全天量0.73倍基线，待27日完成日线核放量及延伸。原后端观察合约至12月1日15:00。",
-        "exit_rule": ""
-      },
-      "source": "reports/forecasts/2026/11/27/early.json",
-      "source_sha256": "8f9981862dab16b6feda011d75e35d0c5b105e9ce68a20eace7effd1810444ae",
-      "seen_at": "2026-11-27T09:03:56.031029+08:00",
-      "outcome": {
-        "status": "hit",
-        "close": 12.9,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
