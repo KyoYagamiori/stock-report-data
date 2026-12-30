@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "issued_at": "2026-12-30T21:06:48.000+08:00",
+  "calls": [
+    {
+      "code": "301638",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-31",
+      "quote_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 19.02,
+      "relation": "below",
+      "price": 19.46,
+      "etf_context": "weak",
+      "plan": {
+        "action": "wait",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "buy_low": 18.76,
+        "buy_high": 19.22,
+        "entry_checks": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 18.76,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "sector_etf": "159326",
+        "peer_codes": [
+          "600406",
+          "600131"
+        ],
+        "entry_rule": "首个完整在窗内的15分钟线最早10:15，低点高于18.56且不高于18.76，收阳回18.76至19.22，量达上一交易日同窗1.2倍，电网设备ETF和两同业同窗均收阳，公告权益核清，确认后仍在原带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+        "stop": 18.56,
+        "reduce_low": 20.54,
+        "reduce_high": 21,
+        "reduce_fraction": 0.3333333333333333,
+        "exit_rule": "已有可卖仓触18.56评估退出，20.21起保护只升。20.54至21遇阻且15分钟收在20.54下试减1/3，三日未推进复核。"
+      }
+    }
+  ]
+}
