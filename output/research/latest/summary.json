@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T16:02:46.578627+08:00",
+  "generated_at": "2026-12-31T16:06:33.886864+08:00",
   "experiment_id": "boll_multisetup_v2_20261103",
   "mode": "shadow",
   "production_strategy": "boll_v1",
-  "new_shadow_episodes": 0,
+  "new_shadow_episodes": 48,
   "report_import": {
     "new_contracts": 0,
     "new_legacy_observations": 0,
@@ -295,8 +295,8 @@
       }
     ]
   },
-  "episode_count": 999,
-  "feature_sessions": 20,
+  "episode_count": 1047,
+  "feature_sessions": 21,
   "required_shadow_sessions": 20,
   "activation_status": "blocked_pending_qualified_history_benchmarks_and_manual_review",
   "readiness": {
@@ -308,11 +308,42 @@
     "production_activation": false,
     "pilot_model": "trained_pilot_only"
   },
-  "screen_source": null,
-  "research_shadow": null,
-  "data_errors": [
-    "research_daily_unavailable:2026-12-31:['completed_store_missing_for_market_date:2026-12-31']"
-  ],
+  "screen_source": {
+    "market_date": "2026-12-31",
+    "phase": "close",
+    "run_id": "20261231T160340-close",
+    "selected_file": "output/boll/archive/2026-12-31/20261231T160340-close/screen.json",
+    "candidate_file": "output/boll/archive/2026-12-31/20261231T160340-close/candidates.json",
+    "sha256": "85da192b48a9d6941bbb5999be4a443dd239609d1468af06280f55afd658c064",
+    "technical_screen_complete": true,
+    "unresolved_count": 0,
+    "published_at": "2026-12-31T16:05:11.553877+08:00",
+    "report_date": "2026-12-31",
+    "universe_count": 5225,
+    "status_counts": {
+      "screened": 4986,
+      "excluded": 239
+    },
+    "universe_current": true
+  },
+  "research_shadow": {
+    "selected_file": "output/boll/archive/2026-12-31/20261231T160340-close/research_shadow.json",
+    "sha256": "1e22af0183ec5507ad9b6e3eff8b222486ba32b861f831698a670cd818f2fb47",
+    "reader_file": "output/boll/archive/2026-12-31/20261231T160340-close/research_queue.json",
+    "reader_sha256": "3604d1d73f0b08be95992f90566134aea4ab0366879c8a25d972ebf463e576b2",
+    "mode": "shadow",
+    "feature_version": "boll_context_atr_v2",
+    "evaluated_count": 5225,
+    "feature_available_count": 4986,
+    "pool_counts": {
+      "squeeze_breakout": 20,
+      "trend_pullback": 20,
+      "trend_repair": 20
+    },
+    "entry_qualified_count": 0,
+    "activation_status": "blocked_pending_historical_out_of_sample_and_20_session_shadow_review"
+  },
+  "data_errors": [],
   "noon_baseline": {
     "status": "recorded",
     "market_date": "2026-12-31",
@@ -330,7 +361,7 @@
       "statistical_note": "Overlapping stocks/dates are correlated; raw episodes are not independent trials."
     },
     "shadow": {
-      "episodes": 974,
+      "episodes": 1022,
       "t_plus_3_matured": 377,
       "distinct_entry_dates": 7,
       "average_net_return_pct": -4.233264213696575,
