@@ -1,12 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-30T21:07:18.332178+08:00",
-  "total_calls": 61,
+  "generated_at": "2026-12-31T10:01:03.074815+08:00",
+  "total_calls": 62,
   "statuses": {
     "hit": 35,
     "miss": 22,
     "publication_unverified_before_close": 3,
-    "pending": 1
+    "pending": 2
   },
   "model": {
     "state": "shadow_calibration",
@@ -87,6 +87,39 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "059debd54fcf48635eb0ceca",
+      "code": "301638",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-31",
+      "issued_at": "2026-12-31T10:00:32+08:00",
+      "quote_asof": "2026-12-30T15:00:00+08:00",
+      "phase": "early",
+      "relation": "below",
+      "price": 19.46,
+      "high": null,
+      "etf_context": "weak",
+      "reference_price": 19.02,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "buy_low": 18.76,
+        "buy_high": 19.22,
+        "reduce_low": 20.54,
+        "reduce_high": 21.0,
+        "stop": 18.56,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "首个完整在窗内的15分钟线最早10:15，低点高于18.56且不高于18.76，收阳回18.76至19.22，量达上一交易日同窗1.2倍，电网设备ETF和两同业同窗均收阳，公告权益核清，确认后仍在原带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+        "exit_rule": "已有可卖仓触18.56评估退出，20.21起保护只升。20.54至21遇阻且15分钟收在20.54下试减1/3，三日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/31/early.json",
+      "source_sha256": "f5fa7d937b2f1f21284f9374f785864a482899deef727d5e30efc82a183de73c",
+      "seen_at": "2026-12-31T10:01:03.074815+08:00"
+    },
     {
       "signal_id": "70d0b98586c631fd0d28aa36",
       "code": "301638",
@@ -1199,55 +1232,6 @@
       "outcome": {
         "status": "miss",
         "close": 37.6,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "84d778c7ed1d876c88adf370",
-      "code": "601838",
-      "roles": [
-        "technical"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-27T09:03:34+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "early",
-      "relation": "between",
-      "price": 21.03,
-      "high": 21.35,
-      "etf_context": "supportive",
-      "reference_price": 21.3,
-      "plan": {
-        "action": "wait",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": 20.99,
-        "buy_high": 21.02,
-        "reduce_low": 21.25,
-        "reduce_high": 21.3,
-        "stop": 20.88,
-        "profit_target": 21.3,
-        "reduce_fraction": 0.3333333333333333,
-        "entry_rule": "27日09:45–11:15先回踩20.99–21.07元且守20.88元，之后完成15分钟收≥21.08元、量≥前日同段1.2倍，512800跑赢510300，才看二次回踩20.99–21.02元。超价、破20.88元或过窗放弃。",
-        "exit_rule": "已有可卖仓触21.25–21.30元后首根完成15分钟收<21.25元减1/3，完成15分钟收<20.88元退出。完成15分钟收≥21.30元后保护上移至21.02元，守线且无减仓信号续持。"
-      },
-      "source": "reports/forecasts/2026/11/27/early.json",
-      "source_sha256": "8f9981862dab16b6feda011d75e35d0c5b105e9ce68a20eace7effd1810444ae",
-      "seen_at": "2026-11-27T09:03:56.031029+08:00",
-      "outcome": {
-        "status": "miss",
-        "close": 21.02,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
