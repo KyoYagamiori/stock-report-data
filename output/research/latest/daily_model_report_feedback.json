@@ -1,12 +1,12 @@
 {
   "version": "public_close_plan_calibration_v1",
-  "generated_at": "2026-12-31T10:01:03.074815+08:00",
-  "total_calls": 62,
+  "generated_at": "2026-12-31T12:46:41.649280+08:00",
+  "total_calls": 63,
   "statuses": {
     "hit": 35,
     "miss": 22,
     "publication_unverified_before_close": 3,
-    "pending": 2
+    "pending": 3
   },
   "model": {
     "state": "shadow_calibration",
@@ -87,6 +87,39 @@
   ],
   "history_error": null,
   "recent_calls": [
+    {
+      "signal_id": "7e058a96f7be01960f100ec6",
+      "code": "301638",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "check_day": "2026-12-31",
+      "issued_at": "2026-12-31T12:46:12+08:00",
+      "quote_asof": "2026-12-31T11:30:00+08:00",
+      "phase": "noon",
+      "relation": "above",
+      "price": 19.46,
+      "high": null,
+      "etf_context": "supportive",
+      "reference_price": 19.7,
+      "plan": {
+        "action": "hold",
+        "valid_until": "2026-12-31T15:00:00+08:00",
+        "buy_low": null,
+        "buy_high": null,
+        "reduce_low": 20.54,
+        "reduce_high": 21.0,
+        "stop": 18.56,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "仅已有可卖仓防守。原买窗09:50—11:15未触发且已过期，下午不开仓、不加仓，不重置原计划。电网ETF仅核至11:15。",
+        "exit_rule": "触18.56评估退出，20.21起保护只升，20.54至21.00遇阻且15分钟收回20.54下方试减1/3，三日未推进复核。"
+      },
+      "source": "reports/forecasts/2026/12/31/noon.json",
+      "source_sha256": "8e3783b8464837a186c9a7afa711d3ac793667d2a983036910a8a1cd38c87770",
+      "seen_at": "2026-12-31T12:46:41.649280+08:00"
+    },
     {
       "signal_id": "059debd54fcf48635eb0ceca",
       "code": "301638",
@@ -1183,55 +1216,6 @@
       "outcome": {
         "status": "miss",
         "close": 34.7,
-        "settled_at": "2026-11-27T16:54:17.352170+08:00",
-        "source": {
-          "file": "output/boll/bootstrap/history.jsonl.gz",
-          "sha256": "b276a9ffe50be380899001f91a2d358bf56d6c75e916d3b99c7a9483cc92e96d",
-          "market_date": "2026-11-27",
-          "codes": 5223,
-          "bars": 934848,
-          "earliest_bar": "2025-11-20",
-          "latest_bar": "2026-11-27",
-          "requested_codes": 5,
-          "available_requested_codes": 5,
-          "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
-        }
-      }
-    },
-    {
-      "signal_id": "2fa978c99372196be9eda63e",
-      "code": "600988",
-      "roles": [
-        "comprehensive"
-      ],
-      "check_day": "2026-11-27",
-      "issued_at": "2026-11-27T09:03:34+08:00",
-      "quote_asof": "2026-11-26T15:00:00+08:00",
-      "phase": "early",
-      "relation": "between",
-      "price": 34.9,
-      "high": 36.4,
-      "etf_context": "mixed",
-      "reference_price": 35.3,
-      "plan": {
-        "action": "wait",
-        "valid_until": "2026-11-27T15:00:00+08:00",
-        "buy_low": null,
-        "buy_high": null,
-        "reduce_low": 36.2,
-        "reduce_high": 36.4,
-        "stop": 34.15,
-        "profit_target": null,
-        "reduce_fraction": 0.3333333333333333,
-        "entry_rule": "26日买窗到期。27日先等完成15分钟收回36.40元、黄金股ETF与同业同步走强，届时再评，新买区空缺。",
-        "exit_rule": "27日已有可卖仓触36.20–36.40元后首根完成15分钟收<36.20元减1/3，完成15分钟收<34.15元退出。完成15分钟收≥36.40元后保护上移至35.60元，守线且无减仓信号续持。"
-      },
-      "source": "reports/forecasts/2026/11/27/early.json",
-      "source_sha256": "8f9981862dab16b6feda011d75e35d0c5b105e9ce68a20eace7effd1810444ae",
-      "seen_at": "2026-11-27T09:03:56.031029+08:00",
-      "outcome": {
-        "status": "miss",
-        "close": 37.6,
         "settled_at": "2026-11-27T16:54:17.352170+08:00",
         "source": {
           "file": "output/boll/bootstrap/history.jsonl.gz",
