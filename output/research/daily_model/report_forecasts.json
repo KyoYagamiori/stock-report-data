@@ -30,7 +30,8 @@
     "reports/forecasts/2026/12/29/evening.json": "2bb79efb9ee619fc66df54694056733207234dcc49673209421c7fe5550cf5f8",
     "reports/forecasts/2026/12/30/evening.json": "a93878469b30aaa029dfbbace4e8fa74003e921350f80d2a8b8ff50489156b37",
     "reports/forecasts/2026/12/31/early.json": "f5fa7d937b2f1f21284f9374f785864a482899deef727d5e30efc82a183de73c",
-    "reports/forecasts/2026/12/31/noon.json": "8e3783b8464837a186c9a7afa711d3ac793667d2a983036910a8a1cd38c87770"
+    "reports/forecasts/2026/12/31/noon.json": "8e3783b8464837a186c9a7afa711d3ac793667d2a983036910a8a1cd38c87770",
+    "reports/forecasts/2026/12/31/evening.json": "c0b82c1fd36db74547985ef43b16229010aa23df5321063bb4345e45ad65c3a7"
   },
   "calls": {
     "6ce9b68e6801c4205ee2dd35": {
@@ -3112,6 +3113,38 @@
           "role": "live_features_and_forward_price_labels_not_multiyear_independent_training_history"
         }
       }
+    },
+    "af7ca48d743214080659ca5c": {
+      "signal_id": "af7ca48d743214080659ca5c",
+      "code": "002339",
+      "roles": [
+        "technical"
+      ],
+      "check_day": "2027-01-04",
+      "issued_at": "2026-12-31T21:09:32+08:00",
+      "quote_asof": "2026-12-31T15:00:00+08:00",
+      "phase": "evening",
+      "relation": "above",
+      "price": 6.52,
+      "high": null,
+      "etf_context": "mixed",
+      "reference_price": 6.66,
+      "plan": {
+        "action": "wait",
+        "valid_until": "2027-01-04T11:15:00+08:00",
+        "buy_low": 6.52,
+        "buy_high": 6.66,
+        "reduce_low": 7.56,
+        "reduce_high": 7.67,
+        "stop": 6.21,
+        "profit_target": null,
+        "reduce_fraction": 0.3333333333333333,
+        "entry_rule": "首个窗内完整15分钟线最早10:15，低点高于6.21且不高于6.52，收阳回6.52—6.66，量达12月31日同窗1.2倍，电网设备ETF与两同业同窗收阳，公告权益核清，确认后仍在带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+        "exit_rule": "仅已有可卖仓触6.21评估退出，按6.66模拟7.335起抬保不下移，7.56—7.67遇阻且15分钟收回7.56下方试减1/3，3日未推进复核。当日新买当日不卖。"
+      },
+      "source": "reports/forecasts/2026/12/31/evening.json",
+      "source_sha256": "c0b82c1fd36db74547985ef43b16229010aa23df5321063bb4345e45ad65c3a7",
+      "seen_at": "2026-12-31T21:10:38.551692+08:00"
     }
   }
 }
