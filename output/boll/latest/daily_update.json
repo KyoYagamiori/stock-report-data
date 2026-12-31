@@ -1,56 +1,27 @@
 {
   "schema_version": "1.1",
   "report_date": "2026-12-31",
-  "expected_market_date": "2026-12-30",
+  "expected_market_date": "2026-12-31",
   "is_trading_day": true,
-  "checked_at": "2026-12-31T14:54:13.863782+08:00",
-  "status": "updated",
+  "checked_at": "2026-12-31T15:30:44.603998+08:00",
+  "status": "incomplete",
   "attempts": [
     {
       "attempt": 1,
-      "run_id": "20261231T145249-early",
-      "technical_screen_complete": true,
-      "unresolved_count": 0
+      "run_id": "20261231T152647-close",
+      "technical_screen_complete": false,
+      "unresolved_count": 1
+    },
+    {
+      "attempt": 2,
+      "run_id": "20261231T152856-close",
+      "technical_screen_complete": false,
+      "unresolved_count": 1
     }
   ],
-  "accepted": true,
-  "reasons": [],
-  "market_date": "2026-12-30",
-  "screen_file": "output/boll/archive/2026-12-30/20261231T145249-early/screen.json",
-  "candidate_file": "output/boll/archive/2026-12-30/20261231T145249-early/candidates.json",
-  "run_id": "20261231T145249-early",
-  "published_at": "2026-12-31T14:54:11.782460+08:00",
-  "phase": "early",
-  "market_cutoff": "2026-12-30T15:00:00+08:00",
-  "sha256": "f87d139cbe48f3b7fa53b1af7664edabb979f56ec3bb0153234899395b51dcd6",
-  "candidate_sha256": "1002bd4838b8acba7d533da32bb0dba5962b254f38b178fe86877ea385f64d75",
-  "record_shards_verified": 53,
-  "universe_count": 5225,
-  "status_counts": {
-    "screened": 4986,
-    "excluded": 239
-  },
-  "unresolved_count": 0,
-  "universe_current": true,
-  "technical_screen_complete": true,
-  "sha256_verified": true,
-  "daily_pointer": {
-    "market_date": "2026-12-30",
-    "phase": "early",
-    "run_id": "20261231T145249-early",
-    "selected_file": "output/boll/archive/2026-12-30/20261231T145249-early/screen.json",
-    "candidate_file": "output/boll/archive/2026-12-30/20261231T145249-early/candidates.json",
-    "sha256": "f87d139cbe48f3b7fa53b1af7664edabb979f56ec3bb0153234899395b51dcd6",
-    "technical_screen_complete": true,
-    "unresolved_count": 0,
-    "published_at": "2026-12-31T14:54:11.782460+08:00",
-    "report_date": "2026-12-31",
-    "universe_count": 5225,
-    "status_counts": {
-      "screened": 4986,
-      "excluded": 239
-    },
-    "universe_current": true
-  },
+  "accepted": false,
+  "reasons": [
+    "completed_store_missing_for_market_date:2026-12-31"
+  ],
   "policy": "Daily acceptance is required. Non-trading days retain the last completed session; never relabel old prices as new."
 }
