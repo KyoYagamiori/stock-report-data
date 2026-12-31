@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "status": "evidence_gap",
+  "trade_date": "2026-12-31",
+  "baseline_date": "2026-12-30",
+  "phase": "live",
+  "market_cutoff": "2026-12-31T15:00:00+08:00",
+  "published_at": "2026-12-31T15:27:39.795483+08:00",
+  "calendar_source": "AKShare tool_trade_date_hist_sina",
+  "plan_source": {
+    "file": "output/boll/archive/2026-12-30/20261230T155307-close/entry_plans.json",
+    "sha256": "1876c5cbb6c0f7516d4cf9958363931c9fe68ff755e5303974dcfe8f3f48ab0b",
+    "market_date": "2026-12-30",
+    "target_trade_date": "2026-12-31",
+    "published_at": "2026-12-30T15:54:54.869975+08:00",
+    "conditional_count": 32
+  },
+  "requested_plans": [
+    {
+      "code": "301638",
+      "check_day": "2026-12-31",
+      "roles": [
+        "comprehensive",
+        "technical"
+      ],
+      "first_issued_at": "2026-12-30T21:06:48+08:00",
+      "original_from": "2026-12-31T09:50:00+08:00",
+      "original_until": "2026-12-31T11:15:00+08:00",
+      "buy_low": 18.76,
+      "buy_high": 19.22,
+      "stop": 18.56,
+      "entry_rule": "首个完整在窗内的15分钟线最早10:15，低点高于18.56且不高于18.76，收阳回18.76至19.22，量达上一交易日同窗1.2倍，电网设备ETF和两同业同窗均收阳，公告权益核清，确认后仍在原带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+      "source_file": "reports/forecasts/2026/12/30/evening.json",
+      "source_sha256": "a93878469b30aaa029dfbbace4e8fa74003e921350f80d2a8b8ff50489156b37",
+      "entry_checks": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 18.76,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "sector_etf": "159326",
+      "peer_codes": [
+        "600406",
+        "600131"
+      ],
+      "status": "expired",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "stop_below": 18.56,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 18.76,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "evidence_origin": "original_public_plan"
+    },
+    {
+      "code": "603658",
+      "name": "安图生物",
+      "roles": [
+        "vcp"
+      ],
+      "valid_from": "2026-12-31T09:30:00+08:00",
+      "valid_until": "2026-12-31T15:00:00+08:00",
+      "pivot": 41.39,
+      "invalidation_below": 39.71,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 41.4,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 39.47,
+        "initial_risk_per_share": 1.9299999999999997,
+        "initial_risk_pct": 4.66183574879227,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": 41.39,
+        "initial_atr": 0.9554999999999996,
+        "profit_protection_arms_at": 44.295,
+        "partial_profit_at": 45.26,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit"
+      },
+      "confirmation": null,
+      "evidence_origin": "completed_daily_vcp_observation"
+    },
+    {
+      "code": "000928",
+      "name": "中钢国际",
+      "roles": [
+        "vcp"
+      ],
+      "valid_from": "2026-12-31T09:30:00+08:00",
+      "valid_until": "2026-12-31T15:00:00+08:00",
+      "pivot": 5.57,
+      "invalidation_below": 5.39,
+      "exit_plan": {
+        "status": "conditional_reference_plan",
+        "version": "risk_exit_20261113_v1",
+        "entry_price": 5.58,
+        "entry_date": null,
+        "price_basis": "same_basis_required_for_entry_structure_and_observation",
+        "entry_basis": "reference_only_not_a_recorded_fill",
+        "initial_stop": 5.35,
+        "initial_risk_per_share": 0.23000000000000043,
+        "initial_risk_pct": 4.121863799283162,
+        "entry_risk_acceptable": true,
+        "entry_decision": "risk_budget_review_required",
+        "pivot": 5.57,
+        "initial_atr": 0.12049999999999991,
+        "profit_protection_arms_at": 5.925,
+        "partial_profit_at": 6.04,
+        "partial_fraction_of_original": 0.3333333333333333,
+        "time_review_sessions": 3,
+        "policy": {
+          "initial_stop_buffer_atr": 0.25,
+          "maximum_initial_risk_pct": 8.0,
+          "protect_after_r": 1.5,
+          "partial_at_r": 2.0,
+          "partial_fraction": 0.3333333333333333,
+          "trailing_atr": 2.0,
+          "time_review_sessions": 3,
+          "minimum_progress_r": 0.5,
+          "time_stop_action": "review",
+          "early_pivot_failure_sessions": 3,
+          "pivot_failure_buffer_atr": 0.25,
+          "round_trip_cost_bps_assumption": 20.0,
+          "legacy_midline_rule_enabled": false
+        },
+        "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+        "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+        "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+        "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+        "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+        "legacy_midline_two_day_rule": "disabled_not_a_required_exit"
+      },
+      "confirmation": null,
+      "evidence_origin": "completed_daily_vcp_observation"
+    },
+    {
+      "code": "300378",
+      "name": "鼎捷数智",
+      "setup": "first_mid_retest",
+      "origin": "2026-12-21",
+      "trade_date": "2026-12-31",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "reference_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 36.21,
+      "buy_low": 34.85,
+      "buy_high": 35.75,
+      "stop_below": 34.2,
+      "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+      "last_completed_signal_low": 34.7,
+      "pressure_and_reduce_reference": 39.3,
+      "reduce_fraction": 0.3333333333333333,
+      "minimum_net_reward_to_risk": 2.01,
+      "atr20": 1.9665,
+      "relative_market_5d_pct": 1.0358878466090182,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 34.85,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "execution_status": "conditional_awaiting_tape_and_company_checks",
+      "roles": [
+        "technical"
+      ],
+      "evidence_origin": "completed_daily_plan"
+    },
+    {
+      "code": "688168",
+      "name": "安博通",
+      "setup": "fresh_mid_reclaim",
+      "origin": "2026-12-29",
+      "trade_date": "2026-12-31",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "reference_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 29.15,
+      "buy_low": 27.98,
+      "buy_high": 29.38,
+      "stop_below": 27.48,
+      "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+      "last_completed_signal_low": 28.19,
+      "pressure_and_reduce_reference": 33.95,
+      "reduce_fraction": 0.3333333333333333,
+      "minimum_net_reward_to_risk": 2.21,
+      "atr20": 2.807,
+      "relative_market_5d_pct": 14.118711501452562,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 27.98,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "execution_status": "conditional_awaiting_tape_and_company_checks",
+      "roles": [
+        "technical"
+      ],
+      "evidence_origin": "completed_daily_plan"
+    },
+    {
+      "code": "688702",
+      "name": "盛科通信",
+      "setup": "fresh_mid_reclaim",
+      "origin": "2026-12-30",
+      "trade_date": "2026-12-31",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "reference_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 222.1,
+      "buy_low": 218.6,
+      "buy_high": 224.93,
+      "stop_below": 207.75,
+      "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+      "last_completed_signal_low": 211.91,
+      "pressure_and_reduce_reference": 262.0,
+      "reduce_fraction": 0.3333333333333333,
+      "minimum_net_reward_to_risk": 2.0,
+      "atr20": 16.6375,
+      "relative_market_5d_pct": 10.962974437239637,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 218.6,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "execution_status": "conditional_awaiting_tape_and_company_checks",
+      "roles": [
+        "technical"
+      ],
+      "evidence_origin": "completed_daily_plan"
+    },
+    {
+      "code": "603496",
+      "name": "恒为科技",
+      "setup": "fresh_mid_reclaim",
+      "origin": "2026-12-29",
+      "trade_date": "2026-12-31",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "reference_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 21.35,
+      "buy_low": 21.13,
+      "buy_high": 21.79,
+      "stop_below": 20.47,
+      "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+      "last_completed_signal_low": 20.83,
+      "pressure_and_reduce_reference": 24.71,
+      "reduce_fraction": 0.3333333333333333,
+      "minimum_net_reward_to_risk": 2.01,
+      "atr20": 1.435,
+      "relative_market_5d_pct": 9.20631464174293,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 21.13,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "execution_status": "conditional_awaiting_tape_and_company_checks",
+      "roles": [
+        "technical"
+      ],
+      "evidence_origin": "completed_daily_plan"
+    },
+    {
+      "code": "300872",
+      "name": "天阳科技",
+      "setup": "fresh_mid_reclaim",
+      "origin": "2026-12-29",
+      "trade_date": "2026-12-31",
+      "valid_from": "2026-12-31T09:50:00+08:00",
+      "valid_until": "2026-12-31T11:15:00+08:00",
+      "reference_asof": "2026-12-30T15:00:00+08:00",
+      "reference_price": 10.64,
+      "buy_low": 10.57,
+      "buy_high": 10.68,
+      "stop_below": 10.14,
+      "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+      "last_completed_signal_low": 10.3,
+      "pressure_and_reduce_reference": 11.9,
+      "reduce_fraction": 0.3333333333333333,
+      "minimum_net_reward_to_risk": 2.02,
+      "atr20": 0.607,
+      "relative_market_5d_pct": 7.927159065504719,
+      "confirmation": {
+        "completed_minutes": 15,
+        "test_low_at_or_below": 10.57,
+        "bar_close_inside_band": true,
+        "bar_close_above_open": true,
+        "minimum_same_window_volume_ratio": 1.2,
+        "minimum_low_above_stop": true
+      },
+      "execution_status": "conditional_awaiting_tape_and_company_checks",
+      "roles": [
+        "technical"
+      ],
+      "evidence_origin": "completed_daily_plan"
+    }
+  ],
+  "plan_bundle_status": "accepted",
+  "comparison_complete": false,
+  "results": [
+    {
+      "plan": {
+        "code": "301638",
+        "check_day": "2026-12-31",
+        "roles": [
+          "comprehensive",
+          "technical"
+        ],
+        "first_issued_at": "2026-12-30T21:06:48+08:00",
+        "original_from": "2026-12-31T09:50:00+08:00",
+        "original_until": "2026-12-31T11:15:00+08:00",
+        "buy_low": 18.76,
+        "buy_high": 19.22,
+        "stop": 18.56,
+        "entry_rule": "首个完整在窗内的15分钟线最早10:15，低点高于18.56且不高于18.76，收阳回18.76至19.22，量达上一交易日同窗1.2倍，电网设备ETF和两同业同窗均收阳，公告权益核清，确认后仍在原带内且可成交。先触防守、跳离、过窗或缺证放弃。不加仓。",
+        "source_file": "reports/forecasts/2026/12/30/evening.json",
+        "source_sha256": "a93878469b30aaa029dfbbace4e8fa74003e921350f80d2a8b8ff50489156b37",
+        "entry_checks": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 18.76,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "sector_etf": "159326",
+        "peer_codes": [
+          "600406",
+          "600131"
+        ],
+        "status": "expired",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "stop_below": 18.56,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 18.76,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "evidence_origin": "original_public_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sz301638",
+      "subsector_symbols": [
+        "sz159326",
+        "sh600406",
+        "sh600131"
+      ],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "603658",
+        "name": "安图生物",
+        "roles": [
+          "vcp"
+        ],
+        "valid_from": "2026-12-31T09:30:00+08:00",
+        "valid_until": "2026-12-31T15:00:00+08:00",
+        "pivot": 41.39,
+        "invalidation_below": 39.71,
+        "exit_plan": {
+          "status": "conditional_reference_plan",
+          "version": "risk_exit_20261113_v1",
+          "entry_price": 41.4,
+          "entry_date": null,
+          "price_basis": "same_basis_required_for_entry_structure_and_observation",
+          "entry_basis": "reference_only_not_a_recorded_fill",
+          "initial_stop": 39.47,
+          "initial_risk_per_share": 1.9299999999999997,
+          "initial_risk_pct": 4.66183574879227,
+          "entry_risk_acceptable": true,
+          "entry_decision": "risk_budget_review_required",
+          "pivot": 41.39,
+          "initial_atr": 0.9554999999999996,
+          "profit_protection_arms_at": 44.295,
+          "partial_profit_at": 45.26,
+          "partial_fraction_of_original": 0.3333333333333333,
+          "time_review_sessions": 3,
+          "policy": {
+            "initial_stop_buffer_atr": 0.25,
+            "maximum_initial_risk_pct": 8.0,
+            "protect_after_r": 1.5,
+            "partial_at_r": 2.0,
+            "partial_fraction": 0.3333333333333333,
+            "trailing_atr": 2.0,
+            "time_review_sessions": 3,
+            "minimum_progress_r": 0.5,
+            "time_stop_action": "review",
+            "early_pivot_failure_sessions": 3,
+            "pivot_failure_buffer_atr": 0.25,
+            "round_trip_cost_bps_assumption": 20.0,
+            "legacy_midline_rule_enabled": false
+          },
+          "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+          "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+          "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+          "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+          "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+          "legacy_midline_two_day_rule": "disabled_not_a_required_exit"
+        },
+        "confirmation": null,
+        "evidence_origin": "completed_daily_vcp_observation"
+      },
+      "window_expired": true,
+      "expected_bars": 16,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T09:45:00+08:00",
+        "2026-12-31T10:00:00+08:00",
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00",
+        "2026-12-31T11:30:00+08:00",
+        "2026-12-31T13:15:00+08:00",
+        "2026-12-31T13:30:00+08:00",
+        "2026-12-31T13:45:00+08:00",
+        "2026-12-31T14:00:00+08:00",
+        "2026-12-31T14:15:00+08:00",
+        "2026-12-31T14:30:00+08:00",
+        "2026-12-31T14:45:00+08:00",
+        "2026-12-31T15:00:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "price_symbol": "sh603658",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "000928",
+        "name": "中钢国际",
+        "roles": [
+          "vcp"
+        ],
+        "valid_from": "2026-12-31T09:30:00+08:00",
+        "valid_until": "2026-12-31T15:00:00+08:00",
+        "pivot": 5.57,
+        "invalidation_below": 5.39,
+        "exit_plan": {
+          "status": "conditional_reference_plan",
+          "version": "risk_exit_20261113_v1",
+          "entry_price": 5.58,
+          "entry_date": null,
+          "price_basis": "same_basis_required_for_entry_structure_and_observation",
+          "entry_basis": "reference_only_not_a_recorded_fill",
+          "initial_stop": 5.35,
+          "initial_risk_per_share": 0.23000000000000043,
+          "initial_risk_pct": 4.121863799283162,
+          "entry_risk_acceptable": true,
+          "entry_decision": "risk_budget_review_required",
+          "pivot": 5.57,
+          "initial_atr": 0.12049999999999991,
+          "profit_protection_arms_at": 5.925,
+          "partial_profit_at": 6.04,
+          "partial_fraction_of_original": 0.3333333333333333,
+          "time_review_sessions": 3,
+          "policy": {
+            "initial_stop_buffer_atr": 0.25,
+            "maximum_initial_risk_pct": 8.0,
+            "protect_after_r": 1.5,
+            "partial_at_r": 2.0,
+            "partial_fraction": 0.3333333333333333,
+            "trailing_atr": 2.0,
+            "time_review_sessions": 3,
+            "minimum_progress_r": 0.5,
+            "time_stop_action": "review",
+            "early_pivot_failure_sessions": 3,
+            "pivot_failure_buffer_atr": 0.25,
+            "round_trip_cost_bps_assumption": 20.0,
+            "legacy_midline_rule_enabled": false
+          },
+          "execution_note": "T_plus_1_halts_limits_and_gaps_may_prevent_exit_at_reference_price",
+          "parameter_status": "fixed_research_hypotheses_not_jlaw_private_rules_or_empirical_optimum",
+          "current_holding_action": "requires_actual_entry_date_price_and_remaining_position",
+          "trailing_stop_rule": "after_1.5R_raise_only_max_previous_stop_cost_breakeven_highest_completed_close_minus_2ATR",
+          "time_stop_rule": "review_after_3_sessions_if_best_completed_close_advance_below_0.5R; no_forced_time_exit_without_validation",
+          "legacy_midline_two_day_rule": "disabled_not_a_required_exit"
+        },
+        "confirmation": null,
+        "evidence_origin": "completed_daily_vcp_observation"
+      },
+      "window_expired": true,
+      "expected_bars": 16,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T09:45:00+08:00",
+        "2026-12-31T10:00:00+08:00",
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00",
+        "2026-12-31T11:30:00+08:00",
+        "2026-12-31T13:15:00+08:00",
+        "2026-12-31T13:30:00+08:00",
+        "2026-12-31T13:45:00+08:00",
+        "2026-12-31T14:00:00+08:00",
+        "2026-12-31T14:15:00+08:00",
+        "2026-12-31T14:30:00+08:00",
+        "2026-12-31T14:45:00+08:00",
+        "2026-12-31T15:00:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "price_symbol": "sz000928",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "300378",
+        "name": "鼎捷数智",
+        "setup": "first_mid_retest",
+        "origin": "2026-12-21",
+        "trade_date": "2026-12-31",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "reference_asof": "2026-12-30T15:00:00+08:00",
+        "reference_price": 36.21,
+        "buy_low": 34.85,
+        "buy_high": 35.75,
+        "stop_below": 34.2,
+        "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+        "last_completed_signal_low": 34.7,
+        "pressure_and_reduce_reference": 39.3,
+        "reduce_fraction": 0.3333333333333333,
+        "minimum_net_reward_to_risk": 2.01,
+        "atr20": 1.9665,
+        "relative_market_5d_pct": 1.0358878466090182,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 34.85,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "execution_status": "conditional_awaiting_tape_and_company_checks",
+        "roles": [
+          "technical"
+        ],
+        "evidence_origin": "completed_daily_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sz300378",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "688168",
+        "name": "安博通",
+        "setup": "fresh_mid_reclaim",
+        "origin": "2026-12-29",
+        "trade_date": "2026-12-31",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "reference_asof": "2026-12-30T15:00:00+08:00",
+        "reference_price": 29.15,
+        "buy_low": 27.98,
+        "buy_high": 29.38,
+        "stop_below": 27.48,
+        "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+        "last_completed_signal_low": 28.19,
+        "pressure_and_reduce_reference": 33.95,
+        "reduce_fraction": 0.3333333333333333,
+        "minimum_net_reward_to_risk": 2.21,
+        "atr20": 2.807,
+        "relative_market_5d_pct": 14.118711501452562,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 27.98,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "execution_status": "conditional_awaiting_tape_and_company_checks",
+        "roles": [
+          "technical"
+        ],
+        "evidence_origin": "completed_daily_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sh688168",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "688702",
+        "name": "盛科通信",
+        "setup": "fresh_mid_reclaim",
+        "origin": "2026-12-30",
+        "trade_date": "2026-12-31",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "reference_asof": "2026-12-30T15:00:00+08:00",
+        "reference_price": 222.1,
+        "buy_low": 218.6,
+        "buy_high": 224.93,
+        "stop_below": 207.75,
+        "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+        "last_completed_signal_low": 211.91,
+        "pressure_and_reduce_reference": 262.0,
+        "reduce_fraction": 0.3333333333333333,
+        "minimum_net_reward_to_risk": 2.0,
+        "atr20": 16.6375,
+        "relative_market_5d_pct": 10.962974437239637,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 218.6,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "execution_status": "conditional_awaiting_tape_and_company_checks",
+        "roles": [
+          "technical"
+        ],
+        "evidence_origin": "completed_daily_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sh688702",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "603496",
+        "name": "恒为科技",
+        "setup": "fresh_mid_reclaim",
+        "origin": "2026-12-29",
+        "trade_date": "2026-12-31",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "reference_asof": "2026-12-30T15:00:00+08:00",
+        "reference_price": 21.35,
+        "buy_low": 21.13,
+        "buy_high": 21.79,
+        "stop_below": 20.47,
+        "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+        "last_completed_signal_low": 20.83,
+        "pressure_and_reduce_reference": 24.71,
+        "reduce_fraction": 0.3333333333333333,
+        "minimum_net_reward_to_risk": 2.01,
+        "atr20": 1.435,
+        "relative_market_5d_pct": 9.20631464174293,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 21.13,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "execution_status": "conditional_awaiting_tape_and_company_checks",
+        "roles": [
+          "technical"
+        ],
+        "evidence_origin": "completed_daily_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sh603496",
+      "subsector_symbols": [],
+      "relative_context": []
+    },
+    {
+      "plan": {
+        "code": "300872",
+        "name": "天阳科技",
+        "setup": "fresh_mid_reclaim",
+        "origin": "2026-12-29",
+        "trade_date": "2026-12-31",
+        "valid_from": "2026-12-31T09:50:00+08:00",
+        "valid_until": "2026-12-31T11:15:00+08:00",
+        "reference_asof": "2026-12-30T15:00:00+08:00",
+        "reference_price": 10.64,
+        "buy_low": 10.57,
+        "buy_high": 10.68,
+        "stop_below": 10.14,
+        "stop_basis": "completed_signal_bar_low_minus_quarter_ATR",
+        "last_completed_signal_low": 10.3,
+        "pressure_and_reduce_reference": 11.9,
+        "reduce_fraction": 0.3333333333333333,
+        "minimum_net_reward_to_risk": 2.02,
+        "atr20": 0.607,
+        "relative_market_5d_pct": 7.927159065504719,
+        "confirmation": {
+          "completed_minutes": 15,
+          "test_low_at_or_below": 10.57,
+          "bar_close_inside_band": true,
+          "bar_close_above_open": true,
+          "minimum_same_window_volume_ratio": 1.2,
+          "minimum_low_above_stop": true
+        },
+        "execution_status": "conditional_awaiting_tape_and_company_checks",
+        "roles": [
+          "technical"
+        ],
+        "evidence_origin": "completed_daily_plan"
+      },
+      "window_expired": true,
+      "expected_bars": 5,
+      "available_bars": 0,
+      "missing_bars": [
+        "2026-12-31T10:15:00+08:00",
+        "2026-12-31T10:30:00+08:00",
+        "2026-12-31T10:45:00+08:00",
+        "2026-12-31T11:00:00+08:00",
+        "2026-12-31T11:15:00+08:00"
+      ],
+      "execution_status": "not_verified",
+      "state": "evidence_gap",
+      "technical_confirmation": null,
+      "missing_comparison_volume": [],
+      "later_price_in_band": null,
+      "risk_bar_end": null,
+      "price_symbol": "sz300872",
+      "subsector_symbols": [],
+      "relative_context": []
+    }
+  ],
+  "evidence": {
+    "sz301638": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh603658": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sz000928": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sz300378": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh688168": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh688702": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh603496": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sz300872": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh510300": {
+      "provider": "sina",
+      "source_url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh510300&scale=15&ma=no&datalen=36",
+      "retrieved_at": "2026-12-31T15:27:32.527137+08:00",
+      "bars": [
+        {
+          "bar_end": "2026-12-31T09:45:00+08:00",
+          "open": 4.023,
+          "close": 4.032,
+          "high": 4.04,
+          "low": 4.022,
+          "volume": 143204500.0,
+          "amount_cny": 577517143.7439,
+          "previous_bar_end": "2026-12-30T09:45:00+08:00",
+          "previous_volume": 145487760.0,
+          "same_time_volume_ratio": 0.9843061711858098,
+          "return_vs_previous_close_pct": 0.0
+        },
+        {
+          "bar_end": "2026-12-31T10:00:00+08:00",
+          "open": 4.032,
+          "close": 4.028,
+          "high": 4.033,
+          "low": 4.025,
+          "volume": 74565500.0,
+          "amount_cny": 300434921.8717,
+          "previous_bar_end": "2026-12-30T10:00:00+08:00",
+          "previous_volume": 69703200.0,
+          "same_time_volume_ratio": 1.0697571990955939,
+          "return_vs_previous_close_pct": -0.09920634920635996
+        },
+        {
+          "bar_end": "2026-12-31T10:15:00+08:00",
+          "open": 4.028,
+          "close": 4.03,
+          "high": 4.031,
+          "low": 4.023,
+          "volume": 145829700.0,
+          "amount_cny": 587391904.997,
+          "previous_bar_end": "2026-12-30T10:15:00+08:00",
+          "previous_volume": 44547300.0,
+          "same_time_volume_ratio": 3.273592338929632,
+          "return_vs_previous_close_pct": -0.04960317460317443
+        },
+        {
+          "bar_end": "2026-12-31T10:30:00+08:00",
+          "open": 4.029,
+          "close": 4.03,
+          "high": 4.035,
+          "low": 4.028,
+          "volume": 228232500.0,
+          "amount_cny": 920233452.4043,
+          "previous_bar_end": "2026-12-30T10:30:00+08:00",
+          "previous_volume": 31759300.0,
+          "same_time_volume_ratio": 7.186320227460933,
+          "return_vs_previous_close_pct": -0.04960317460317443
+        },
+        {
+          "bar_end": "2026-12-31T10:45:00+08:00",
+          "open": 4.03,
+          "close": 4.036,
+          "high": 4.037,
+          "low": 4.027,
+          "volume": 232733100.0,
+          "amount_cny": 938152674.7018,
+          "previous_bar_end": "2026-12-30T10:45:00+08:00",
+          "previous_volume": 32616000.0,
+          "same_time_volume_ratio": 7.135550036791758,
+          "return_vs_previous_close_pct": 0.09920634920634885
+        },
+        {
+          "bar_end": "2026-12-31T11:00:00+08:00",
+          "open": 4.036,
+          "close": 4.046,
+          "high": 4.051,
+          "low": 4.035,
+          "volume": 194377100.0,
+          "amount_cny": 786080722.2293,
+          "previous_bar_end": "2026-12-30T11:00:00+08:00",
+          "previous_volume": 18045200.0,
+          "same_time_volume_ratio": 10.771678895218674,
+          "return_vs_previous_close_pct": 0.3472222222222321
+        },
+        {
+          "bar_end": "2026-12-31T11:15:00+08:00",
+          "open": 4.046,
+          "close": 4.042,
+          "high": 4.051,
+          "low": 4.04,
+          "volume": 141938100.0,
+          "amount_cny": 574170448.5421,
+          "previous_bar_end": "2026-12-30T11:15:00+08:00",
+          "previous_volume": 46221431.0,
+          "same_time_volume_ratio": 3.0708287677203243,
+          "return_vs_previous_close_pct": 0.24801587301586103
+        },
+        {
+          "bar_end": "2026-12-31T11:30:00+08:00",
+          "open": 4.042,
+          "close": 4.039,
+          "high": 4.046,
+          "low": 4.036,
+          "volume": 263730100.0,
+          "amount_cny": 1065865190.8748,
+          "previous_bar_end": "2026-12-30T11:30:00+08:00",
+          "previous_volume": 47681900.0,
+          "same_time_volume_ratio": 5.531031691270692,
+          "return_vs_previous_close_pct": 0.17361111111109384
+        },
+        {
+          "bar_end": "2026-12-31T13:15:00+08:00",
+          "open": 4.04,
+          "close": 4.04,
+          "high": 4.044,
+          "low": 4.037,
+          "volume": 41327200.0,
+          "amount_cny": 166942214.1781,
+          "previous_bar_end": "2026-12-30T13:15:00+08:00",
+          "previous_volume": 86551000.0,
+          "same_time_volume_ratio": 0.4774895726219223,
+          "return_vs_previous_close_pct": 0.1984126984126977
+        },
+        {
+          "bar_end": "2026-12-31T13:30:00+08:00",
+          "open": 4.04,
+          "close": 4.043,
+          "high": 4.046,
+          "low": 4.039,
+          "volume": 52118998.0,
+          "amount_cny": 210707622.6274,
+          "previous_bar_end": "2026-12-30T13:30:00+08:00",
+          "previous_volume": 143581580.0,
+          "same_time_volume_ratio": 0.3629922306189972,
+          "return_vs_previous_close_pct": 0.2728174603174649
+        },
+        {
+          "bar_end": "2026-12-31T13:45:00+08:00",
+          "open": 4.043,
+          "close": 4.051,
+          "high": 4.053,
+          "low": 4.041,
+          "volume": 250903900.0,
+          "amount_cny": 1015729759.3488,
+          "previous_bar_end": "2026-12-30T13:45:00+08:00",
+          "previous_volume": 116276631.0,
+          "same_time_volume_ratio": 2.157818796796753,
+          "return_vs_previous_close_pct": 0.4712301587301626
+        },
+        {
+          "bar_end": "2026-12-31T14:00:00+08:00",
+          "open": 4.052,
+          "close": 4.058,
+          "high": 4.06,
+          "low": 4.05,
+          "volume": 332028099.0,
+          "amount_cny": 1346531563.2104,
+          "previous_bar_end": "2026-12-30T14:00:00+08:00",
+          "previous_volume": 83433780.0,
+          "same_time_volume_ratio": 3.9795404091724,
+          "return_vs_previous_close_pct": 0.6448412698412564
+        },
+        {
+          "bar_end": "2026-12-31T14:15:00+08:00",
+          "open": 4.058,
+          "close": 4.065,
+          "high": 4.067,
+          "low": 4.055,
+          "volume": 256271473.0,
+          "amount_cny": 1040776825.0285,
+          "previous_bar_end": "2026-12-30T14:15:00+08:00",
+          "previous_volume": 43102800.0,
+          "same_time_volume_ratio": 5.945587595237432,
+          "return_vs_previous_close_pct": 0.8184523809523947
+        },
+        {
+          "bar_end": "2026-12-31T14:30:00+08:00",
+          "open": 4.066,
+          "close": 4.067,
+          "high": 4.074,
+          "low": 4.064,
+          "volume": 261371200.0,
+          "amount_cny": 1063631333.0387,
+          "previous_bar_end": "2026-12-30T14:30:00+08:00",
+          "previous_volume": 50908000.0,
+          "same_time_volume_ratio": 5.134187161153453,
+          "return_vs_previous_close_pct": 0.868055555555558
+        },
+        {
+          "bar_end": "2026-12-31T14:45:00+08:00",
+          "open": 4.067,
+          "close": 4.063,
+          "high": 4.069,
+          "low": 4.06,
+          "volume": 421452300.0,
+          "amount_cny": 1713283667.2965,
+          "previous_bar_end": "2026-12-30T14:45:00+08:00",
+          "previous_volume": 70064800.0,
+          "same_time_volume_ratio": 6.01517880590539,
+          "return_vs_previous_close_pct": 0.7688492063492092
+        },
+        {
+          "bar_end": "2026-12-31T15:00:00+08:00",
+          "open": 4.063,
+          "close": 4.067,
+          "high": 4.074,
+          "low": 4.057,
+          "volume": 2044058744.0,
+          "amount_cny": 8321055584.5693,
+          "previous_bar_end": "2026-12-30T15:00:00+08:00",
+          "previous_volume": 156756000.0,
+          "same_time_volume_ratio": 13.03974804154227,
+          "return_vs_previous_close_pct": 0.868055555555558
+        }
+      ],
+      "previous_close": 4.032,
+      "raw_sha256": "a200f1f4dca533252181d9aab3834959a7ddb30212775923a641b72adc811e6d",
+      "volume_unit": "shares",
+      "adjustment": "unadjusted",
+      "raw_file": "output/boll/archive/2026-12-31/entry-review-live-152739795483/sh510300.raw"
+    },
+    "sz159326": {
+      "bars": [],
+      "errors": [
+        {
+          "provider": "eastmoney",
+          "reason": "opening_http_request_failed"
+        },
+        {
+          "provider": "sina",
+          "reason": "opening_http_request_failed"
+        }
+      ]
+    },
+    "sh600406": {
+      "provider": "sina",
+      "source_url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh600406&scale=15&ma=no&datalen=36",
+      "retrieved_at": "2026-12-31T15:27:32.517710+08:00",
+      "bars": [
+        {
+          "bar_end": "2026-12-31T10:15:00+08:00",
+          "open": 25.19,
+          "close": 25.25,
+          "high": 25.27,
+          "low": 25.15,
+          "volume": 2478144.0,
+          "amount_cny": 62442124.9526,
+          "previous_bar_end": "2026-12-30T10:15:00+08:00",
+          "previous_volume": 2628888.0,
+          "same_time_volume_ratio": 0.9426586450240558,
+          "return_vs_previous_close_pct": 0.3577106518283024
+        },
+        {
+          "bar_end": "2026-12-31T10:30:00+08:00",
+          "open": 25.25,
+          "close": 25.27,
+          "high": 25.3,
+          "low": 25.2,
+          "volume": 2197100.0,
+          "amount_cny": 55509567.935,
+          "previous_bar_end": "2026-12-30T10:30:00+08:00",
+          "previous_volume": 1320900.0,
+          "same_time_volume_ratio": 1.663335604512075,
+          "return_vs_previous_close_pct": 0.43720190779013013
+        },
+        {
+          "bar_end": "2026-12-31T10:45:00+08:00",
+          "open": 25.27,
+          "close": 25.23,
+          "high": 25.29,
+          "low": 25.2,
+          "volume": 1760900.0,
+          "amount_cny": 44455314.9937,
+          "previous_bar_end": "2026-12-30T10:45:00+08:00",
+          "previous_volume": 1297592.0,
+          "same_time_volume_ratio": 1.3570521396556083,
+          "return_vs_previous_close_pct": 0.2782193958664525
+        },
+        {
+          "bar_end": "2026-12-31T11:00:00+08:00",
+          "open": 25.23,
+          "close": 25.22,
+          "high": 25.27,
+          "low": 25.19,
+          "volume": 1725600.0,
+          "amount_cny": 43538592.9438,
+          "previous_bar_end": "2026-12-30T11:00:00+08:00",
+          "previous_volume": 4619205.0,
+          "same_time_volume_ratio": 0.3735707767895125,
+          "return_vs_previous_close_pct": 0.23847376788552754
+        },
+        {
+          "bar_end": "2026-12-31T11:15:00+08:00",
+          "open": 25.23,
+          "close": 25.24,
+          "high": 25.27,
+          "low": 25.2,
+          "volume": 1316600.0,
+          "amount_cny": 33224639.957,
+          "previous_bar_end": "2026-12-30T11:15:00+08:00",
+          "previous_volume": 3052964.0,
+          "same_time_volume_ratio": 0.4312530380312378,
+          "return_vs_previous_close_pct": 0.31796502384737746
+        }
+      ],
+      "previous_close": 25.16,
+      "raw_sha256": "d9c683c4cc41aefa0dd47f5d59cd0e3182d537b75bb6b4585220c8e7482b1a1d",
+      "volume_unit": "shares",
+      "adjustment": "unadjusted",
+      "raw_file": "output/boll/archive/2026-12-31/entry-review-live-152739795483/sh600406.raw"
+    },
+    "sh600131": {
+      "provider": "sina",
+      "source_url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData?symbol=sh600131&scale=15&ma=no&datalen=36",
+      "retrieved_at": "2026-12-31T15:27:32.528049+08:00",
+      "bars": [
+        {
+          "bar_end": "2026-12-31T10:15:00+08:00",
+          "open": 14.5,
+          "close": 14.59,
+          "high": 14.72,
+          "low": 14.45,
+          "volume": 3472600.0,
+          "amount_cny": 50733620.0,
+          "previous_bar_end": "2026-12-30T10:15:00+08:00",
+          "previous_volume": 752100.0,
+          "same_time_volume_ratio": 4.617205158888446,
+          "return_vs_previous_close_pct": 5.419075144508678
+        },
+        {
+          "bar_end": "2026-12-31T10:30:00+08:00",
+          "open": 14.62,
+          "close": 14.63,
+          "high": 14.65,
+          "low": 14.55,
+          "volume": 747300.0,
+          "amount_cny": 10913923.0,
+          "previous_bar_end": "2026-12-30T10:30:00+08:00",
+          "previous_volume": 774000.0,
+          "same_time_volume_ratio": 0.9655038759689922,
+          "return_vs_previous_close_pct": 5.708092485549132
+        },
+        {
+          "bar_end": "2026-12-31T10:45:00+08:00",
+          "open": 14.63,
+          "close": 14.85,
+          "high": 14.87,
+          "low": 14.58,
+          "volume": 2111400.0,
+          "amount_cny": 31095227.0029,
+          "previous_bar_end": "2026-12-30T10:45:00+08:00",
+          "previous_volume": 647200.0,
+          "same_time_volume_ratio": 3.262360939431397,
+          "return_vs_previous_close_pct": 7.297687861271673
+        },
+        {
+          "bar_end": "2026-12-31T11:00:00+08:00",
+          "open": 14.85,
+          "close": 14.91,
+          "high": 15.16,
+          "low": 14.79,
+          "volume": 3307060.0,
+          "amount_cny": 49474395.8118,
+          "previous_bar_end": "2026-12-30T11:00:00+08:00",
+          "previous_volume": 618300.0,
+          "same_time_volume_ratio": 5.348633349506712,
+          "return_vs_previous_close_pct": 7.7312138728323765
+        },
+        {
+          "bar_end": "2026-12-31T11:15:00+08:00",
+          "open": 14.9,
+          "close": 14.84,
+          "high": 14.98,
+          "low": 14.84,
+          "volume": 796100.0,
+          "amount_cny": 11865024.0,
+          "previous_bar_end": "2026-12-30T11:15:00+08:00",
+          "previous_volume": 311500.0,
+          "same_time_volume_ratio": 2.55569823434992,
+          "return_vs_previous_close_pct": 7.225433526011571
+        }
+      ],
+      "previous_close": 13.84,
+      "raw_sha256": "2438f665bde7d3ecf19422f0e24800f433dd53df20c078a81f3ac3d03b8f2d8b",
+      "volume_unit": "shares",
+      "adjustment": "unadjusted",
+      "raw_file": "output/boll/archive/2026-12-31/entry-review-live-152739795483/sh600131.raw"
+    }
+  },
+  "scope": "Numeric tape evidence; company checks, sector validation and actual execution are separate."
+}
